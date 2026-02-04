@@ -1,6 +1,6 @@
 /**
  * DropPro Theme - Global JavaScript
- * Core functionality for Shopify dropshipping theme
+ * Complete functionality for Shopify dropshipping theme
  */
 
 (function() {
@@ -20,7 +20,7 @@
       }
       var value = '';
       var placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
-      var formatString = format || window.theme.moneyFormat;
+      var formatString = format || (window.theme && window.theme.moneyFormat) || '${{amount}}';
 
       function defaultOption(opt, def) {
         return typeof opt === 'undefined' ? def : opt;
@@ -43,7 +43,10 @@
         return dollarsAmount + centsAmount;
       }
 
-      switch (formatString.match(placeholderRegex)[1]) {
+      var match = formatString.match(placeholderRegex);
+      if (!match) return formatString;
+
+      switch (match[1]) {
         case 'amount':
           value = formatWithDelimiters(cents, 2);
           break;
@@ -56,6 +59,8 @@
         case 'amount_no_decimals_with_comma_separator':
           value = formatWithDelimiters(cents, 0, '.', ',');
           break;
+        default:
+          value = formatWithDelimiters(cents, 2);
       }
 
       return formatString.replace(placeholderRegex, value);
@@ -105,6 +110,34 @@
         obj[key] = value;
       });
       return obj;
+    },
+
+    // Animate element
+    animate: function(element, animation, duration) {
+      duration = duration || 500;
+      element.style.animation = animation + ' ' + duration + 'ms ease forwards';
+      setTimeout(function() {
+        element.style.animation = '';
+      }, duration);
+    },
+
+    // Show notification
+    showNotification: function(message, type) {
+      type = type || 'success';
+      var notification = document.createElement('div');
+      notification.className = 'notification notification-' + type + ' animate-slideInRight';
+      notification.innerHTML = '<span>' + message + '</span><button class="notification-close">&times;</button>';
+      document.body.appendChild(notification);
+
+      notification.querySelector('.notification-close').addEventListener('click', function() {
+        notification.classList.add('animate-fadeOut');
+        setTimeout(function() { notification.remove(); }, 300);
+      });
+
+      setTimeout(function() {
+        notification.classList.add('animate-fadeOut');
+        setTimeout(function() { notification.remove(); }, 300);
+      }, 4000);
     }
   };
 
@@ -114,67 +147,89 @@
   DropPro.cart = {
     // Get cart
     get: function() {
-      return fetch(window.theme.routes.cart_url + '.js', {
+      return fetch((window.theme && window.theme.routes && window.theme.routes.cart_url || '/cart') + '.js', {
         method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        }
+        headers: { 'Content-Type': 'application/json' }
       }).then(function(response) {
+        if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
+      }).catch(function(error) {
+        console.error('Error fetching cart:', error);
+        return { items: [], item_count: 0, total_price: 0 };
       });
     },
 
     // Add to cart
     add: function(items) {
-      return fetch(window.theme.routes.cart_add_url + '.js', {
+      return fetch((window.theme && window.theme.routes && window.theme.routes.cart_add_url || '/cart/add') + '.js', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: items })
       }).then(function(response) {
+        if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
       }).then(function(data) {
         document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
+        document.dispatchEvent(new CustomEvent('cart:item-added', { detail: data }));
+        DropPro.utils.showNotification('Added to cart!', 'success');
         return data;
+      }).catch(function(error) {
+        console.error('Error adding to cart:', error);
+        DropPro.utils.showNotification('Error adding to cart', 'error');
+        throw error;
       });
     },
 
     // Update cart
     update: function(updates) {
-      return fetch(window.theme.routes.cart_update_url + '.js', {
+      return fetch((window.theme && window.theme.routes && window.theme.routes.cart_update_url || '/cart/update') + '.js', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ updates: updates })
       }).then(function(response) {
+        if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
       }).then(function(data) {
         document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
         return data;
+      }).catch(function(error) {
+        console.error('Error updating cart:', error);
+        throw error;
       });
     },
 
     // Change cart item
     change: function(line, quantity) {
-      return fetch(window.theme.routes.cart_change_url + '.js', {
+      return fetch((window.theme && window.theme.routes && window.theme.routes.cart_change_url || '/cart/change') + '.js', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ line: line, quantity: quantity })
       }).then(function(response) {
+        if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
       }).then(function(data) {
         document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
         return data;
+      }).catch(function(error) {
+        console.error('Error changing cart:', error);
+        throw error;
       });
     },
 
     // Remove from cart
     remove: function(line) {
       return this.change(line, 0);
+    },
+
+    // Update note
+    updateNote: function(note) {
+      return fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ note: note })
+      }).then(function(response) {
+        return response.json();
+      });
     }
   };
 
@@ -186,16 +241,19 @@
     get: function(handle) {
       return fetch('/products/' + handle + '.js', {
         method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        }
+        headers: { 'Content-Type': 'application/json' }
       }).then(function(response) {
+        if (!response.ok) throw new Error('Network response was not ok');
         return response.json();
+      }).catch(function(error) {
+        console.error('Error fetching product:', error);
+        throw error;
       });
     },
 
     // Get variant by options
     getVariantFromOptions: function(product, options) {
+      if (!product || !product.variants) return null;
       var variant = null;
       product.variants.forEach(function(v) {
         var match = true;
@@ -216,32 +274,21 @@
    * Initialize on DOM Ready
    */
   document.addEventListener('DOMContentLoaded', function() {
-    // Initialize sticky header
     DropPro.initStickyHeader();
-    
-    // Initialize mobile menu
     DropPro.initMobileMenu();
-    
-    // Initialize scroll animations
     DropPro.initScrollAnimations();
-    
-    // Initialize quantity selectors
     DropPro.initQuantitySelectors();
-    
-    // Initialize cart drawer
     DropPro.initCartDrawer();
-    
-    // Initialize FAQ accordions
     DropPro.initAccordions();
-    
-    // Initialize sales popup
     DropPro.initSalesPopup();
-    
-    // Initialize exit intent
     DropPro.initExitIntent();
-    
-    // Initialize countdown timers
     DropPro.initCountdown();
+    DropPro.initProductGallery();
+    DropPro.initVisitorCounter();
+    DropPro.initQuickAdd();
+    DropPro.initSmoothScroll();
+    DropPro.initLazyLoad();
+    DropPro.initParallax();
   });
 
   /**
@@ -249,24 +296,28 @@
    */
   DropPro.initStickyHeader = function() {
     var header = document.querySelector('.header');
-    if (!header || !header.classList.contains('is-sticky')) return;
+    if (!header) return;
 
     var lastScroll = 0;
     var headerHeight = header.offsetHeight;
+    var isSticky = header.classList.contains('is-sticky');
+
+    if (!isSticky) return;
 
     window.addEventListener('scroll', DropPro.utils.throttle(function() {
       var currentScroll = window.pageYOffset;
       
       if (currentScroll <= 0) {
         header.classList.remove('is-hidden');
+        header.classList.remove('is-scrolled');
         return;
       }
+
+      header.classList.add('is-scrolled');
       
       if (currentScroll > lastScroll && currentScroll > headerHeight) {
-        // Scrolling down
         header.classList.add('is-hidden');
       } else {
-        // Scrolling up
         header.classList.remove('is-hidden');
       }
       
@@ -281,19 +332,49 @@
     var toggle = document.querySelector('.mobile-menu-toggle');
     var menu = document.querySelector('.mobile-menu');
     var overlay = document.querySelector('.mobile-menu-overlay');
+    var closeBtn = document.querySelector('.mobile-menu-close');
     
     if (!toggle || !menu) return;
 
-    toggle.addEventListener('click', function() {
-      menu.classList.toggle('is-open');
-      overlay && overlay.classList.toggle('is-open');
-      document.body.classList.toggle('menu-open');
+    function openMenu() {
+      menu.classList.add('is-open');
+      if (overlay) overlay.classList.add('is-open');
+      document.body.classList.add('menu-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      menu.classList.remove('is-open');
+      if (overlay) overlay.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      document.body.style.overflow = '';
+    }
+
+    toggle.addEventListener('click', openMenu);
+    if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+    if (overlay) overlay.addEventListener('click', closeMenu);
+
+    // Handle submenu toggles
+    var submenuToggles = menu.querySelectorAll('.mobile-menu-link.has-submenu');
+    submenuToggles.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var submenu = this.nextElementSibling;
+        if (submenu && submenu.classList.contains('mobile-submenu')) {
+          submenu.classList.toggle('is-open');
+          this.setAttribute('aria-expanded', submenu.classList.contains('is-open'));
+        }
+      });
     });
 
-    overlay && overlay.addEventListener('click', function() {
-      menu.classList.remove('is-open');
-      overlay.classList.remove('is-open');
-      document.body.classList.remove('menu-open');
+    // Back buttons in submenu
+    var backBtns = menu.querySelectorAll('.mobile-submenu-back');
+    backBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var submenu = this.closest('.mobile-submenu');
+        if (submenu) {
+          submenu.classList.remove('is-open');
+        }
+      });
     });
   };
 
@@ -301,13 +382,15 @@
    * Scroll Animations
    */
   DropPro.initScrollAnimations = function() {
-    var reveals = document.querySelectorAll('.reveal');
+    var reveals = document.querySelectorAll('.reveal, [data-aos]');
     if (!reveals.length) return;
 
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          var delay = entry.target.dataset.aosDelay || 0;
+          entry.target.style.transitionDelay = delay + 'ms';
           observer.unobserve(entry.target);
         }
       });
@@ -326,21 +409,31 @@
    */
   DropPro.initQuantitySelectors = function() {
     document.addEventListener('click', function(e) {
-      if (e.target.matches('.quantity-btn')) {
-        var btn = e.target;
-        var input = btn.parentElement.querySelector('.quantity-input');
-        var currentValue = parseInt(input.value) || 1;
-        var min = parseInt(input.min) || 1;
-        var max = parseInt(input.max) || 9999;
-        
-        if (btn.dataset.action === 'decrease' && currentValue > min) {
-          input.value = currentValue - 1;
-        } else if (btn.dataset.action === 'increase' && currentValue < max) {
-          input.value = currentValue + 1;
-        }
-        
-        input.dispatchEvent(new Event('change', { bubbles: true }));
+      var btn = e.target.closest('.quantity-btn');
+      if (!btn) return;
+
+      var container = btn.closest('.quantity-selector');
+      var input = container.querySelector('.quantity-input');
+      if (!input) return;
+
+      var currentValue = parseInt(input.value) || 1;
+      var min = parseInt(input.min) || 1;
+      var max = parseInt(input.max) || 9999;
+      var action = btn.dataset.action;
+      
+      if (action === 'decrease' && currentValue > min) {
+        input.value = currentValue - 1;
+      } else if (action === 'increase' && currentValue < max) {
+        input.value = currentValue + 1;
       }
+      
+      // Trigger animation
+      input.classList.add('quantity-changed');
+      setTimeout(function() {
+        input.classList.remove('quantity-changed');
+      }, 200);
+      
+      input.dispatchEvent(new Event('change', { bubbles: true }));
     });
   };
 
@@ -357,14 +450,16 @@
 
     function openDrawer() {
       drawer.classList.add('is-open');
-      overlay && overlay.classList.add('is-open');
+      if (overlay) overlay.classList.add('is-open');
       document.body.style.overflow = 'hidden';
+      drawer.setAttribute('aria-hidden', 'false');
     }
 
     function closeDrawer() {
       drawer.classList.remove('is-open');
-      overlay && overlay.classList.remove('is-open');
+      if (overlay) overlay.classList.remove('is-open');
       document.body.style.overflow = '';
+      drawer.setAttribute('aria-hidden', 'true');
     }
 
     openBtns.forEach(function(btn) {
@@ -374,18 +469,27 @@
       });
     });
 
-    closeBtn && closeBtn.addEventListener('click', closeDrawer);
-    overlay && overlay.addEventListener('click', closeDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (overlay) overlay.addEventListener('click', closeDrawer);
+
+    // Close on escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        closeDrawer();
+      }
+    });
 
     // Listen for cart updates
     document.addEventListener('cart:updated', function() {
       DropPro.updateCartDrawer();
     });
 
-    // Open drawer after add to cart (if cart type is drawer)
-    if (window.theme.cartType === 'drawer') {
-      document.addEventListener('product:added', openDrawer);
-    }
+    // Open drawer after add to cart
+    document.addEventListener('cart:item-added', function() {
+      if (window.theme && window.theme.cartType === 'drawer') {
+        openDrawer();
+      }
+    });
   };
 
   /**
@@ -398,10 +502,31 @@
       countElements.forEach(function(el) {
         el.textContent = cart.item_count;
         el.style.display = cart.item_count > 0 ? 'flex' : 'none';
+        
+        // Animate badge
+        el.classList.add('badge-pulse');
+        setTimeout(function() {
+          el.classList.remove('badge-pulse');
+        }, 600);
       });
 
       // Update free shipping bar
       DropPro.updateFreeShippingBar(cart.total_price);
+
+      // Refresh drawer content via section rendering
+      fetch('/?section_id=cart-drawer').then(function(response) {
+        return response.text();
+      }).then(function(html) {
+        var parser = new DOMParser();
+        var doc = parser.parseFromString(html, 'text/html');
+        var newContent = doc.querySelector('.cart-drawer-items');
+        var currentContent = document.querySelector('.cart-drawer-items');
+        if (newContent && currentContent) {
+          currentContent.innerHTML = newContent.innerHTML;
+        }
+      }).catch(function(e) {
+        console.log('Section rendering not available');
+      });
     });
   };
 
@@ -409,25 +534,28 @@
    * Update Free Shipping Bar
    */
   DropPro.updateFreeShippingBar = function(cartTotal) {
-    var bar = document.querySelector('.free-shipping-bar');
-    if (!bar) return;
+    var bars = document.querySelectorAll('.free-shipping-bar');
+    bars.forEach(function(bar) {
+      var threshold = parseInt(bar.dataset.threshold) * 100;
+      var progress = Math.min((cartTotal / threshold) * 100, 100);
+      var remaining = threshold - cartTotal;
 
-    var threshold = parseInt(bar.dataset.threshold) * 100; // Convert to cents
-    var progress = Math.min((cartTotal / threshold) * 100, 100);
-    var remaining = threshold - cartTotal;
+      var fill = bar.querySelector('.free-shipping-fill');
+      var text = bar.querySelector('.free-shipping-text');
 
-    var fill = bar.querySelector('.free-shipping-fill');
-    var text = bar.querySelector('.free-shipping-text');
+      if (fill) {
+        fill.style.width = progress + '%';
+        fill.style.transition = 'width 0.5s ease';
+      }
 
-    fill.style.width = progress + '%';
-
-    if (remaining <= 0) {
-      text.innerHTML = '<span class="free-shipping-achieved">' + 
-        (bar.dataset.achievedText || 'You\'ve unlocked FREE shipping!') + '</span>';
-    } else {
-      text.innerHTML = 'You\'re only <strong>' + 
-        DropPro.utils.formatMoney(remaining) + '</strong> away from FREE shipping!';
-    }
+      if (text) {
+        if (remaining <= 0) {
+          text.innerHTML = '<span class="free-shipping-achieved">🎉 You\'ve unlocked FREE shipping!</span>';
+        } else {
+          text.innerHTML = 'You\'re only <strong>' + DropPro.utils.formatMoney(remaining) + '</strong> away from FREE shipping!';
+        }
+      }
+    });
   };
 
   /**
@@ -439,17 +567,28 @@
     questions.forEach(function(question) {
       question.addEventListener('click', function() {
         var item = this.closest('.faq-item');
+        var answer = item.querySelector('.faq-answer');
         var isOpen = item.classList.contains('is-open');
         
         // Close all other items
         document.querySelectorAll('.faq-item.is-open').forEach(function(openItem) {
           if (openItem !== item) {
             openItem.classList.remove('is-open');
+            var openAnswer = openItem.querySelector('.faq-answer');
+            if (openAnswer) openAnswer.style.maxHeight = '0';
           }
         });
         
         // Toggle current item
         item.classList.toggle('is-open', !isOpen);
+        
+        if (answer) {
+          if (!isOpen) {
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          } else {
+            answer.style.maxHeight = '0';
+          }
+        }
       });
     });
   };
@@ -459,15 +598,14 @@
    */
   DropPro.initSalesPopup = function() {
     var popup = document.querySelector('.sales-popup');
-    if (!popup || !popup.dataset.enabled) return;
+    if (!popup || popup.dataset.enabled !== 'true') return;
 
     var interval = parseInt(popup.dataset.interval) * 1000 || 15000;
-    var names = ['John', 'Sarah', 'Mike', 'Emma', 'David', 'Lisa', 'James', 'Anna'];
-    var locations = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'London', 'Sydney', 'Toronto'];
-    var times = ['just now', '2 minutes ago', '5 minutes ago', '12 minutes ago', '23 minutes ago'];
+    var names = ['Emma', 'Liam', 'Olivia', 'Noah', 'Ava', 'Oliver', 'Sophia', 'Elijah', 'Isabella', 'Lucas'];
+    var locations = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'London', 'Toronto', 'Sydney', 'Miami', 'Seattle'];
+    var times = ['just now', '1 minute ago', '2 minutes ago', '5 minutes ago', '8 minutes ago', '12 minutes ago'];
 
     function showPopup() {
-      // Update popup content with random data
       var nameEl = popup.querySelector('.sales-popup-name');
       var locationEl = popup.querySelector('.sales-popup-location');
       var timeEl = popup.querySelector('.sales-popup-time');
@@ -491,9 +629,12 @@
 
     // Close button
     var closeBtn = popup.querySelector('.sales-popup-close');
-    closeBtn && closeBtn.addEventListener('click', function() {
-      popup.classList.remove('is-visible');
-    });
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        popup.classList.remove('is-visible');
+      });
+    }
   };
 
   /**
@@ -501,27 +642,49 @@
    */
   DropPro.initExitIntent = function() {
     var popup = document.querySelector('.exit-popup-overlay');
-    if (!popup || !popup.dataset.enabled) return;
+    if (!popup || popup.dataset.enabled !== 'true') return;
 
     var shown = sessionStorage.getItem('exitPopupShown');
     if (shown) return;
 
+    var triggered = false;
+
     document.addEventListener('mouseout', function(e) {
-      if (e.clientY < 10 && !shown) {
+      if (e.clientY < 10 && !triggered) {
         popup.classList.add('is-visible');
         sessionStorage.setItem('exitPopupShown', 'true');
-        shown = true;
+        triggered = true;
       }
     });
 
+    // Mobile: trigger on back button or scroll up fast
+    var lastScrollY = window.scrollY;
+    window.addEventListener('scroll', DropPro.utils.throttle(function() {
+      var currentScrollY = window.scrollY;
+      if (currentScrollY < lastScrollY - 100 && currentScrollY < 200 && !triggered) {
+        popup.classList.add('is-visible');
+        sessionStorage.setItem('exitPopupShown', 'true');
+        triggered = true;
+      }
+      lastScrollY = currentScrollY;
+    }, 200));
+
     // Close handlers
     var closeBtn = popup.querySelector('.exit-popup-close');
-    closeBtn && closeBtn.addEventListener('click', function() {
-      popup.classList.remove('is-visible');
-    });
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        popup.classList.remove('is-visible');
+      });
+    }
 
     popup.addEventListener('click', function(e) {
       if (e.target === popup) {
+        popup.classList.remove('is-visible');
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && popup.classList.contains('is-visible')) {
         popup.classList.remove('is-visible');
       }
     });
@@ -535,6 +698,7 @@
     
     timers.forEach(function(timer) {
       var endDate = new Date(timer.dataset.end).getTime();
+      if (isNaN(endDate)) return;
       
       function updateTimer() {
         var now = new Date().getTime();
@@ -555,10 +719,38 @@
         var minutesEl = timer.querySelector('[data-minutes]');
         var secondsEl = timer.querySelector('[data-seconds]');
 
-        if (daysEl) daysEl.textContent = days.toString().padStart(2, '0');
-        if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
-        if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
-        if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+        if (daysEl) {
+          var newDays = days.toString().padStart(2, '0');
+          if (daysEl.textContent !== newDays) {
+            daysEl.classList.add('flip');
+            setTimeout(function() { daysEl.classList.remove('flip'); }, 300);
+          }
+          daysEl.textContent = newDays;
+        }
+        if (hoursEl) {
+          var newHours = hours.toString().padStart(2, '0');
+          if (hoursEl.textContent !== newHours) {
+            hoursEl.classList.add('flip');
+            setTimeout(function() { hoursEl.classList.remove('flip'); }, 300);
+          }
+          hoursEl.textContent = newHours;
+        }
+        if (minutesEl) {
+          var newMins = minutes.toString().padStart(2, '0');
+          if (minutesEl.textContent !== newMins) {
+            minutesEl.classList.add('flip');
+            setTimeout(function() { minutesEl.classList.remove('flip'); }, 300);
+          }
+          minutesEl.textContent = newMins;
+        }
+        if (secondsEl) {
+          var newSecs = seconds.toString().padStart(2, '0');
+          if (secondsEl.textContent !== newSecs) {
+            secondsEl.classList.add('flip');
+            setTimeout(function() { secondsEl.classList.remove('flip'); }, 300);
+          }
+          secondsEl.textContent = newSecs;
+        }
       }
 
       updateTimer();
@@ -567,30 +759,62 @@
   };
 
   /**
-   * Image Gallery
+   * Product Gallery
    */
-  DropPro.initProductGallery = function(container) {
-    if (!container) return;
+  DropPro.initProductGallery = function() {
+    var galleries = document.querySelectorAll('.product-gallery');
+    
+    galleries.forEach(function(gallery) {
+      var mainImage = gallery.querySelector('.product-gallery-main img');
+      var thumbs = gallery.querySelectorAll('.product-gallery-thumb');
+      
+      if (!mainImage || !thumbs.length) return;
 
-    var mainImage = container.querySelector('.product-gallery-main img');
-    var thumbs = container.querySelectorAll('.product-gallery-thumb');
+      thumbs.forEach(function(thumb) {
+        thumb.addEventListener('click', function() {
+          var newSrc = this.dataset.src;
+          var newSrcset = this.dataset.srcset;
 
-    thumbs.forEach(function(thumb) {
-      thumb.addEventListener('click', function() {
-        var newSrc = this.dataset.src;
-        var newSrcset = this.dataset.srcset;
+          // Animate image change
+          mainImage.style.opacity = '0';
+          mainImage.style.transform = 'scale(0.95)';
+          
+          setTimeout(function() {
+            mainImage.src = newSrc;
+            if (newSrcset) mainImage.srcset = newSrcset;
+            mainImage.style.opacity = '1';
+            mainImage.style.transform = 'scale(1)';
+          }, 200);
 
-        mainImage.src = newSrc;
-        if (newSrcset) mainImage.srcset = newSrcset;
-
-        thumbs.forEach(function(t) { t.classList.remove('is-active'); });
-        this.classList.add('is-active');
+          thumbs.forEach(function(t) { t.classList.remove('is-active'); });
+          this.classList.add('is-active');
+        });
       });
+
+      // Add zoom on hover for main image
+      var mainContainer = gallery.querySelector('.product-gallery-main');
+      if (mainContainer) {
+        mainContainer.addEventListener('mousemove', function(e) {
+          var rect = this.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width * 100;
+          var y = (e.clientY - rect.top) / rect.height * 100;
+          mainImage.style.transformOrigin = x + '% ' + y + '%';
+        });
+
+        mainContainer.addEventListener('mouseenter', function() {
+          mainImage.style.transform = 'scale(1.5)';
+        });
+
+        mainContainer.addEventListener('mouseleave', function() {
+          mainImage.style.transform = 'scale(1)';
+          mainImage.style.transformOrigin = 'center center';
+        });
+      }
     });
   };
 
   /**
-   * Visitor Counter (simulated)
+   * Visitor Counter
    */
   DropPro.initVisitorCounter = function() {
     var counters = document.querySelectorAll('.visitor-count-number');
@@ -602,13 +826,125 @@
       
       counter.textContent = current;
 
-      // Randomly update
+      // Randomly update with animation
       setInterval(function() {
         var change = Math.random() > 0.5 ? 1 : -1;
-        current = Math.max(min, Math.min(max, current + change));
-        counter.textContent = current;
-      }, 30000);
+        var newValue = Math.max(min, Math.min(max, current + change));
+        
+        if (newValue !== current) {
+          counter.classList.add('counter-change');
+          setTimeout(function() {
+            counter.textContent = newValue;
+            counter.classList.remove('counter-change');
+          }, 150);
+          current = newValue;
+        }
+      }, 8000 + Math.random() * 7000);
     });
+  };
+
+  /**
+   * Quick Add to Cart
+   */
+  DropPro.initQuickAdd = function() {
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('[data-add-to-cart]');
+      if (!btn) return;
+
+      e.preventDefault();
+      var variantId = btn.dataset.variantId;
+      if (!variantId) return;
+
+      var originalText = btn.textContent;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-small"></span> Adding...';
+
+      DropPro.cart.add([{ id: parseInt(variantId), quantity: 1 }])
+        .then(function() {
+          btn.textContent = '✓ Added!';
+          btn.classList.add('btn-success');
+          setTimeout(function() {
+            btn.textContent = originalText;
+            btn.classList.remove('btn-success');
+            btn.disabled = false;
+          }, 2000);
+        })
+        .catch(function() {
+          btn.textContent = 'Error';
+          setTimeout(function() {
+            btn.textContent = originalText;
+            btn.disabled = false;
+          }, 2000);
+        });
+    });
+  };
+
+  /**
+   * Smooth Scroll
+   */
+  DropPro.initSmoothScroll = function() {
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        var target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          var headerHeight = document.querySelector('.header')?.offsetHeight || 0;
+          var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  };
+
+  /**
+   * Lazy Load Images
+   */
+  DropPro.initLazyLoad = function() {
+    if ('loading' in HTMLImageElement.prototype) return; // Native lazy loading supported
+
+    var lazyImages = document.querySelectorAll('img[loading="lazy"]');
+    
+    var imageObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var img = entry.target;
+          img.src = img.dataset.src || img.src;
+          if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+          imageObserver.unobserve(img);
+        }
+      });
+    }, {
+      rootMargin: '50px 0px'
+    });
+
+    lazyImages.forEach(function(img) {
+      imageObserver.observe(img);
+    });
+  };
+
+  /**
+   * Parallax Effect
+   */
+  DropPro.initParallax = function() {
+    var parallaxElements = document.querySelectorAll('[data-parallax]');
+    if (!parallaxElements.length) return;
+
+    window.addEventListener('scroll', DropPro.utils.throttle(function() {
+      var scrolled = window.pageYOffset;
+      
+      parallaxElements.forEach(function(el) {
+        var speed = parseFloat(el.dataset.parallax) || 0.5;
+        var yPos = -(scrolled * speed);
+        el.style.transform = 'translate3d(0, ' + yPos + 'px, 0)';
+      });
+    }, 16));
   };
 
 })();

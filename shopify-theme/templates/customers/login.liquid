@@ -1,0 +1,119 @@
+{%- comment -%}
+  Customer Login Template
+{%- endcomment -%}
+
+<div class="customer-template section-padding">
+  <div class="page-width">
+    <div class="customer-form-wrapper">
+      <div id="customer-login">
+        <h1 class="customer-title">{{ 'customer.login.title' | t }}</h1>
+        
+        {%- form 'customer_login' -%}
+          {%- if form.errors -%}
+            <div class="form-error">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+          
+          <div class="form-group">
+            <label for="customer-email" class="form-label">{{ 'customer.login.email' | t }}</label>
+            <input type="email" id="customer-email" name="customer[email]" class="form-input" required autocomplete="email">
+          </div>
+          
+          <div class="form-group">
+            <label for="customer-password" class="form-label">{{ 'customer.login.password' | t }}</label>
+            <input type="password" id="customer-password" name="customer[password]" class="form-input" required autocomplete="current-password">
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-full">{{ 'customer.login.sign_in' | t }}</button>
+        {%- endform -%}
+        
+        <div class="customer-links">
+          <a href="#recover" id="recover-link">{{ 'customer.login.forgot_password' | t }}</a>
+          <a href="{{ routes.account_register_url }}">Create Account</a>
+        </div>
+      </div>
+      
+      <div id="recover-password" style="display: none;">
+        <h1 class="customer-title">{{ 'customer.recover_password.title' | t }}</h1>
+        <p>{{ 'customer.recover_password.subtext' | t }}</p>
+        
+        {%- form 'recover_customer_password' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="form-success">{{ 'customer.recover_password.success' | t }}</div>
+          {%- endif -%}
+          
+          <div class="form-group">
+            <label for="recover-email" class="form-label">{{ 'customer.recover_password.email' | t }}</label>
+            <input type="email" id="recover-email" name="email" class="form-input" required autocomplete="email">
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-full">{{ 'customer.recover_password.submit' | t }}</button>
+        {%- endform -%}
+        
+        <div class="customer-links">
+          <a href="#login" id="login-link">{{ 'customer.recover_password.cancel' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .customer-form-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .customer-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .customer-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+  }
+  
+  .form-error {
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--color-sale);
+    padding: 1rem;
+    border-radius: var(--input-radius);
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-success {
+    background: rgba(22, 163, 74, 0.1);
+    color: #16a34a;
+    padding: 1rem;
+    border-radius: var(--input-radius);
+    margin-bottom: 1.5rem;
+  }
+</style>
+
+<script>
+  const recoverLink = document.getElementById('recover-link');
+  const loginLink = document.getElementById('login-link');
+  const loginForm = document.getElementById('customer-login');
+  const recoverForm = document.getElementById('recover-password');
+  
+  recoverLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    loginForm.style.display = 'none';
+    recoverForm.style.display = 'block';
+  });
+  
+  loginLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    recoverForm.style.display = 'none';
+    loginForm.style.display = 'block';
+  });
+  
+  if (window.location.hash === '#recover') {
+    loginForm.style.display = 'none';
+    recoverForm.style.display = 'block';
+  }
+</script>

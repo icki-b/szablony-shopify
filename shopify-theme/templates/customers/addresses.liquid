@@ -1,0 +1,163 @@
+{%- comment -%}
+  Customer Addresses Template
+{%- endcomment -%}
+
+<div class="customer-template section-padding">
+  <div class="page-width">
+    <h1 class="customer-title">{{ 'customer.addresses.title' | t }}</h1>
+    
+    <div class="addresses-grid">
+      {%- comment -%} Add New Address {%- endcomment -%}
+      <div class="address-card add-address">
+        <button type="button" id="add-address-toggle" class="add-address-btn">
+          {% render 'icon', icon: 'plus', size: 24 %}
+          {{ 'customer.addresses.add_new' | t }}
+        </button>
+        
+        <div id="add-address-form" class="address-form" style="display: none;">
+          {%- form 'customer_address', customer.new_address -%}
+            {% render 'address-form', form: form %}
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">{{ 'customer.addresses.add' | t }}</button>
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('add-address-form').style.display='none'">{{ 'customer.addresses.cancel' | t }}</button>
+            </div>
+          {%- endform -%}
+        </div>
+      </div>
+      
+      {%- comment -%} Existing Addresses {%- endcomment -%}
+      {%- for address in customer.addresses -%}
+        <div class="address-card">
+          <div class="address-content">
+            {%- if address == customer.default_address -%}
+              <span class="address-default-badge">Default</span>
+            {%- endif -%}
+            <p>{{ address.name }}</p>
+            <p>{{ address.address1 }}</p>
+            {%- if address.address2 != blank -%}<p>{{ address.address2 }}</p>{%- endif -%}
+            <p>{{ address.city }}, {{ address.province_code }} {{ address.zip }}</p>
+            <p>{{ address.country }}</p>
+            {%- if address.phone != blank -%}<p>{{ address.phone }}</p>{%- endif -%}
+          </div>
+          
+          <div class="address-actions">
+            <button type="button" class="btn btn-small btn-secondary" onclick="toggleEditForm({{ forloop.index }})">
+              {{ 'customer.addresses.edit' | t }}
+            </button>
+            <button type="button" class="btn btn-small" onclick="deleteAddress({{ address.id }})">
+              {{ 'customer.addresses.delete' | t }}
+            </button>
+          </div>
+          
+          <div id="edit-address-{{ forloop.index }}" class="address-form" style="display: none;">
+            {%- form 'customer_address', address -%}
+              {% render 'address-form', form: form %}
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ 'customer.addresses.update' | t }}</button>
+                <button type="button" class="btn btn-secondary" onclick="toggleEditForm({{ forloop.index }})">{{ 'customer.addresses.cancel' | t }}</button>
+              </div>
+            {%- endform -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    
+    <a href="{{ routes.account_url }}" class="back-link">&larr; Back to Account</a>
+  </div>
+</div>
+
+<style>
+  .addresses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .address-card {
+    background: var(--color-background-secondary);
+    padding: 1.5rem;
+    border-radius: var(--card-radius);
+  }
+  
+  .add-address-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 150px;
+    background: transparent;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--card-radius);
+    color: var(--color-text-light);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .add-address-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  
+  .address-default-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+  }
+  
+  .address-content p {
+    margin: 0;
+    line-height: 1.6;
+  }
+  
+  .address-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .address-form {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>
+
+<script>
+  document.getElementById('add-address-toggle').addEventListener('click', function() {
+    document.getElementById('add-address-form').style.display = 'block';
+    this.style.display = 'none';
+  });
+  
+  function toggleEditForm(index) {
+    const form = document.getElementById('edit-address-' + index);
+    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+  }
+  
+  function deleteAddress(id) {
+    if (confirm('{{ 'customer.addresses.delete_confirm' | t }}')) {
+      Shopify.postLink('/account/addresses/' + id, { parameters: { _method: 'delete' } });
+    }
+  }
+</script>

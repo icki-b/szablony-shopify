@@ -1,0 +1,162 @@
+{%- comment -%}
+  Customer Order Template
+{%- endcomment -%}
+
+<div class="customer-template section-padding">
+  <div class="page-width">
+    <h1 class="customer-title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <p class="order-date">{{ 'customer.order.date' | t: date: order.created_at | date: '%B %d, %Y' }}</p>
+    
+    {%- if order.cancelled -%}
+      <div class="order-cancelled">
+        {{ 'customer.order.cancelled' | t: date: order.cancelled_at | date: '%B %d, %Y' }}
+        {%- if order.cancel_reason -%}
+          <br>{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
+    <div class="order-grid">
+      <div class="order-items">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>{{ 'customer.order.product' | t }}</th>
+              <th>{{ 'customer.order.sku' | t }}</th>
+              <th>{{ 'customer.order.price' | t }}</th>
+              <th>{{ 'customer.order.quantity' | t }}</th>
+              <th>{{ 'customer.order.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr>
+                <td>
+                  <a href="{{ line_item.product.url }}">{{ line_item.title }}</a>
+                  {%- if line_item.fulfillment -%}
+                    <p class="fulfillment-status">{{ line_item.fulfillment.tracking_company }}</p>
+                  {%- endif -%}
+                </td>
+                <td>{{ line_item.sku | default: '-' }}</td>
+                <td>{{ line_item.original_price | money }}</td>
+                <td>{{ line_item.quantity }}</td>
+                <td>{{ line_item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">{{ 'customer.order.subtotal' | t }}</td>
+              <td>{{ order.line_items_subtotal_price | money }}</td>
+            </tr>
+            {%- for discount in order.discounts -%}
+              <tr>
+                <td colspan="4">{{ 'customer.order.discount' | t }} ({{ discount.code }})</td>
+                <td>-{{ discount.savings | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for shipping_method in order.shipping_methods -%}
+              <tr>
+                <td colspan="4">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</td>
+                <td>{{ shipping_method.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for tax_line in order.tax_lines -%}
+              <tr>
+                <td colspan="4">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</td>
+                <td>{{ tax_line.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            <tr class="order-total">
+              <td colspan="4">{{ 'customer.order.total' | t }}</td>
+              <td>{{ order.total_price | money }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      
+      <div class="order-addresses">
+        <div class="order-address">
+          <h3>{{ 'customer.order.billing_address' | t }}</h3>
+          <p><strong>{{ 'customer.order.payment_status' | t }}:</strong> {{ order.financial_status_label }}</p>
+          {{ order.billing_address | format_address }}
+        </div>
+        
+        <div class="order-address">
+          <h3>{{ 'customer.order.shipping_address' | t }}</h3>
+          <p><strong>{{ 'customer.order.fulfillment_status' | t }}:</strong> {{ order.fulfillment_status_label | default: 'Unfulfilled' }}</p>
+          {{ order.shipping_address | format_address }}
+        </div>
+      </div>
+    </div>
+    
+    <a href="{{ routes.account_url }}" class="back-link">&larr; Back to Account</a>
+  </div>
+</div>
+
+<style>
+  .order-date {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+  
+  .order-cancelled {
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--color-sale);
+    padding: 1rem;
+    border-radius: var(--input-radius);
+    margin-bottom: 2rem;
+  }
+  
+  .order-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 3rem;
+    margin-bottom: 2rem;
+  }
+  
+  @media (max-width: 990px) {
+    .order-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .order-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .order-table th,
+  .order-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .order-table tfoot td {
+    border-bottom: none;
+  }
+  
+  .order-total td {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  
+  .fulfillment-status {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    margin-top: 0.25rem;
+  }
+  
+  .order-address {
+    background: var(--color-background-secondary);
+    padding: 1.5rem;
+    border-radius: var(--card-radius);
+    margin-bottom: 1rem;
+  }
+  
+  .order-address h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+</style>

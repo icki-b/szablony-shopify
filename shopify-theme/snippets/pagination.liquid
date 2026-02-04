@@ -1,0 +1,96 @@
+{%- comment -%}
+  Pagination Snippet
+{%- endcomment -%}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="Pagination">
+    <ul class="pagination-list">
+      {%- if paginate.previous -%}
+        <li>
+          <a href="{{ paginate.previous.url }}" class="pagination-link pagination-prev" aria-label="Previous page">
+            {% render 'icon', icon: 'chevron-down', size: 18 %}
+          </a>
+        </li>
+      {%- endif -%}
+      
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}
+          <li>
+            <a href="{{ part.url }}" class="pagination-link">{{ part.title }}</a>
+          </li>
+        {%- elsif part.title == paginate.current_page -%}
+          <li>
+            <span class="pagination-link is-current" aria-current="page">{{ part.title }}</span>
+          </li>
+        {%- else -%}
+          <li>
+            <span class="pagination-ellipsis">{{ part.title }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if paginate.next -%}
+        <li>
+          <a href="{{ paginate.next.url }}" class="pagination-link pagination-next" aria-label="Next page">
+            {% render 'icon', icon: 'chevron-right', size: 18 %}
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}
+
+<style>
+  .pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .pagination-list {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .pagination-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 0.75rem;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--input-radius);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  
+  .pagination-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  
+  .pagination-link.is-current {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+  
+  .pagination-ellipsis {
+    padding: 0 0.5rem;
+    color: var(--color-text-light);
+  }
+  
+  .pagination-prev svg {
+    transform: rotate(90deg);
+  }
+</style>

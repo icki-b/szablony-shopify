@@ -1,0 +1,114 @@
+{%- comment -%}
+  Customer Account Template
+{%- endcomment -%}
+
+<div class="customer-template section-padding">
+  <div class="page-width">
+    <div class="account-header">
+      <h1 class="customer-title">{{ 'customer.account.title' | t }}</h1>
+      <a href="{{ routes.account_logout_url }}" class="btn btn-secondary btn-small">
+        {{ 'customer.account.logout' | t }}
+      </a>
+    </div>
+    
+    <div class="account-grid">
+      <div class="account-info">
+        <h2>{{ 'customer.account.details' | t }}</h2>
+        <p>{{ customer.name }}</p>
+        <p>{{ customer.email }}</p>
+        <a href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t }}</a>
+      </div>
+      
+      <div class="account-orders">
+        <h2>{{ 'customer.orders.title' | t }}</h2>
+        
+        {%- if customer.orders.size > 0 -%}
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>{{ 'customer.orders.order_number' | t }}</th>
+                <th>{{ 'customer.orders.date' | t }}</th>
+                <th>{{ 'customer.orders.payment_status' | t }}</th>
+                <th>{{ 'customer.orders.fulfillment_status' | t }}</th>
+                <th>{{ 'customer.orders.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                  <td>{{ order.created_at | date: '%B %d, %Y' }}</td>
+                  <td>{{ order.financial_status_label }}</td>
+                  <td>{{ order.fulfillment_status_label | default: 'Unfulfilled' }}</td>
+                  <td>{{ order.total_price | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- else -%}
+          <p>{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .account-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  
+  .account-header .customer-title {
+    margin-bottom: 0;
+  }
+  
+  .account-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+  }
+  
+  @media (max-width: 990px) {
+    .account-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .account-info {
+    background: var(--color-background-secondary);
+    padding: 2rem;
+    border-radius: var(--card-radius);
+  }
+  
+  .account-info h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  
+  .orders-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .orders-table th,
+  .orders-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .orders-table th {
+    font-weight: 600;
+    background: var(--color-background-secondary);
+  }
+  
+  @media (max-width: 749px) {
+    .orders-table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+</style>

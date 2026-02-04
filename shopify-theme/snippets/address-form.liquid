@@ -1,0 +1,83 @@
+{%- comment -%}
+  Address Form Snippet
+{%- endcomment -%}
+
+<div class="form-row">
+  <div class="form-group">
+    <label for="address-first-name" class="form-label">{{ 'customer.addresses.first_name' | t }}</label>
+    <input type="text" id="address-first-name" name="address[first_name]" value="{{ form.first_name }}" class="form-input" autocomplete="given-name">
+  </div>
+  
+  <div class="form-group">
+    <label for="address-last-name" class="form-label">{{ 'customer.addresses.last_name' | t }}</label>
+    <input type="text" id="address-last-name" name="address[last_name]" value="{{ form.last_name }}" class="form-input" autocomplete="family-name">
+  </div>
+</div>
+
+<div class="form-group">
+  <label for="address-company" class="form-label">{{ 'customer.addresses.company' | t }}</label>
+  <input type="text" id="address-company" name="address[company]" value="{{ form.company }}" class="form-input" autocomplete="organization">
+</div>
+
+<div class="form-group">
+  <label for="address-address1" class="form-label">{{ 'customer.addresses.address1' | t }}</label>
+  <input type="text" id="address-address1" name="address[address1]" value="{{ form.address1 }}" class="form-input" required autocomplete="address-line1">
+</div>
+
+<div class="form-group">
+  <label for="address-address2" class="form-label">{{ 'customer.addresses.address2' | t }}</label>
+  <input type="text" id="address-address2" name="address[address2]" value="{{ form.address2 }}" class="form-input" autocomplete="address-line2">
+</div>
+
+<div class="form-row">
+  <div class="form-group">
+    <label for="address-city" class="form-label">{{ 'customer.addresses.city' | t }}</label>
+    <input type="text" id="address-city" name="address[city]" value="{{ form.city }}" class="form-input" required autocomplete="address-level2">
+  </div>
+  
+  <div class="form-group">
+    <label for="address-country" class="form-label">{{ 'customer.addresses.country' | t }}</label>
+    <select id="address-country" name="address[country]" class="form-select" data-default="{{ form.country }}" autocomplete="country">
+      {{ all_country_option_tags }}
+    </select>
+  </div>
+</div>
+
+<div class="form-row">
+  <div class="form-group">
+    <label for="address-province" class="form-label">{{ 'customer.addresses.province' | t }}</label>
+    <select id="address-province" name="address[province]" class="form-select" data-default="{{ form.province }}" autocomplete="address-level1">
+    </select>
+  </div>
+  
+  <div class="form-group">
+    <label for="address-zip" class="form-label">{{ 'customer.addresses.zip' | t }}</label>
+    <input type="text" id="address-zip" name="address[zip]" value="{{ form.zip }}" class="form-input" required autocomplete="postal-code">
+  </div>
+</div>
+
+<div class="form-group">
+  <label for="address-phone" class="form-label">{{ 'customer.addresses.phone' | t }}</label>
+  <input type="tel" id="address-phone" name="address[phone]" value="{{ form.phone }}" class="form-input" autocomplete="tel">
+</div>
+
+<div class="form-group">
+  <label class="checkbox-label">
+    <input type="checkbox" name="address[default]" value="1" {% if form.default %}checked{% endif %}>
+    {{ 'customer.addresses.set_default' | t }}
+  </label>
+</div>
+
+<style>
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  
+  .checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+  }
+</style>

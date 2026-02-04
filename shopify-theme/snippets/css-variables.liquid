@@ -1,0 +1,72 @@
+{%- comment -%}
+  CSS Variables - Define theme-wide CSS custom properties
+{%- endcomment -%}
+
+<style>
+  :root {
+    /* Colors */
+    --color-primary: {{ settings.color_primary }};
+    --color-primary-rgb: {{ settings.color_primary | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-secondary: {{ settings.color_secondary }};
+    --color-accent: {{ settings.color_accent }};
+    --color-background: {{ settings.color_background }};
+    --color-background-secondary: {{ settings.color_background_secondary }};
+    --color-text: {{ settings.color_text }};
+    --color-text-light: {{ settings.color_text_light }};
+    --color-heading: {{ settings.color_heading }};
+    --color-button: {{ settings.color_button }};
+    --color-button-rgb: {{ settings.color_button | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-button-text: {{ settings.color_button_text }};
+    --color-sale: {{ settings.color_sale }};
+    --color-border: #e2e8f0;
+    
+    /* Announcement Bar */
+    --announcement-bg: {{ settings.announcement_bg }};
+    --announcement-text: {{ settings.announcement_text_color }};
+    
+    /* Typography */
+    --font-body-family: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+    --font-body-style: {{ settings.font_body.style }};
+    --font-body-weight: {{ settings.font_body.weight }};
+    --font-body-size: {{ settings.font_body_scale | divided_by: 100.0 }}rem;
+    
+    --font-heading-family: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+    --font-heading-style: {{ settings.font_heading.style }};
+    --font-heading-weight: {{ settings.font_heading.weight }};
+    --font-heading-size: {{ settings.font_heading_scale | divided_by: 100.0 }}rem;
+    
+    /* Layout */
+    --page-width: 1320px;
+    --grid-gutter: 1.5rem;
+    --section-padding: 4rem;
+    
+    /* Border Radius */
+    --button-radius: 6px;
+    --input-radius: 6px;
+    --card-radius: 12px;
+    
+    /* Logo */
+    --logo-width: {{ settings.logo_width }}px;
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.5s ease;
+  }
+  
+  @media (max-width: 990px) {
+    :root {
+      --section-padding: 3rem;
+      --grid-gutter: 1rem;
+    }
+  }
+  
+  @media (max-width: 749px) {
+    :root {
+      --section-padding: 2rem;
+    }
+  }
+</style>
+
+{{ settings.font_body | font_face: font_display: 'swap' }}
+{{ settings.font_heading | font_face: font_display: 'swap' }}

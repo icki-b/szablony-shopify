@@ -1,0 +1,180 @@
+{%- comment -%}
+  Cart Drawer Snippet
+  Slide-out cart drawer with upsells and free shipping bar
+{%- endcomment -%}
+
+<div class="cart-drawer-overlay" aria-hidden="true"></div>
+
+<cart-drawer class="cart-drawer" aria-hidden="true" role="dialog" aria-label="{{ 'cart.general.title' | t }}">
+  <div class="cart-drawer-header">
+    <h2 class="cart-drawer-title">
+      {{ 'cart.general.title' | t }}
+      <span class="cart-count">{{ cart.item_count }}</span>
+    </h2>
+    <button class="cart-drawer-close" aria-label="{{ 'accessibility.close' | t }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  
+  {%- comment -%} Free Shipping Bar {%- endcomment -%}
+  {%- if settings.free_shipping_bar_enabled -%}
+    {%- liquid
+      assign threshold = settings.free_shipping_threshold | times: 100
+      assign cart_total = cart.total_price
+      assign remaining = threshold | minus: cart_total
+      assign progress = cart_total | times: 100.0 | divided_by: threshold
+      if progress > 100
+        assign progress = 100
+      endif
+    -%}
+    <div class="free-shipping-bar" data-threshold="{{ settings.free_shipping_threshold }}">
+      <div class="free-shipping-progress">
+        <div class="free-shipping-fill" style="width: {{ progress }}%"></div>
+      </div>
+      <p class="free-shipping-text">
+        {%- if remaining <= 0 -%}
+          <span class="free-shipping-achieved">{{ 'cart.free_shipping.achieved' | t }}</span>
+        {%- else -%}
+          {{ 'cart.free_shipping.remaining_html' | t: amount: remaining | money }}
+        {%- endif -%}
+      </p>
+    </div>
+  {%- endif -%}
+  
+  {%- comment -%} Cart Items {%- endcomment -%}
+  <div class="cart-drawer-items">
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty">
+        <svg class="cart-empty-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+          {{ 'cart.general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- else -%}
+      {%- for item in cart.items -%}
+        <div class="cart-item" data-line="{{ forloop.index }}" data-variant-id="{{ item.variant_id }}">
+          <div class="cart-item-image">
+            <a href="{{ item.url }}">
+              {%- if item.image -%}
+                <img 
+                  src="{{ item.image | image_url: width: 160 }}" 
+                  alt="{{ item.title | escape }}"
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </a>
+          </div>
+          
+          <div class="cart-item-content">
+            <a href="{{ item.url }}" class="cart-item-title">{{ item.product.title }}</a>
+            
+            {%- if item.variant.title != 'Default Title' -%}
+              <p class="cart-item-variant">{{ item.variant.title }}</p>
+            {%- endif -%}
+            
+            <div class="cart-item-price">
+              {%- if item.original_price > item.final_price -%}
+                <span class="price price-sale">{{ item.final_price | money }}</span>
+                <span class="price-compare">{{ item.original_price | money }}</span>
+              {%- else -%}
+                <span class="price">{{ item.final_price | money }}</span>
+              {%- endif -%}
+            </div>
+            
+            <div class="cart-item-actions">
+              <div class="cart-item-quantity">
+                <button type="button" data-action="decrease" aria-label="{{ 'products.product.quantity.decrease' | t }}">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+                <span class="cart-item-qty">{{ item.quantity }}</span>
+                <button type="button" data-action="increase" aria-label="{{ 'products.product.quantity.increase' | t }}">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="cart-item-remove">
+                {{ 'cart.general.remove' | t }}
+              </button>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+  
+  {%- comment -%} Cart Upsells {%- endcomment -%}
+  {%- if settings.cart_upsell_enabled and cart.item_count > 0 -%}
+    {%- assign upsell_products = collections['upsells'].products | default: collections['all'].products -%}
+    {%- if upsell_products.size > 0 -%}
+      <div class="cart-upsells">
+        <h3 class="cart-upsells-title">{{ settings.cart_upsell_title | default: 'cart.upsell.title' | t }}</h3>
+        {%- for product in upsell_products limit: 2 -%}
+          {%- unless cart.items | map: 'product_id' | contains: product.id -%}
+            <div class="cart-upsell-item">
+              <div class="cart-upsell-image">
+                {%- if product.featured_image -%}
+                  <img 
+                    src="{{ product.featured_image | image_url: width: 96 }}" 
+                    alt="{{ product.title | escape }}"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </div>
+              <div class="cart-upsell-info">
+                <p class="cart-upsell-title">{{ product.title | truncate: 30 }}</p>
+                <p class="cart-upsell-price">{{ product.price | money }}</p>
+              </div>
+              <button 
+                class="btn btn-small btn-primary cart-upsell-add" 
+                data-variant-id="{{ product.first_available_variant.id }}"
+              >
+                {{ 'cart.upsell.add' | t }}
+              </button>
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+  
+  {%- comment -%} Cart Footer {%- endcomment -%}
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-drawer-footer">
+      {%- if settings.cart_notes_enabled -%}
+        <div class="cart-note">
+          <label for="cart-note">{{ 'cart.general.note' | t }}</label>
+          <textarea id="cart-note" name="note" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+        </div>
+      {%- endif -%}
+      
+      <div class="cart-subtotal">
+        <span class="cart-subtotal-label">{{ 'cart.general.subtotal' | t }}</span>
+        <span class="cart-subtotal-value">{{ cart.total_price | money }}</span>
+      </div>
+      
+      <p class="cart-taxes-note">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+      
+      <a href="{{ routes.checkout_url }}" class="btn btn-primary btn-large cart-checkout-btn">
+        {{ 'cart.general.checkout' | t }}
+      </a>
+    </div>
+  {%- endif -%}
+</cart-drawer>

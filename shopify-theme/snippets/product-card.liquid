@@ -1,0 +1,169 @@
+{%- comment -%}
+  Product Card Snippet
+  
+  Accepts:
+  - product: {Object} Product object
+  - show_vendor: {Boolean} Show vendor name
+  - show_quick_add: {Boolean} Show quick add button
+  - image_ratio: {String} Image aspect ratio (square, portrait, landscape)
+  - lazy_load: {Boolean} Lazy load images
+{%- endcomment -%}
+
+{%- liquid
+  assign show_vendor = show_vendor | default: false
+  assign show_quick_add = show_quick_add | default: true
+  assign image_ratio = image_ratio | default: 'square'
+  assign lazy_load = lazy_load | default: true
+  
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign save_percentage = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+-%}
+
+<div class="product-card card" data-product-id="{{ product.id }}">
+  <div class="card-image product-card-image img-zoom">
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {%- if product.featured_image -%}
+        <img
+          src="{{ product.featured_image | image_url: width: 600 }}"
+          alt="{{ product.featured_image.alt | escape | default: product.title }}"
+          width="600"
+          height="600"
+          {% if lazy_load %}loading="lazy"{% endif %}
+        >
+        {%- if product.images[1] != blank -%}
+          <img
+            class="product-card-image-hover"
+            src="{{ product.images[1] | image_url: width: 600 }}"
+            alt="{{ product.images[1].alt | escape | default: product.title }}"
+            width="600"
+            height="600"
+            loading="lazy"
+          >
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </a>
+    
+    {%- comment -%} Badges {%- endcomment -%}
+    <div class="product-card-badges">
+      {%- if on_sale -%}
+        <span class="badge badge-sale">-{{ save_percentage }}%</span>
+      {%- endif -%}
+      {%- unless product.available -%}
+        <span class="badge badge-soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- endunless -%}
+    </div>
+    
+    {%- comment -%} Quick Actions {%- endcomment -%}
+    <div class="product-card-actions">
+      <button class="product-card-action" data-quick-view="{{ product.handle }}" aria-label="Quick view">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+    
+    {%- comment -%} Quick Add Button {%- endcomment -%}
+    {%- if show_quick_add and product.available -%}
+      {%- if product.variants.size == 1 -%}
+        <button 
+          class="quick-add-btn"
+          data-add-to-cart
+          data-variant-id="{{ product.first_available_variant.id }}"
+        >
+          {{ 'products.product.add_to_cart' | t }}
+        </button>
+      {%- else -%}
+        <a href="{{ product.url }}" class="quick-add-btn">
+          {{ 'products.product.view_full_details' | t }}
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  
+  <div class="card-content">
+    {%- if show_vendor and product.vendor -%}
+      <p class="product-card-vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+    
+    <h3 class="card-title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    
+    <div class="product-card-price">
+      {%- if on_sale -%}
+        <span class="price price-sale">{{ product.price | money }}</span>
+        <span class="price-compare">{{ product.compare_at_price | money }}</span>
+        <span class="price-save">Save {{ save_percentage }}%</span>
+      {%- else -%}
+        <span class="price">{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+    
+    {%- comment -%} Color Swatches {%- endcomment -%}
+    {%- if product.options_by_name['Color'].values.size > 1 -%}
+      <div class="product-card-swatches">
+        {%- for color in product.options_by_name['Color'].values limit: 4 -%}
+          <span 
+            class="product-card-swatch" 
+            style="background-color: {{ color | handle | replace: '-', '' }};"
+            title="{{ color }}"
+          ></span>
+        {%- endfor -%}
+        {%- if product.options_by_name['Color'].values.size > 4 -%}
+          <span class="product-card-swatch-more">+{{ product.options_by_name['Color'].values.size | minus: 4 }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .product-card-image {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  
+  .product-card-image-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  
+  .product-card:hover .product-card-image-hover {
+    opacity: 1;
+  }
+  
+  .product-card-vendor {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .product-card-swatches {
+    display: flex;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+  
+  .product-card-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+  }
+  
+  .product-card-swatch-more {
+    font-size: 0.6875rem;
+    color: var(--color-text-light);
+  }
+</style>

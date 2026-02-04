@@ -1,0 +1,243 @@
+{%- comment -%}
+  Footer Section
+  Main site footer with links, newsletter, and social
+{%- endcomment -%}
+
+<footer class="footer" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    {%- comment -%} Newsletter Section {%- endcomment -%}
+    {%- if settings.footer_newsletter_enabled -%}
+    <div class="footer-newsletter">
+      <div class="footer-newsletter-content">
+        <h3 class="footer-newsletter-title">{{ settings.footer_newsletter_title | default: 'Subscribe & Save 10%' }}</h3>
+        <p class="footer-newsletter-text">{{ settings.footer_newsletter_text | default: 'Get exclusive deals and updates straight to your inbox' }}</p>
+      </div>
+      <form method="post" action="/contact#contact_form" class="footer-newsletter-form">
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="footer-newsletter-input-wrapper">
+          <input 
+            type="email" 
+            name="contact[email]" 
+            placeholder="{{ 'general.newsletter_form.newsletter_email' | t }}"
+            required
+            class="footer-newsletter-input"
+          >
+          <button type="submit" class="btn btn-primary footer-newsletter-btn">
+            {{ 'general.newsletter_form.submit' | t }}
+          </button>
+        </div>
+      </form>
+    </div>
+    {%- endif -%}
+    
+    {%- comment -%} Footer Grid {%- endcomment -%}
+    <div class="footer-grid">
+      {%- comment -%} About Block {%- endcomment -%}
+      <div class="footer-block">
+        {%- if settings.logo != blank -%}
+          <img 
+            src="{{ settings.logo | image_url: width: 200 }}" 
+            alt="{{ shop.name }}"
+            width="120"
+            height="auto"
+            class="footer-logo"
+            loading="lazy"
+            style="filter: brightness(0) invert(1);"
+          >
+        {%- else -%}
+          <h4 class="footer-logo-text">{{ shop.name }}</h4>
+        {%- endif -%}
+        <p class="footer-block-text">{{ section.settings.footer_about | default: 'Your trusted destination for quality products. We deliver excellence in every order.' }}</p>
+        
+        {%- comment -%} Social Links {%- endcomment -%}
+        <div class="footer-social">
+          {%- if settings.social_facebook != blank -%}
+            <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+              {% render 'icon', icon: 'facebook', size: 20 %}
+            </a>
+          {%- endif -%}
+          {%- if settings.social_instagram != blank -%}
+            <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+              {% render 'icon', icon: 'instagram', size: 20 %}
+            </a>
+          {%- endif -%}
+          {%- if settings.social_twitter != blank -%}
+            <a href="{{ settings.social_twitter }}" target="_blank" rel="noopener" aria-label="Twitter">
+              {% render 'icon', icon: 'twitter', size: 20 %}
+            </a>
+          {%- endif -%}
+          {%- if settings.social_tiktok != blank -%}
+            <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">
+              {% render 'icon', icon: 'tiktok', size: 20 %}
+            </a>
+          {%- endif -%}
+          {%- if settings.social_youtube != blank -%}
+            <a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">
+              {% render 'icon', icon: 'youtube', size: 20 %}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+      
+      {%- comment -%} Menu Blocks {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <div class="footer-block" {{ block.shopify_attributes }}>
+              <h4 class="footer-block-title">{{ block.settings.title }}</h4>
+              <ul class="footer-links">
+                {%- for link in block.settings.menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    
+    {%- comment -%} Footer Bottom {%- endcomment -%}
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ settings.footer_copyright | default: 'All rights reserved.' }}
+      </p>
+      
+      {%- if settings.footer_payment_icons -%}
+        <div class="footer-payment-icons">
+          {{ shop.enabled_payment_types | payment_type_svg_tag }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-newsletter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  @media (max-width: 990px) {
+    .footer-newsletter {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  
+  .footer-newsletter-title {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .footer-newsletter-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+  }
+  
+  .footer-newsletter-form {
+    flex-shrink: 0;
+  }
+  
+  .footer-newsletter-input-wrapper {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  @media (max-width: 749px) {
+    .footer-newsletter-input-wrapper {
+      flex-direction: column;
+    }
+  }
+  
+  .footer-newsletter-input {
+    padding: 0.875rem 1.25rem;
+    min-width: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--input-radius);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+  }
+  
+  .footer-newsletter-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  .footer-newsletter-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+  
+  .footer-newsletter-btn {
+    white-space: nowrap;
+  }
+  
+  .footer-logo-text {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "footer_about",
+      "label": "About text",
+      "default": "Your trusted destination for quality products. We deliver excellence in every order."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "menu",
+        "settings": {
+          "title": "Shop"
+        }
+      },
+      {
+        "type": "menu",
+        "settings": {
+          "title": "Support"
+        }
+      },
+      {
+        "type": "menu",
+        "settings": {
+          "title": "Company"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,169 @@
+{%- comment -%}
+  Features Section
+  Icon grid showcasing benefits/features
+{%- endcomment -%}
+
+<section class="features-section section-padding" data-section-id="{{ section.id }}" style="background: {{ section.settings.background_color }};">
+  <div class="page-width">
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="section-header text-center reveal">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="section-title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
+    <div class="features-grid stagger-children">
+      {%- for block in section.blocks -%}
+        <div class="feature-item" {{ block.shopify_attributes }}>
+          <div class="feature-icon">
+            {%- case block.settings.icon -%}
+              {%- when 'truck' -%}
+                {% render 'icon', icon: 'truck', size: 32 %}
+              {%- when 'shield' -%}
+                {% render 'icon', icon: 'shield', size: 32 %}
+              {%- when 'refresh' -%}
+                {% render 'icon', icon: 'refresh', size: 32 %}
+              {%- when 'lock' -%}
+                {% render 'icon', icon: 'lock', size: 32 %}
+              {%- when 'check' -%}
+                {% render 'icon', icon: 'check', size: 32 %}
+              {%- when 'star' -%}
+                {% render 'icon', icon: 'star', size: 32 %}
+              {%- when 'heart' -%}
+                {% render 'icon', icon: 'heart', size: 32 %}
+              {%- else -%}
+                {% render 'icon', icon: 'check', size: 32 %}
+            {%- endcase -%}
+          </div>
+          <h3 class="feature-title">{{ block.settings.title }}</h3>
+          <p class="feature-text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    margin-bottom: 3rem;
+  }
+  
+  .section-subtitle {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 0;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Features",
+  "tag": "section",
+  "class": "section-features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "WHY CHOOSE US"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "What Makes Us Different"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f8fafc"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck (Shipping)" },
+            { "value": "shield", "label": "Shield (Security)" },
+            { "value": "refresh", "label": "Refresh (Returns)" },
+            { "value": "lock", "label": "Lock (Secure)" },
+            { "value": "check", "label": "Check (Quality)" },
+            { "value": "star", "label": "Star (Rating)" },
+            { "value": "heart", "label": "Heart (Love)" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "On all orders over $50"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "text": "On all orders over $50"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure Payment",
+            "text": "100% secure transactions"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "refresh",
+            "title": "Easy Returns",
+            "text": "30-day money back guarantee"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "star",
+            "title": "Top Rated",
+            "text": "Loved by 10,000+ customers"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

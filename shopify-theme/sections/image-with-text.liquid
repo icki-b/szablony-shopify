@@ -1,0 +1,248 @@
+{%- comment -%}
+  Image with Text Section
+  Split layout with image and text content
+{%- endcomment -%}
+
+{%- liquid
+  assign image_position = section.settings.image_position
+-%}
+
+<section 
+  class="image-text-section section-padding" 
+  data-section-id="{{ section.id }}"
+  style="background: {{ section.settings.background_color }};"
+>
+  <div class="page-width">
+    <div class="image-text-grid image-{{ image_position }}">
+      {%- comment -%} Image {%- endcomment -%}
+      <div class="image-text-media reveal">
+        {%- if section.settings.image != blank -%}
+          <img 
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            srcset="
+              {{ section.settings.image | image_url: width: 400 }} 400w,
+              {{ section.settings.image | image_url: width: 600 }} 600w,
+              {{ section.settings.image | image_url: width: 800 }} 800w
+            "
+            sizes="(max-width: 990px) 100vw, 50vw"
+            alt="{{ section.settings.image.alt | default: section.settings.title }}"
+            loading="lazy"
+            class="image-text-image"
+          >
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      
+      {%- comment -%} Content {%- endcomment -%}
+      <div class="image-text-content reveal" style="animation-delay: 0.2s">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="image-text-subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+        
+        {%- if section.settings.title != blank -%}
+          <h2 class="image-text-title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        
+        {%- if section.settings.text != blank -%}
+          <div class="image-text-description">{{ section.settings.text }}</div>
+        {%- endif -%}
+        
+        {%- comment -%} Features List {%- endcomment -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="image-text-features">
+            {%- for block in section.blocks -%}
+              <li class="image-text-feature" {{ block.shopify_attributes }}>
+                <span class="image-text-feature-icon">
+                  {% render 'icon', icon: 'check', size: 20 %}
+                </span>
+                <span>{{ block.settings.text }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link }}" class="btn btn-primary btn-large btn-hover-lift">
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .image-text-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  
+  @media (max-width: 990px) {
+    .image-text-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+  
+  .image-right .image-text-media {
+    order: 2;
+  }
+  
+  @media (max-width: 990px) {
+    .image-right .image-text-media {
+      order: 0;
+    }
+  }
+  
+  .image-text-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--card-radius);
+  }
+  
+  .image-text-subtitle {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .image-text-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .image-text-description {
+    color: var(--color-text);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  
+  .image-text-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+  }
+  
+  .image-text-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .image-text-feature-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #fff;
+    border-radius: 50%;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Image with Text",
+  "tag": "section",
+  "class": "section-image-text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "ABOUT THE PRODUCT"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Why You'll Love It"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Our product is designed with your needs in mind. Crafted from premium materials and backed by extensive research, it delivers results you can see and feel.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature text",
+          "default": "Premium quality materials"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Text",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Premium quality materials"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Designed for everyday use"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Backed by our satisfaction guarantee"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

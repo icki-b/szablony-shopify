@@ -1,0 +1,173 @@
+{%- comment -%}
+  FAQ Section
+  Accordion-style frequently asked questions
+{%- endcomment -%}
+
+<section class="faq-section-wrapper section-padding" data-section-id="{{ section.id }}" style="background: {{ section.settings.background_color }};">
+  <div class="page-width">
+    <div class="section-header text-center reveal">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.title | default: 'Frequently Asked Questions' }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="section-description">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+    
+    <div class="faq-section reveal" style="animation-delay: 0.2s">
+      {%- for block in section.blocks -%}
+        <div class="faq-item" {{ block.shopify_attributes }}>
+          <button class="faq-question" aria-expanded="false">
+            {{ block.settings.question }}
+            <span class="faq-icon">
+              {% render 'icon', icon: 'plus', size: 20 %}
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              {{ block.settings.answer }}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    
+    {%- if section.settings.cta_text != blank -%}
+      <div class="faq-cta text-center reveal" style="animation-delay: 0.3s">
+        <p>{{ section.settings.cta_text }}</p>
+        <a href="{{ section.settings.cta_link | default: routes.root_url }}" class="btn btn-primary">
+          {{ section.settings.cta_button | default: 'Contact Us' }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .section-description {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--color-text-light);
+  }
+  
+  .faq-cta {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .faq-cta p {
+    margin-bottom: 1rem;
+    color: var(--color-text-light);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "class": "section-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Description"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA text",
+      "default": "Still have questions?"
+    },
+    {
+      "type": "text",
+      "id": "cta_button",
+      "label": "Button text",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How does this product work?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Our product is designed with cutting-edge technology to deliver exceptional results. Simply follow the included instructions for best results.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "How does shipping work?",
+            "answer": "<p>We offer free shipping on all orders over $50. Orders are processed within 1-2 business days and delivered within 5-7 business days depending on your location.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We offer a 30-day money-back guarantee. If you're not completely satisfied with your purchase, simply contact us for a full refund.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Is this product safe to use?",
+            "answer": "<p>Absolutely! Our product has been thoroughly tested and meets all safety standards. It's made with premium materials and is completely safe for regular use.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you'll receive an email with tracking information. You can also log into your account to view your order status at any time.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

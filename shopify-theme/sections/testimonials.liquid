@@ -1,0 +1,184 @@
+{%- comment -%}
+  Testimonials Section
+  Customer reviews carousel/grid
+{%- endcomment -%}
+
+<section class="testimonials-section section-padding" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="testimonials-header reveal">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      <h2 class="testimonials-title">{{ section.settings.title | default: 'What Our Customers Say' }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="testimonials-subtitle">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+    
+    <div class="testimonials-grid stagger-children">
+      {%- for block in section.blocks -%}
+        <div class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-stars">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.rating -%}
+                {% render 'icon', icon: 'star', size: 18 %}
+              {%- else -%}
+                {% render 'icon', icon: 'star-empty', size: 18 %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          
+          <p class="testimonial-text">"{{ block.settings.text }}"</p>
+          
+          <div class="testimonial-author">
+            {%- if block.settings.avatar != blank -%}
+              <div class="testimonial-avatar">
+                <img 
+                  src="{{ block.settings.avatar | image_url: width: 96 }}" 
+                  alt="{{ block.settings.name }}"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                >
+              </div>
+            {%- else -%}
+              <div class="testimonial-avatar testimonial-avatar-placeholder">
+                {{ block.settings.name | slice: 0 }}
+              </div>
+            {%- endif -%}
+            <div class="testimonial-author-info">
+              <span class="testimonial-name">{{ block.settings.name }}</span>
+              {%- if block.settings.verified -%}
+                <span class="testimonial-verified">
+                  {% render 'icon', icon: 'check', size: 14 %}
+                  Verified Buyer
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonial-avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.125rem;
+    border-radius: 50%;
+  }
+  
+  .testimonial-author-info {
+    display: flex;
+    flex-direction: column;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section-testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "TESTIMONIALS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Description"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review text",
+          "default": "This product has completely changed my life! I can't imagine going back to the way things were before. Absolutely amazing quality and fast shipping."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer photo"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "text": "This product has completely changed my life! I can't imagine going back to the way things were before. Absolutely amazing quality and fast shipping.",
+            "name": "Sarah M.",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "text": "I was skeptical at first, but after using it for a week, I'm a believer. The results speak for themselves. Highly recommend to anyone on the fence!",
+            "name": "John D.",
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "text": "Best purchase I've made this year. The customer service was exceptional and the product exceeded my expectations. Will definitely buy again!",
+            "name": "Emily R.",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

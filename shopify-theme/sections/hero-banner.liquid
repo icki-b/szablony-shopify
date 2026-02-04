@@ -1,0 +1,231 @@
+{%- comment -%}
+  Hero Banner Section
+  Full-width hero with video/image background and CTA
+{%- endcomment -%}
+
+{%- liquid
+  assign hero_height = section.settings.hero_height
+  assign content_position = section.settings.content_position
+  assign text_alignment = section.settings.text_alignment
+-%}
+
+<section 
+  class="hero hero-{{ content_position }} hero-height-{{ hero_height }}" 
+  data-section-id="{{ section.id }}"
+>
+  {%- comment -%} Background {%- endcomment -%}
+  <div class="hero-bg">
+    {%- if section.settings.video != blank -%}
+      <video autoplay muted loop playsinline>
+        <source src="{{ section.settings.video }}" type="video/mp4">
+      </video>
+    {%- elsif section.settings.image != blank -%}
+      <img 
+        src="{{ section.settings.image | image_url: width: 1920 }}"
+        srcset="
+          {{ section.settings.image | image_url: width: 750 }} 750w,
+          {{ section.settings.image | image_url: width: 1100 }} 1100w,
+          {{ section.settings.image | image_url: width: 1500 }} 1500w,
+          {{ section.settings.image | image_url: width: 1920 }} 1920w
+        "
+        sizes="100vw"
+        alt="{{ section.settings.image.alt | default: section.settings.title }}"
+        loading="eager"
+        fetchpriority="high"
+      >
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    
+    <div class="hero-overlay" style="background: {{ section.settings.overlay_color }}; opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+  </div>
+  
+  {%- comment -%} Content {%- endcomment -%}
+  <div class="page-width">
+    <div class="hero-content text-{{ text_alignment }} reveal">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      
+      {%- if section.settings.title != blank -%}
+        <h1 class="hero-title">{{ section.settings.title }}</h1>
+      {%- endif -%}
+      
+      {%- if section.settings.text != blank -%}
+        <div class="hero-text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      
+      <div class="hero-buttons">
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link }}" class="btn btn-primary btn-large btn-hover-lift">
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+        
+        {%- if section.settings.button_text_2 != blank -%}
+          <a href="{{ section.settings.button_link_2 }}" class="btn btn-secondary btn-large">
+            {{ section.settings.button_text_2 }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-height-small { min-height: 400px; }
+  .hero-height-medium { min-height: 550px; }
+  .hero-height-large { min-height: 700px; }
+  .hero-height-fullscreen { min-height: 100vh; }
+  
+  .hero-left .hero-content {
+    margin-right: auto;
+  }
+  
+  .hero-center .hero-content {
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .hero-center .hero-buttons {
+    justify-content: center;
+  }
+  
+  .hero-right .hero-content {
+    margin-left: auto;
+  }
+  
+  @media (max-width: 749px) {
+    .hero-height-large,
+    .hero-height-fullscreen {
+      min-height: 500px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "url",
+      "id": "video",
+      "label": "Background video URL",
+      "info": "MP4 format recommended"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "LIMITED TIME OFFER"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Transform Your Life Today"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Discover the product that's changing everything. Join thousands of satisfied customers.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Primary button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button_text_2",
+      "label": "Secondary button text"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "hero_height",
+      "label": "Section height",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "fullscreen", "label": "Full screen" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -289,7 +289,223 @@
     DropPro.initSmoothScroll();
     DropPro.initLazyLoad();
     DropPro.initParallax();
+    DropPro.initButtonRipple();
+    DropPro.initImageHoverEffects();
+    DropPro.initFormValidation();
+    DropPro.initTooltips();
+    DropPro.initAnnouncementBar();
+    DropPro.initLoadingStates();
   });
+
+  /**
+   * Button Ripple Effect
+   */
+  DropPro.initButtonRipple = function() {
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('.btn, .btn-primary, .btn-secondary, .add-to-cart-btn');
+      if (!btn) return;
+      
+      var ripple = document.createElement('span');
+      ripple.className = 'btn-ripple';
+      
+      var rect = btn.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      
+      ripple.style.cssText = 'position:absolute;border-radius:50%;background:rgba(255,255,255,0.4);transform:scale(0);animation:rippleEffect 0.6s ease-out;pointer-events:none;left:' + x + 'px;top:' + y + 'px;width:200px;height:200px;margin-left:-100px;margin-top:-100px;';
+      
+      btn.style.position = 'relative';
+      btn.style.overflow = 'hidden';
+      btn.appendChild(ripple);
+      
+      setTimeout(function() { ripple.remove(); }, 600);
+    });
+  };
+
+  /**
+   * Enhanced Image Hover Effects
+   */
+  DropPro.initImageHoverEffects = function() {
+    var productCards = document.querySelectorAll('.product-card');
+    
+    productCards.forEach(function(card) {
+      var images = card.querySelectorAll('.card-image img');
+      var hoverImage = card.querySelector('.product-card-image-hover');
+      
+      if (hoverImage) {
+        card.addEventListener('mouseenter', function() {
+          hoverImage.style.opacity = '1';
+          hoverImage.style.transform = 'scale(1.05)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          hoverImage.style.opacity = '0';
+          hoverImage.style.transform = 'scale(1)';
+        });
+      }
+    });
+  };
+
+  /**
+   * Form Validation with Visual Feedback
+   */
+  DropPro.initFormValidation = function() {
+    var forms = document.querySelectorAll('form[data-validate]');
+    
+    forms.forEach(function(form) {
+      var inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+      
+      inputs.forEach(function(input) {
+        input.addEventListener('blur', function() {
+          validateField(this);
+        });
+        
+        input.addEventListener('input', function() {
+          if (this.classList.contains('is-invalid')) {
+            validateField(this);
+          }
+        });
+      });
+      
+      form.addEventListener('submit', function(e) {
+        var isValid = true;
+        inputs.forEach(function(input) {
+          if (!validateField(input)) {
+            isValid = false;
+          }
+        });
+        
+        if (!isValid) {
+          e.preventDefault();
+          var firstInvalid = form.querySelector('.is-invalid');
+          if (firstInvalid) {
+            firstInvalid.focus();
+            firstInvalid.classList.add('animate-shake');
+            setTimeout(function() { firstInvalid.classList.remove('animate-shake'); }, 600);
+          }
+        }
+      });
+    });
+    
+    function validateField(field) {
+      var isValid = field.checkValidity();
+      field.classList.toggle('is-valid', isValid && field.value);
+      field.classList.toggle('is-invalid', !isValid);
+      
+      var errorMsg = field.parentNode.querySelector('.field-error');
+      if (!isValid && !errorMsg) {
+        errorMsg = document.createElement('span');
+        errorMsg.className = 'field-error animate-fadeInDown';
+        errorMsg.textContent = field.validationMessage || 'This field is required';
+        field.parentNode.appendChild(errorMsg);
+      } else if (isValid && errorMsg) {
+        errorMsg.remove();
+      }
+      
+      return isValid;
+    }
+  };
+
+  /**
+   * Tooltips
+   */
+  DropPro.initTooltips = function() {
+    var tooltipTriggers = document.querySelectorAll('[data-tooltip]');
+    
+    tooltipTriggers.forEach(function(trigger) {
+      var tooltip = null;
+      
+      trigger.addEventListener('mouseenter', function() {
+        var text = this.dataset.tooltip;
+        tooltip = document.createElement('div');
+        tooltip.className = 'tooltip animate-fadeIn';
+        tooltip.textContent = text;
+        
+        document.body.appendChild(tooltip);
+        
+        var rect = trigger.getBoundingClientRect();
+        tooltip.style.cssText = 'position:fixed;background:#1f2937;color:#fff;padding:0.5rem 0.75rem;border-radius:6px;font-size:0.8125rem;z-index:9999;pointer-events:none;white-space:nowrap;';
+        tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+        tooltip.style.top = rect.top - tooltip.offsetHeight - 8 + 'px';
+      });
+      
+      trigger.addEventListener('mouseleave', function() {
+        if (tooltip) {
+          tooltip.remove();
+          tooltip = null;
+        }
+      });
+    });
+  };
+
+  /**
+   * Announcement Bar Dismiss & Auto-rotate
+   */
+  DropPro.initAnnouncementBar = function() {
+    var bar = document.querySelector('.announcement-bar');
+    if (!bar) return;
+    
+    // Dismiss functionality
+    var dismissBtn = bar.querySelector('.announcement-dismiss');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', function() {
+        bar.style.transform = 'translateY(-100%)';
+        bar.style.opacity = '0';
+        setTimeout(function() {
+          bar.style.display = 'none';
+          document.body.style.setProperty('--announcement-height', '0px');
+        }, 300);
+        sessionStorage.setItem('announcementDismissed', 'true');
+      });
+    }
+    
+    // Check if previously dismissed
+    if (sessionStorage.getItem('announcementDismissed')) {
+      bar.style.display = 'none';
+      return;
+    }
+    
+    // Auto-rotate messages
+    var messages = bar.querySelectorAll('.announcement-message');
+    if (messages.length > 1) {
+      var currentIndex = 0;
+      
+      setInterval(function() {
+        messages[currentIndex].style.opacity = '0';
+        messages[currentIndex].style.transform = 'translateY(-100%)';
+        
+        currentIndex = (currentIndex + 1) % messages.length;
+        
+        messages[currentIndex].style.display = 'block';
+        setTimeout(function() {
+          messages[currentIndex].style.opacity = '1';
+          messages[currentIndex].style.transform = 'translateY(0)';
+        }, 50);
+      }, 5000);
+    }
+  };
+
+  /**
+   * Loading States for Async Operations
+   */
+  DropPro.initLoadingStates = function() {
+    // Add loading overlay helper
+    DropPro.showLoading = function(element) {
+      if (!element) return;
+      element.classList.add('is-loading');
+      var loader = document.createElement('div');
+      loader.className = 'loading-overlay';
+      loader.innerHTML = '<div class="loading-spinner"></div>';
+      element.appendChild(loader);
+    };
+    
+    DropPro.hideLoading = function(element) {
+      if (!element) return;
+      element.classList.remove('is-loading');
+      var loader = element.querySelector('.loading-overlay');
+      if (loader) loader.remove();
+    };
+  };
 
   /**
    * Sticky Header
@@ -946,5 +1162,79 @@
       });
     }, 16));
   };
+
+  /**
+   * Copy to Clipboard
+   */
+  DropPro.copyToClipboard = function(text, successCallback) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        if (successCallback) successCallback();
+        DropPro.utils.showNotification('Copied to clipboard!', 'success');
+      }).catch(function() {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+    
+    function fallbackCopy(text) {
+      var textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        if (successCallback) successCallback();
+        DropPro.utils.showNotification('Copied to clipboard!', 'success');
+      } catch (e) {
+        DropPro.utils.showNotification('Failed to copy', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+  };
+
+  /**
+   * Share Product
+   */
+  DropPro.shareProduct = function(url, title) {
+    if (navigator.share) {
+      navigator.share({
+        title: title || document.title,
+        url: url || window.location.href
+      }).catch(function() {});
+    } else {
+      DropPro.copyToClipboard(url || window.location.href);
+    }
+  };
+
+  // Initialize share buttons
+  document.addEventListener('click', function(e) {
+    var shareBtn = e.target.closest('[data-share]');
+    if (shareBtn) {
+      e.preventDefault();
+      DropPro.shareProduct(shareBtn.dataset.shareUrl, shareBtn.dataset.shareTitle);
+    }
+  });
+
+  // Initialize coupon copy buttons
+  document.addEventListener('click', function(e) {
+    var copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      e.preventDefault();
+      var code = copyBtn.dataset.copy;
+      DropPro.copyToClipboard(code, function() {
+        var originalText = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('btn-success');
+        setTimeout(function() {
+          copyBtn.textContent = originalText;
+          copyBtn.classList.remove('btn-success');
+        }, 2000);
+      });
+    }
+  });
 
 })();

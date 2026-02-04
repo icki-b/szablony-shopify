@@ -1,0 +1,223 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "hero_height": "large",
+        "content_position": "center",
+        "text_alignment": "center",
+        "subtitle": "LIMITED TIME OFFER",
+        "title": "Transform Your Life Today",
+        "text": "<p>Discover the product that's changing everything. Join thousands of satisfied customers.</p>",
+        "button_text": "Shop Now",
+        "button_link": "",
+        "overlay_opacity": 40
+      }
+    },
+    "ticker": {
+      "type": "announcement-ticker",
+      "blocks": {
+        "msg1": {
+          "type": "message",
+          "settings": {
+            "text": "★ Free Shipping on Orders $50+"
+          }
+        },
+        "msg2": {
+          "type": "message",
+          "settings": {
+            "text": "★ 30-Day Money Back Guarantee"
+          }
+        },
+        "msg3": {
+          "type": "message",
+          "settings": {
+            "text": "★ Premium Quality Products"
+          }
+        },
+        "msg4": {
+          "type": "message",
+          "settings": {
+            "text": "★ Trusted by 10,000+ Customers"
+          }
+        }
+      },
+      "block_order": ["msg1", "msg2", "msg3", "msg4"],
+      "settings": {}
+    },
+    "featured-product": {
+      "type": "featured-product",
+      "settings": {
+        "review_count": 127
+      }
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "feature1": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "text": "On all orders over $50"
+          }
+        },
+        "feature2": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure Payment",
+            "text": "100% secure transactions"
+          }
+        },
+        "feature3": {
+          "type": "feature",
+          "settings": {
+            "icon": "refresh",
+            "title": "Easy Returns",
+            "text": "30-day money back guarantee"
+          }
+        },
+        "feature4": {
+          "type": "feature",
+          "settings": {
+            "icon": "star",
+            "title": "Top Rated",
+            "text": "Loved by 10,000+ customers"
+          }
+        }
+      },
+      "block_order": ["feature1", "feature2", "feature3", "feature4"],
+      "settings": {
+        "subtitle": "WHY CHOOSE US",
+        "title": "What Makes Us Different"
+      }
+    },
+    "image-text": {
+      "type": "image-with-text",
+      "blocks": {
+        "bullet1": {
+          "type": "feature",
+          "settings": {
+            "text": "Premium quality materials"
+          }
+        },
+        "bullet2": {
+          "type": "feature",
+          "settings": {
+            "text": "Designed for everyday use"
+          }
+        },
+        "bullet3": {
+          "type": "feature",
+          "settings": {
+            "text": "Backed by our satisfaction guarantee"
+          }
+        }
+      },
+      "block_order": ["bullet1", "bullet2", "bullet3"],
+      "settings": {
+        "image_position": "left",
+        "subtitle": "ABOUT THE PRODUCT",
+        "title": "Why You'll Love It",
+        "text": "<p>Our product is designed with your needs in mind. Crafted from premium materials and backed by extensive research, it delivers results you can see and feel.</p>",
+        "button_text": "Learn More"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "review1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "text": "This product has completely changed my life! I can't imagine going back to the way things were before. Absolutely amazing quality and fast shipping.",
+            "name": "Sarah M.",
+            "verified": true
+          }
+        },
+        "review2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "text": "I was skeptical at first, but after using it for a week, I'm a believer. The results speak for themselves. Highly recommend!",
+            "name": "John D.",
+            "verified": true
+          }
+        },
+        "review3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "text": "Best purchase I've made this year. The customer service was exceptional and the product exceeded my expectations.",
+            "name": "Emily R.",
+            "verified": true
+          }
+        }
+      },
+      "block_order": ["review1", "review2", "review3"],
+      "settings": {
+        "subtitle": "TESTIMONIALS",
+        "title": "What Our Customers Say"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How does shipping work?",
+            "answer": "<p>We offer free shipping on all orders over $50. Orders are processed within 1-2 business days and delivered within 5-7 business days.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We offer a 30-day money-back guarantee. If you're not completely satisfied, contact us for a full refund.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Is this product safe to use?",
+            "answer": "<p>Absolutely! Our product has been thoroughly tested and meets all safety standards.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you'll receive an email with tracking information.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": {
+        "subtitle": "FAQ",
+        "title": "Frequently Asked Questions",
+        "cta_text": "Still have questions?",
+        "cta_button": "Contact Us"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Subscribe & Save 10%",
+        "text": "Get exclusive deals and updates straight to your inbox",
+        "button_text": "Subscribe"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ticker",
+    "featured-product",
+    "features",
+    "image-text",
+    "testimonials",
+    "faq",
+    "newsletter"
+  ]
+}

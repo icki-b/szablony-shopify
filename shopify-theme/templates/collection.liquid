@@ -1,0 +1,83 @@
+{%- comment -%}
+  Collection Template
+  Product grid with filtering and sorting
+{%- endcomment -%}
+
+<div class="collection-template" data-section-id="{{ section.id }}">
+  {%- comment -%} Collection Header {%- endcomment -%}
+  <div class="collection-header">
+    <div class="page-width">
+      <h1 class="collection-title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-description">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+  
+  <div class="page-width">
+    {%- comment -%} Toolbar {%- endcomment -%}
+    <div class="collection-toolbar">
+      <p class="collection-count">
+        {{ 'collections.general.items_with_count' | t: count: collection.products_count }}
+      </p>
+      
+      <div class="collection-sort">
+        <label for="sort-by">{{ 'collections.sorting.title' | t }}:</label>
+        <select id="sort-by" class="form-select" onchange="window.location.href = this.value">
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.url }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+              {{ option.name }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+    
+    {%- comment -%} Products Grid {%- endcomment -%}
+    {%- if collection.products.size > 0 -%}
+      <div class="product-grid grid grid-{{ section.settings.columns }}">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+      
+      {%- comment -%} Pagination {%- endcomment -%}
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- else -%}
+      <div class="collection-empty text-center section-padding">
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+          {{ 'cart.general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Products per row",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16
+    }
+  ]
+}
+{% endschema %}

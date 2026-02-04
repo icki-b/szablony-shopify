@@ -1,0 +1,47 @@
+{%- comment -%}
+  404 Template
+  Page not found
+{%- endcomment -%}
+
+<div class="template-404 section-padding">
+  <div class="page-width text-center">
+    <h1 class="error-title">404</h1>
+    <h2 class="error-subtitle">Page Not Found</h2>
+    <p class="error-text">The page you're looking for doesn't exist or has been moved.</p>
+    <a href="{{ routes.root_url }}" class="btn btn-primary btn-large">
+      Return Home
+    </a>
+  </div>
+</div>
+
+<style>
+  .template-404 {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+  
+  .error-title {
+    font-size: 8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-primary);
+    margin-bottom: 0;
+  }
+  
+  .error-subtitle {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .error-text {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+  
+  @media (max-width: 749px) {
+    .error-title {
+      font-size: 5rem;
+    }
+  }
+</style>

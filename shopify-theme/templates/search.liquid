@@ -1,0 +1,113 @@
+{%- comment -%}
+  Search Template
+  Search results page
+{%- endcomment -%}
+
+<div class="search-template section-padding">
+  <div class="page-width">
+    <header class="search-header text-center">
+      <h1>{{ 'general.search.submit' | t }}</h1>
+      
+      <form action="{{ routes.search_url }}" method="get" class="search-form">
+        <div class="search-input-wrapper">
+          <input 
+            type="search" 
+            name="q" 
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            class="form-input search-input"
+          >
+          <button type="submit" class="btn btn-primary">
+            {{ 'general.search.submit' | t }}
+          </button>
+        </div>
+      </form>
+    </header>
+    
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p class="search-count text-center">
+          {{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}
+        </p>
+        
+        <div class="search-results product-grid grid grid-4">
+          {%- for item in search.results -%}
+            {%- case item.object_type -%}
+              {%- when 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- when 'article' -%}
+                <article class="article-card card">
+                  {%- if item.image -%}
+                    <div class="card-image">
+                      <a href="{{ item.url }}">
+                        <img src="{{ item.image | image_url: width: 400 }}" alt="{{ item.title }}" loading="lazy">
+                      </a>
+                    </div>
+                  {%- endif -%}
+                  <div class="card-content">
+                    <span class="search-result-type">Article</span>
+                    <h3 class="card-title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                    <p>{{ item.content | strip_html | truncate: 100 }}</p>
+                  </div>
+                </article>
+              {%- when 'page' -%}
+                <div class="page-card card">
+                  <div class="card-content">
+                    <span class="search-result-type">Page</span>
+                    <h3 class="card-title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                    <p>{{ item.content | strip_html | truncate: 100 }}</p>
+                  </div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+        
+        {%- if paginate.pages > 1 -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+      {%- else -%}
+        <div class="search-empty text-center">
+          <p>{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .search-header {
+    margin-bottom: 3rem;
+  }
+  
+  .search-form {
+    max-width: 600px;
+    margin: 2rem auto 0;
+  }
+  
+  .search-input-wrapper {
+    display: flex;
+    gap: 0.75rem;
+  }
+  
+  .search-input {
+    flex: 1;
+  }
+  
+  .search-count {
+    margin-bottom: 2rem;
+    color: var(--color-text-light);
+  }
+  
+  .search-result-type {
+    display: inline-block;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .search-empty {
+    padding: 3rem 0;
+  }
+</style>

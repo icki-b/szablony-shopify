@@ -1,0 +1,90 @@
+{%- comment -%}
+  Blog Template
+  Blog listing page
+{%- endcomment -%}
+
+<div class="blog-template section-padding">
+  <div class="page-width">
+    <header class="blog-header text-center">
+      <h1 class="blog-title">{{ blog.title }}</h1>
+      {%- if current_tags -%}
+        <p class="blog-tag">{{ 'general.meta.tags' | t: tags: current_tags.first }}</p>
+      {%- endif -%}
+    </header>
+    
+    <div class="blog-grid grid grid-3">
+      {%- for article in blog.articles -%}
+        <article class="article-card card">
+          {%- if article.image -%}
+            <div class="card-image img-zoom">
+              <a href="{{ article.url }}">
+                <img 
+                  src="{{ article.image | image_url: width: 600 }}"
+                  alt="{{ article.image.alt | default: article.title }}"
+                  width="600"
+                  height="400"
+                  loading="lazy"
+                >
+              </a>
+            </div>
+          {%- endif -%}
+          
+          <div class="card-content">
+            <p class="article-meta">
+              <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                {{ article.published_at | date: '%B %d, %Y' }}
+              </time>
+            </p>
+            <h2 class="card-title">
+              <a href="{{ article.url }}">{{ article.title }}</a>
+            </h2>
+            <p class="article-excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+            <a href="{{ article.url }}" class="article-read-more">
+              Read More
+              {% render 'icon', icon: 'chevron-right', size: 16 %}
+            </a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    
+    {%- if blog.articles.size == 0 -%}
+      <div class="blog-empty text-center">
+        <p>No articles yet. Check back soon!</p>
+      </div>
+    {%- endif -%}
+    
+    {%- if paginate.pages > 1 -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .blog-header {
+    margin-bottom: 3rem;
+  }
+  
+  .blog-tag {
+    color: var(--color-text-light);
+  }
+  
+  .article-meta {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+  }
+  
+  .article-excerpt {
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+  }
+  
+  .article-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+</style>

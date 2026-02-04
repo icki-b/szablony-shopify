@@ -1,0 +1,36 @@
+{%- comment -%}
+  Page Template
+  Generic page layout
+{%- endcomment -%}
+
+<div class="page-template section-padding">
+  <div class="page-width">
+    <article class="page-content">
+      <header class="page-header">
+        <h1 class="page-title">{{ page.title }}</h1>
+      </header>
+      
+      <div class="page-body rte">
+        {{ page.content }}
+      </div>
+    </article>
+  </div>
+</div>
+
+<style>
+  .page-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .page-title {
+    margin-bottom: 0;
+  }
+</style>

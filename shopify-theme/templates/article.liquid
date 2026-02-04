@@ -1,0 +1,216 @@
+{%- comment -%}
+  Article Template
+  Single blog post
+{%- endcomment -%}
+
+<article class="article-template section-padding">
+  <div class="page-width">
+    <div class="article-content">
+      <header class="article-header text-center">
+        {%- if article.tags.size > 0 -%}
+          <div class="article-tags">
+            {%- for tag in article.tags -%}
+              <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        
+        <h1 class="article-title">{{ article.title }}</h1>
+        
+        <div class="article-meta">
+          <span>{{ article.author }}</span>
+          <span>&middot;</span>
+          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+            {{ article.published_at | date: '%B %d, %Y' }}
+          </time>
+        </div>
+      </header>
+      
+      {%- if article.image -%}
+        <div class="article-image">
+          <img 
+            src="{{ article.image | image_url: width: 1200 }}"
+            alt="{{ article.image.alt | default: article.title }}"
+            width="1200"
+            height="auto"
+            loading="eager"
+          >
+        </div>
+      {%- endif -%}
+      
+      <div class="article-body rte">
+        {{ article.content }}
+      </div>
+      
+      {%- comment -%} Share {%- endcomment -%}
+      <div class="article-share">
+        <span>Share:</span>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ article.url | prepend: shop.url }}" target="_blank" rel="noopener">
+          {% render 'icon', icon: 'facebook', size: 20 %}
+        </a>
+        <a href="https://twitter.com/intent/tweet?url={{ article.url | prepend: shop.url }}&text={{ article.title | url_encode }}" target="_blank" rel="noopener">
+          {% render 'icon', icon: 'twitter', size: 20 %}
+        </a>
+      </div>
+      
+      {%- comment -%} Navigation {%- endcomment -%}
+      <nav class="article-nav">
+        {%- if blog.previous_article -%}
+          <a href="{{ blog.previous_article }}" class="article-nav-link article-nav-prev">
+            {% render 'icon', icon: 'chevron-down', size: 20 %}
+            <span>Previous Article</span>
+          </a>
+        {%- endif -%}
+        
+        {%- if blog.next_article -%}
+          <a href="{{ blog.next_article }}" class="article-nav-link article-nav-next">
+            <span>Next Article</span>
+            {% render 'icon', icon: 'chevron-right', size: 20 %}
+          </a>
+        {%- endif -%}
+      </nav>
+      
+      {%- comment -%} Comments {%- endcomment -%}
+      {%- if blog.comments_enabled? -%}
+        <div class="article-comments">
+          <h3>Comments ({{ article.comments_count }})</h3>
+          
+          {%- paginate article.comments by 10 -%}
+            {%- for comment in article.comments -%}
+              <div class="comment">
+                <p class="comment-author">{{ comment.author }}</p>
+                <p class="comment-date">{{ comment.created_at | date: '%B %d, %Y' }}</p>
+                <div class="comment-content">{{ comment.content }}</div>
+              </div>
+            {%- endfor -%}
+          {%- endpaginate -%}
+          
+          {%- form 'new_comment', article -%}
+            <h4>Leave a comment</h4>
+            
+            <div class="form-group">
+              <label for="comment-author" class="form-label">Name</label>
+              <input type="text" id="comment-author" name="comment[author]" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="comment-email" class="form-label">Email</label>
+              <input type="email" id="comment-email" name="comment[email]" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="comment-body" class="form-label">Comment</label>
+              <textarea id="comment-body" name="comment[body]" class="form-textarea" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Post Comment</button>
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
+
+<style>
+  .article-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .article-header {
+    margin-bottom: 2rem;
+  }
+  
+  .article-tags {
+    margin-bottom: 1rem;
+  }
+  
+  .article-tags a {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--color-background-secondary);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.5rem;
+  }
+  
+  .article-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .article-meta {
+    color: var(--color-text-light);
+    font-size: 0.9375rem;
+  }
+  
+  .article-image {
+    margin-bottom: 2rem;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+  }
+  
+  .article-body {
+    margin-bottom: 2rem;
+  }
+  
+  .article-share {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .article-share a {
+    color: var(--color-text-light);
+    transition: color 0.2s ease;
+  }
+  
+  .article-share a:hover {
+    color: var(--color-primary);
+  }
+  
+  .article-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+  }
+  
+  .article-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+  
+  .article-nav-prev svg {
+    transform: rotate(90deg);
+  }
+  
+  .article-comments {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .comment {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .comment-author {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  .comment-date {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+  }
+</style>

@@ -1,0 +1,118 @@
+{%- comment -%}
+  Announcement Ticker Section
+  Scrolling horizontal announcement bar
+{%- endcomment -%}
+
+<section 
+  class="ticker-section" 
+  data-section-id="{{ section.id }}"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};"
+>
+  <div class="ticker-wrapper">
+    <div class="ticker-content marquee-content">
+      {%- for block in section.blocks -%}
+        <span class="ticker-item" {{ block.shopify_attributes }}>
+          {{ block.settings.text }}
+        </span>
+      {%- endfor -%}
+      {%- comment -%} Duplicate for seamless loop {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        <span class="ticker-item" aria-hidden="true">
+          {{ block.settings.text }}
+        </span>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ticker-section {
+    overflow: hidden;
+    padding: 0.75rem 0;
+  }
+  
+  .ticker-wrapper {
+    display: flex;
+    overflow: hidden;
+  }
+  
+  .ticker-content {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: ticker {{ section.settings.speed }}s linear infinite;
+  }
+  
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  
+  .ticker-item {
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .ticker-section:hover .ticker-content {
+    animation-play-state: paused;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Ticker",
+  "tag": "section",
+  "class": "section-ticker",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Animation speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30,
+      "unit": "s"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping on orders over $50"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Ticker",
+      "blocks": [
+        { "type": "message", "settings": { "text": "★ Free Shipping on Orders $50+" } },
+        { "type": "message", "settings": { "text": "★ 30-Day Money Back Guarantee" } },
+        { "type": "message", "settings": { "text": "★ Premium Quality Products" } },
+        { "type": "message", "settings": { "text": "★ Trusted by 10,000+ Customers" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,135 @@
+{%- comment -%}
+  Logo List / Trust Bar Section
+  Display partner/press/payment logos
+{%- endcomment -%}
+
+<section class="logo-list-section section-padding-sm" data-section-id="{{ section.id }}" style="background: {{ section.settings.background_color }};">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <p class="logo-list-title">{{ section.settings.title }}</p>
+    {%- endif -%}
+    
+    <div class="logo-list">
+      {%- for block in section.blocks -%}
+        <div class="logo-list-item" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" target="_blank" rel="noopener">
+          {%- endif -%}
+          
+          {%- if block.settings.image != blank -%}
+            <img 
+              src="{{ block.settings.image | image_url: width: 200 }}"
+              alt="{{ block.settings.image.alt | default: 'Partner logo' }}"
+              width="{{ section.settings.logo_width }}"
+              height="auto"
+              loading="lazy"
+              style="{% if section.settings.grayscale %}filter: grayscale(1); opacity: 0.6;{% endif %}"
+            >
+          {%- else -%}
+            {{ 'logo' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .logo-list-title {
+    text-align: center;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+  }
+  
+  .logo-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+  }
+  
+  .logo-list-item img {
+    transition: filter 0.3s ease, opacity 0.3s ease;
+  }
+  
+  .logo-list-item:hover img {
+    filter: grayscale(0) !important;
+    opacity: 1 !important;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Logo List",
+  "tag": "section",
+  "class": "section-logo-list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "AS SEEN IN"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 60,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "Grayscale logos",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo List",
+      "blocks": [
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" },
+        { "type": "logo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

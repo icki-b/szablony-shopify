@@ -1,0 +1,142 @@
+{%- comment -%}
+  Video Section
+  Embed video with optional overlay content
+{%- endcomment -%}
+
+<section class="video-section" data-section-id="{{ section.id }}">
+  <div class="{% if section.settings.full_width == false %}page-width{% endif %}">
+    <div class="video-wrapper" style="{% unless section.settings.full_width %}border-radius: var(--card-radius); overflow: hidden;{% endunless %}">
+      {%- if section.settings.video_url != blank -%}
+        {%- liquid
+          assign video_url = section.settings.video_url
+          assign is_youtube = false
+          assign is_vimeo = false
+          
+          if video_url contains 'youtube.com' or video_url contains 'youtu.be'
+            assign is_youtube = true
+            if video_url contains 'youtu.be'
+              assign video_id = video_url | split: '/' | last
+            else
+              assign video_id = video_url | split: 'v=' | last | split: '&' | first
+            endif
+          elsif video_url contains 'vimeo.com'
+            assign is_vimeo = true
+            assign video_id = video_url | split: '/' | last
+          endif
+        -%}
+        
+        <div class="video-container">
+          {%- if is_youtube -%}
+            <iframe 
+              src="https://www.youtube.com/embed/{{ video_id }}?autoplay=0&rel=0" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- elsif is_vimeo -%}
+            <iframe 
+              src="https://player.vimeo.com/video/{{ video_id }}?autoplay=0" 
+              frameborder="0" 
+              allow="autoplay; fullscreen; picture-in-picture" 
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- else -%}
+            <video 
+              src="{{ video_url }}" 
+              controls 
+              {% if section.settings.autoplay %}autoplay muted{% endif %}
+              {% if section.settings.loop %}loop{% endif %}
+              playsinline
+            ></video>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="video-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <p>Add a video URL in section settings</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .video-wrapper {
+    position: relative;
+    background: #000;
+  }
+  
+  .video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+  }
+  
+  .video-container iframe,
+  .video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .video-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .video-placeholder svg {
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Video",
+  "tag": "section",
+  "class": "section-video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL",
+      "info": "YouTube, Vimeo, or MP4 URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay (MP4 only)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop (MP4 only)",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video"
+    }
+  ]
+}
+{% endschema %}

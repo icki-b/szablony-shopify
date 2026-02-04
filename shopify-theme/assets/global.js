@@ -1164,6 +1164,90 @@
   };
 
   /**
+   * Back to Top Button
+   */
+  DropPro.initBackToTop = function() {
+    var btn = document.querySelector('.back-to-top');
+    if (!btn) {
+      // Create button if not exists
+      btn = document.createElement('button');
+      btn.className = 'back-to-top';
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>';
+      btn.setAttribute('aria-label', 'Back to top');
+      document.body.appendChild(btn);
+    }
+    
+    window.addEventListener('scroll', DropPro.utils.throttle(function() {
+      if (window.pageYOffset > 500) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
+    }, 100));
+    
+    btn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  };
+
+  /**
+   * Scroll Progress Indicator
+   */
+  DropPro.initScrollProgress = function() {
+    var progressBar = document.querySelector('.scroll-progress');
+    if (!progressBar) {
+      progressBar = document.createElement('div');
+      progressBar.className = 'scroll-progress';
+      document.body.appendChild(progressBar);
+    }
+    
+    window.addEventListener('scroll', DropPro.utils.throttle(function() {
+      var winHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var scrolled = (window.pageYOffset / winHeight) * 100;
+      progressBar.style.width = scrolled + '%';
+    }, 16));
+  };
+
+  /**
+   * Image Lazy Load with Fade In
+   */
+  DropPro.initEnhancedLazyLoad = function() {
+    var images = document.querySelectorAll('img[data-lazy-src]');
+    if (!images.length) return;
+    
+    var imageObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var img = entry.target;
+          img.classList.add('img-loading');
+          
+          var newImg = new Image();
+          newImg.onload = function() {
+            img.src = img.dataset.lazySrc;
+            if (img.dataset.lazySrcset) img.srcset = img.dataset.lazySrcset;
+            img.classList.remove('img-loading');
+            img.classList.add('animate-fadeIn');
+          };
+          newImg.src = img.dataset.lazySrc;
+          
+          imageObserver.unobserve(img);
+        }
+      });
+    }, { rootMargin: '100px 0px' });
+    
+    images.forEach(function(img) {
+      imageObserver.observe(img);
+    });
+  };
+
+  // Add these to the initialization
+  document.addEventListener('DOMContentLoaded', function() {
+    DropPro.initBackToTop();
+    DropPro.initScrollProgress();
+    DropPro.initEnhancedLazyLoad();
+  });
+
+  /**
    * Copy to Clipboard
    */
   DropPro.copyToClipboard = function(text, successCallback) {

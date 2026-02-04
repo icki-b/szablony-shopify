@@ -1,0 +1,532 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "DropPro Theme",
+    "theme_version": "1.0.0",
+    "theme_author": "DropPro",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Primary Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary color",
+        "default": "#2563eb"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary color",
+        "default": "#1e40af"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent color",
+        "default": "#f59e0b"
+      },
+      {
+        "type": "header",
+        "content": "Background Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_background_secondary",
+        "label": "Secondary background",
+        "default": "#f8fafc"
+      },
+      {
+        "type": "header",
+        "content": "Text Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text color",
+        "default": "#1e293b"
+      },
+      {
+        "type": "color",
+        "id": "color_text_light",
+        "label": "Light text color",
+        "default": "#64748b"
+      },
+      {
+        "type": "color",
+        "id": "color_heading",
+        "label": "Heading color",
+        "default": "#0f172a"
+      },
+      {
+        "type": "header",
+        "content": "Button Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_button",
+        "label": "Button background",
+        "default": "#2563eb"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": "Button text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale badge color",
+        "default": "#dc2626"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "inter_n6"
+      },
+      {
+        "type": "range",
+        "id": "font_heading_scale",
+        "label": "Heading font scale",
+        "min": 80,
+        "max": 150,
+        "step": 5,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "type": "header",
+        "content": "Body"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_body_scale",
+        "label": "Body font scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "default": 100,
+        "unit": "%"
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 120,
+        "unit": "px"
+      },
+      {
+        "type": "header",
+        "content": "Announcement Bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "announcement_bar_enabled",
+        "label": "Show announcement bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement text",
+        "default": "🔥 FREE SHIPPING on orders over $50! Limited time offer"
+      },
+      {
+        "type": "url",
+        "id": "announcement_link",
+        "label": "Announcement link"
+      },
+      {
+        "type": "color",
+        "id": "announcement_bg",
+        "label": "Announcement background",
+        "default": "#0f172a"
+      },
+      {
+        "type": "color",
+        "id": "announcement_text_color",
+        "label": "Announcement text color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Header Style"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_sticky",
+        "label": "Sticky header",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "header_style",
+        "label": "Header style",
+        "options": [
+          { "value": "minimal", "label": "Minimal" },
+          { "value": "centered", "label": "Centered Logo" },
+          { "value": "logo_left", "label": "Logo Left" }
+        ],
+        "default": "logo_left"
+      }
+    ]
+  },
+  {
+    "name": "Product Page",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Layout"
+      },
+      {
+        "type": "select",
+        "id": "product_layout",
+        "label": "Product page layout",
+        "options": [
+          { "value": "two_column", "label": "Two columns" },
+          { "value": "full_width", "label": "Full width gallery" },
+          { "value": "stacked", "label": "Stacked" }
+        ],
+        "default": "two_column"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_sku",
+        "label": "Show SKU",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Trust Badges"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_trust_badges",
+        "label": "Show trust badges",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_payment_icons",
+        "label": "Show payment icons",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Urgency Elements"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_stock_countdown",
+        "label": "Show stock countdown",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_visitor_count",
+        "label": "Show visitor count",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_shipping_estimate",
+        "label": "Show shipping estimate",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "shipping_estimate_text",
+        "label": "Shipping estimate text",
+        "default": "Order within {time} to get it by {date}"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cart Style"
+      },
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          { "value": "drawer", "label": "Slide-out drawer" },
+          { "value": "page", "label": "Cart page" },
+          { "value": "popup", "label": "Popup" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_notes_enabled",
+        "label": "Enable cart notes",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Upsells"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_upsell_enabled",
+        "label": "Enable cart upsells",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_title",
+        "label": "Upsell section title",
+        "default": "You may also like"
+      },
+      {
+        "type": "header",
+        "content": "Free Shipping Bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "free_shipping_bar_enabled",
+        "label": "Enable free shipping bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "default": "50",
+        "info": "Amount in shop currency"
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Newsletter"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_newsletter_enabled",
+        "label": "Show newsletter signup",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_title",
+        "label": "Newsletter title",
+        "default": "Subscribe & Save 10%"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_text",
+        "label": "Newsletter description",
+        "default": "Get exclusive deals and updates straight to your inbox"
+      },
+      {
+        "type": "header",
+        "content": "Social Media"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "Twitter/X URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "header",
+        "content": "Payment Icons"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_payment_icons",
+        "label": "Show payment icons",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Copyright"
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright",
+        "label": "Copyright text",
+        "default": "All rights reserved."
+      }
+    ]
+  },
+  {
+    "name": "Social Proof",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Review Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "reviews_enabled",
+        "label": "Enable product reviews",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "reviews_style",
+        "label": "Reviews display style",
+        "options": [
+          { "value": "cards", "label": "Card grid" },
+          { "value": "list", "label": "List" },
+          { "value": "carousel", "label": "Carousel" }
+        ],
+        "default": "carousel"
+      },
+      {
+        "type": "header",
+        "content": "Sales Popup"
+      },
+      {
+        "type": "checkbox",
+        "id": "sales_popup_enabled",
+        "label": "Enable sales popup",
+        "default": true,
+        "info": "Shows recent purchases to build trust"
+      },
+      {
+        "type": "range",
+        "id": "sales_popup_interval",
+        "label": "Popup interval (seconds)",
+        "min": 5,
+        "max": 60,
+        "step": 5,
+        "default": 15
+      }
+    ]
+  },
+  {
+    "name": "Conversion Tools",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Countdown Timer"
+      },
+      {
+        "type": "checkbox",
+        "id": "countdown_enabled",
+        "label": "Enable sale countdown",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "countdown_end_date",
+        "label": "Countdown end date",
+        "info": "Format: YYYY-MM-DD HH:MM"
+      },
+      {
+        "type": "text",
+        "id": "countdown_title",
+        "label": "Countdown title",
+        "default": "Sale Ends In:"
+      },
+      {
+        "type": "header",
+        "content": "Exit Intent Popup"
+      },
+      {
+        "type": "checkbox",
+        "id": "exit_popup_enabled",
+        "label": "Enable exit intent popup",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "exit_popup_discount",
+        "label": "Discount code",
+        "default": "SAVE10"
+      },
+      {
+        "type": "text",
+        "id": "exit_popup_title",
+        "label": "Popup title",
+        "default": "Wait! Don't leave empty-handed"
+      },
+      {
+        "type": "textarea",
+        "id": "exit_popup_text",
+        "label": "Popup text",
+        "default": "Use code SAVE10 for 10% off your first order!"
+      }
+    ]
+  }
+]

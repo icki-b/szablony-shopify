@@ -246,4 +246,30 @@
     }
   });
 
+  // Listen for cart:item-added to open drawer immediately
+  document.addEventListener('cart:item-added', function(e) {
+    // Force refresh cart drawer content
+    var drawer = document.querySelector('cart-drawer');
+    if (drawer && drawer.refresh) {
+      drawer.refresh();
+    }
+    
+    // Update all cart counts immediately
+    if (window.DropPro && window.DropPro.cart) {
+      window.DropPro.cart.get().then(function(cart) {
+        document.querySelectorAll('.cart-count').forEach(function(el) {
+          el.textContent = cart.item_count;
+          el.style.display = cart.item_count > 0 ? 'flex' : 'none';
+          el.classList.add('badge-pulse');
+          setTimeout(function() { el.classList.remove('badge-pulse'); }, 600);
+        });
+      });
+    }
+    
+    // Open cart drawer automatically
+    if (drawer) {
+      drawer.open();
+    }
+  });
+
 })();

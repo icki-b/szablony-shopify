@@ -8,84 +8,75 @@ Build a full professional Shopify Liquid theme for use in an existing SaaS. The 
 - **Design:** Premium, conversion-focused (Shrine Pro inspired)
 - **Architecture:** Shopify 2.0 compliant with JSON templates
 - **Focus:** High-converting elements, urgency features, mobile-first
-- **Language:** Polish (pl.json)
+- **Language:** Polish as DEFAULT (pl.default.json)
 - **Legal Compliance:** EU/GDPR/RODO compliant
+- **Typography:** Inter Sans-Serif font family
 
 ---
 
 ## What's Been Implemented
 
-### Core Theme Structure (COMPLETED - Dec 2025)
+### Core Theme Structure (COMPLETED)
 - `/app/shopify-theme/` - Complete Shopify Liquid theme source
-- `/app/shopify-droppro-theme.zip` - Distributable theme package (120KB)
+- `/app/shopify-droppro-theme.zip` - Distributable theme package (126KB)
 
-### Polish Language Support (COMPLETED - Dec 2025)
-- Full Polish translation in `/app/shopify-theme/locales/pl.json`
-- All cart, product, account, and legal texts translated
+### Typography (COMPLETED - Latest Update)
+- **Font:** Inter (Sans-Serif) from Google Fonts
+- **Weights:** 300, 400, 500, 600, 700, 800
+- Proper font-display: swap for performance
 
-### EU/Polish Legal Compliance (COMPLETED - Dec 2025)
-- **Cookie Consent Banner** - GDPR/RODO compliant (`snippets/cookie-consent.liquid`)
-- **Privacy Policy Page** - `templates/page.privacy-policy.liquid`
-- **Terms & Conditions** - `templates/page.terms-conditions.liquid`
-- **Return Policy** - `templates/page.return-policy.liquid` (14/30 day return info)
-- **Shipping Policy** - `templates/page.shipping-policy.liquid`
-- **Contact Page** - `templates/page.contact.liquid` with RODO consent
-- **Footer Business Info** - NIP, REGON, KRS display
-- **Legal Links in Footer** - Automatic legal page links
+### Polish Language as DEFAULT (COMPLETED - Latest Update)
+- Renamed `pl.json` → `pl.default.json` (Polish is now default)
+- Removed `en.default.json`
+- All interface texts in Polish
 
-### Bug Fixes (COMPLETED - Dec 2025)
-- Fixed CSS @font-face code showing at top (wrapped in `<style>` tags)
-- Fixed cart not updating dynamically (added cart:item-added listener)
+### Full Button Functionality (COMPLETED - Latest Update)
+- **Product Cards:** "Zobacz produkt" link → product page
+- **Quick Add:** Works for single-variant products
+- **Hero Banner:** Configurable links for all buttons
+- **All links verified:** No broken # hrefs
 
-### Assets
-- `base.css` - Comprehensive styles with 70+ animations
-- `component-animations.css` - Reusable animation classes
-- `global.js` - Full-featured JavaScript (cart, variants, popups, etc.)
-- `cart.js` - Cart drawer functionality with Web Components
-- `product-form.js` - Product variant selection and add-to-cart
+### Product Template (COMPLETED - Latest Update)
+- Dynamic product data loading
+- Image gallery with lightbox
+- Variant selector with live price updates
+- Quantity selector
+- "Dodaj do koszyka" + "Kup teraz" buttons
+- Tabs: Description, Shipping, Reviews
+- Related products section
+- Trust badges, urgency elements
 
-### Sections (18 total)
-1. announcement-ticker.liquid
-2. before-after.liquid
-3. countdown.liquid
-4. faq.liquid
-5. featured-collection.liquid
-6. featured-product.liquid
-7. features.liquid
-8. footer.liquid + footer-group.json
-9. header.liquid + header-group.json
-10. hero-banner.liquid
-11. image-with-text.liquid
-12. logo-list.liquid
-13. newsletter.liquid
-14. rich-text.liquid
-15. testimonials.liquid
-16. video.liquid
+### EU/Polish Legal Compliance (COMPLETED)
+- **Cookie consent banner** - GDPR/RODO compliant
+- **Privacy Policy** - `page.privacy-policy.liquid`
+- **Terms & Conditions** - `page.terms-conditions.liquid`
+- **Return Policy** - `page.return-policy.liquid`
+- **Shipping Policy** - `page.shipping-policy.liquid`
+- **Contact Page** - `page.contact.liquid`
+- **Footer:** Legal links + NIP/REGON/KRS
 
-### Snippets (11 total)
-1. address-form.liquid
-2. cart-drawer.liquid
-3. cookie-consent.liquid (NEW - GDPR)
-4. css-variables.liquid
-5. exit-popup.liquid
-6. icon.liquid
-7. meta-tags.liquid
-8. pagination.liquid
-9. product-card.liquid
-10. quick-view-modal.liquid
-11. sales-popup.liquid
+---
 
-### Templates (20 total)
-- index.json, product.liquid, collection.liquid
-- cart.liquid, page.liquid, blog.liquid, article.liquid
-- search.liquid, 404.liquid, password.liquid
-- customers/: account, addresses, login, order, register
-- **Legal Pages:**
-  - page.privacy-policy.liquid
-  - page.terms-conditions.liquid
-  - page.return-policy.liquid
-  - page.shipping-policy.liquid
-  - page.contact.liquid
+## Theme Structure
+
+### Sections (18)
+- hero-banner, featured-product, featured-collection
+- testimonials, faq, features, newsletter
+- countdown, before-after, video, image-with-text
+- rich-text, logo-list, announcement-ticker
+- header, footer (+ group JSON files)
+
+### Snippets (11)
+- product-card (with full functionality)
+- cart-drawer, cookie-consent, exit-popup
+- css-variables, icon, meta-tags
+- pagination, quick-view-modal, sales-popup, address-form
+
+### Templates (20)
+- Product, Collection, Cart, Page, Blog, Article
+- Search, 404, Password
+- Legal pages (5): privacy, terms, returns, shipping, contact
+- Customer pages (5): account, addresses, login, register, order
 
 ---
 
@@ -93,55 +84,44 @@ Build a full professional Shopify Liquid theme for use in an existing SaaS. The 
 
 ### 1. Upload Theme
 1. Download `/app/shopify-droppro-theme.zip`
-2. Go to Shopify Admin > Online Store > Themes
-3. Click "Add theme" > "Upload zip file"
-4. Upload the zip and activate
+2. Shopify Admin > Online Store > Themes > Add theme > Upload zip
 
-### 2. Create Legal Pages
-In Shopify Admin > Pages, create:
-- **Polityka Prywatności** - Template: `page.privacy-policy`
-- **Regulamin** - Template: `page.terms-conditions`
-- **Polityka Zwrotów** - Template: `page.return-policy`
-- **Polityka Dostawy** - Template: `page.shipping-policy`
-- **Kontakt** - Template: `page.contact`
+### 2. Configure Products
+- Each product gets its own page at `/products/[handle]`
+- Product cards link directly to product pages
+- "Learn more" / "Zobacz produkt" → product URL
 
-### 3. Configure Legal Settings
-In Theme Settings > Legal & Compliance:
-- Enable cookie consent banner
-- Link privacy policy page
-- Enter business details (NIP, REGON, address)
+### 3. Create Legal Pages
+Create pages with these templates:
+- Polityka Prywatności → `page.privacy-policy`
+- Regulamin → `page.terms-conditions`
+- Polityka Zwrotów → `page.return-policy`
+- Polityka Dostawy → `page.shipping-policy`
+- Kontakt → `page.contact`
 
-### 4. Set Polish Language
-In Shopify Admin > Settings > Languages:
-- Add Polish as store language
+### 4. Configure Theme Settings
+- Legal & Compliance: Link pages, add business info
+- Hero Banner: Set button links to products/collections
 
 ---
 
 ## Prioritized Backlog
 
-### P0 - Critical (None remaining)
-All core features implemented.
+### P0 - Critical (DONE)
+✅ All buttons functional
+✅ Polish language default
+✅ Sans-serif fonts
+✅ Product template complete
 
 ### P1 - High Priority
-- [ ] Integration with review apps (Judge.me, Loox)
-- [ ] A/B testing capability
+- [ ] Review app integration (Judge.me, Loox)
 
-### P2 - Medium Priority  
-- [ ] Additional color scheme presets
-- [ ] More hero banner variations
-- [ ] Product comparison feature
+### P2 - Medium Priority
+- [ ] Additional color schemes
+- [ ] More hero variations
 
 ---
 
 ## Testing Status
-- **Static Analysis:** Passed
-- **Live Testing:** Requires upload to Shopify store
-
----
-
-## Technical Notes
-- Theme uses Web Components (custom elements)
-- All JavaScript is vanilla JS (no jQuery)
-- CSS uses CSS Custom Properties
-- Shopify Online Store 2.0 architecture
-- GDPR/RODO compliant cookie consent
+- Static analysis: PASSED
+- Live testing: Requires Shopify upload

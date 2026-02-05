@@ -1,0 +1,255 @@
+{%- comment -%}
+  Shipping Policy Page Template
+{%- endcomment -%}
+
+<div class="page-width section-padding">
+  <article class="legal-page">
+    <header class="legal-page-header reveal">
+      <h1 class="legal-page-title">{{ page.title | default: 'Polityka Dostawy' }}</h1>
+      <p class="legal-page-updated">Ostatnia aktualizacja: {{ 'now' | date: '%d.%m.%Y' }}</p>
+    </header>
+    
+    <div class="legal-page-content reveal" style="animation-delay: 0.2s">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <div class="shipping-highlights">
+          <div class="shipping-highlight-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <h3>Darmowa dostawa</h3>
+            <p>Przy zamówieniach od 200 zł</p>
+          </div>
+          <div class="shipping-highlight-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <h3>Szybka realizacja</h3>
+            <p>Wysyłka w 24-48h</p>
+          </div>
+          <div class="shipping-highlight-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <h3>Bezpieczna paczka</h3>
+            <p>Solidne opakowanie</p>
+          </div>
+        </div>
+
+        <section class="legal-section">
+          <h2>1. Metody dostawy</h2>
+          <div class="shipping-methods-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metoda</th>
+                  <th>Czas dostawy</th>
+                  <th>Koszt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kurier DPD/DHL</strong></td>
+                  <td>1-2 dni robocze</td>
+                  <td>14,99 zł</td>
+                </tr>
+                <tr>
+                  <td><strong>InPost Paczkomaty</strong></td>
+                  <td>1-2 dni robocze</td>
+                  <td>12,99 zł</td>
+                </tr>
+                <tr>
+                  <td><strong>Poczta Polska</strong></td>
+                  <td>3-5 dni roboczych</td>
+                  <td>9,99 zł</td>
+                </tr>
+                <tr>
+                  <td><strong>Odbiór osobisty</strong></td>
+                  <td>1-2 dni robocze</td>
+                  <td>Bezpłatnie</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note"><strong>Darmowa dostawa</strong> przy zamówieniach od 200 zł (kurier lub paczkomat).</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Czas realizacji zamówienia</h2>
+          <ul>
+            <li>Zamówienia złożone do godziny 14:00 są wysyłane tego samego dnia roboczego.</li>
+            <li>Zamówienia złożone po godzinie 14:00 lub w weekendy są wysyłane następnego dnia roboczego.</li>
+            <li>Czas dostawy liczony jest od momentu nadania przesyłki.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Śledzenie przesyłki</h2>
+          <p>Po nadaniu paczki otrzymasz email z numerem śledzenia przesyłki. Możesz śledzić status dostawy na stronie przewoźnika lub bezpośrednio na naszej stronie.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Dostawa międzynarodowa</h2>
+          <p>Realizujemy wysyłki do krajów Unii Europejskiej:</p>
+          <ul>
+            <li><strong>Kraje UE:</strong> 5-10 dni roboczych, od 29,99 zł</li>
+            <li>Darmowa dostawa międzynarodowa od 500 zł</li>
+            <li>Ceny nie zawierają ewentualnych opłat celnych dla krajów spoza UE</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Odbiór przesyłki</h2>
+          <ul>
+            <li>Przy odbiorze sprawdź stan opakowania przesyłki.</li>
+            <li>W przypadku widocznych uszkodzeń, sporządź protokół szkody z kurierem.</li>
+            <li>Zrób zdjęcia uszkodzonego opakowania i produktu.</li>
+            <li>Skontaktuj się z nami w ciągu 24 godzin od odbioru.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Problemy z dostawą</h2>
+          <p>Jeśli Twoja przesyłka nie dotarła w oczekiwanym czasie lub masz inne problemy:</p>
+          <ul>
+            <li>Sprawdź status przesyłki za pomocą numeru śledzenia</li>
+            <li>Skontaktuj się z nami: {{ shop.email }}</li>
+            <li>Pomożemy w kontakcie z przewoźnikiem i rozwiążemy problem</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Kontakt</h2>
+          <p>Pytania dotyczące dostawy? Napisz do nas:</p>
+          <ul>
+            <li>Email: {{ shop.email }}</li>
+            <li>Odpowiadamy w ciągu 24 godzin</li>
+          </ul>
+        </section>
+      {%- endif -%}
+    </div>
+  </article>
+</div>
+
+<style>
+  .legal-page {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .legal-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .legal-page-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .legal-page-updated {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+  
+  .shipping-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  @media (max-width: 749px) {
+    .shipping-highlights {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .shipping-highlight-item {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--color-background-secondary);
+    border-radius: var(--card-radius);
+    transition: transform 0.3s ease;
+  }
+  
+  .shipping-highlight-item:hover {
+    transform: translateY(-5px);
+  }
+  
+  .shipping-highlight-item svg {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .shipping-highlight-item h3 {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+  }
+  
+  .shipping-highlight-item p {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin: 0;
+  }
+  
+  .shipping-methods-table {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+  
+  .shipping-methods-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .shipping-methods-table th,
+  .shipping-methods-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .shipping-methods-table th {
+    background: var(--color-background-secondary);
+    font-weight: 600;
+  }
+  
+  .shipping-methods-table tr:hover td {
+    background: rgba(var(--color-primary-rgb), 0.03);
+  }
+  
+  .note {
+    padding: 1rem;
+    background: #dcfce7;
+    border-left: 4px solid #16a34a;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9375rem;
+  }
+  
+  .legal-section {
+    margin-bottom: 2.5rem;
+  }
+  
+  .legal-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+  }
+  
+  .legal-section ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+  
+  .legal-section li {
+    margin-bottom: 0.5rem;
+  }
+</style>

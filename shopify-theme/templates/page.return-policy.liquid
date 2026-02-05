@@ -1,0 +1,275 @@
+{%- comment -%}
+  Return Policy Page Template
+  Polish Consumer Law Compliant
+{%- endcomment -%}
+
+<div class="page-width section-padding">
+  <article class="legal-page">
+    <header class="legal-page-header reveal">
+      <h1 class="legal-page-title">{{ page.title | default: 'Polityka Zwrotów' }}</h1>
+      <p class="legal-page-updated">Ostatnia aktualizacja: {{ 'now' | date: '%d.%m.%Y' }}</p>
+    </header>
+    
+    <div class="legal-page-content reveal" style="animation-delay: 0.2s">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <div class="return-policy-highlight">
+          <div class="return-policy-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </div>
+          <h2>30 dni na zwrot</h2>
+          <p>Masz 30 dni od otrzymania zamówienia na bezproblemowy zwrot lub wymianę produktu.</p>
+        </div>
+
+        <section class="legal-section">
+          <h2>1. Prawo do zwrotu</h2>
+          <p>Zgodnie z ustawą o prawach konsumenta, masz prawo odstąpić od umowy zawartej na odległość w terminie <strong>14 dni</strong> bez podawania przyczyny.</p>
+          <p>Jako {{ shop.name }} wydłużamy ten okres do <strong>30 dni</strong> od daty otrzymania przesyłki.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Warunki zwrotu</h2>
+          <p>Aby zwrot został przyjęty, produkt musi:</p>
+          <ul>
+            <li>Być nieużywany i w stanie nienaruszonym</li>
+            <li>Posiadać oryginalne opakowanie i metki</li>
+            <li>Być zwrócony w ciągu 30 dni od otrzymania</li>
+          </ul>
+          <p class="note"><strong>Uwaga:</strong> Produkty noszące ślady użytkowania wykraczające poza zakres konieczny do stwierdzenia ich właściwości mogą nie zostać przyjęte lub wartość zwrotu może zostać pomniejszona.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Jak dokonać zwrotu?</h2>
+          <div class="return-steps">
+            <div class="return-step">
+              <span class="step-number">1</span>
+              <div class="step-content">
+                <h3>Zgłoś zwrot</h3>
+                <p>Wyślij email na {{ shop.email }} z numerem zamówienia i informacją o chęci zwrotu.</p>
+              </div>
+            </div>
+            <div class="return-step">
+              <span class="step-number">2</span>
+              <div class="step-content">
+                <h3>Otrzymaj etykietę</h3>
+                <p>Otrzymasz od nas instrukcje zwrotu oraz, jeśli dotyczy, etykietę zwrotną.</p>
+              </div>
+            </div>
+            <div class="return-step">
+              <span class="step-number">3</span>
+              <div class="step-content">
+                <h3>Wyślij paczkę</h3>
+                <p>Zapakuj produkt bezpiecznie i wyślij na wskazany adres.</p>
+              </div>
+            </div>
+            <div class="return-step">
+              <span class="step-number">4</span>
+              <div class="step-content">
+                <h3>Otrzymaj zwrot pieniędzy</h3>
+                <p>Po otrzymaniu i sprawdzeniu produktu, zwrócimy Ci pieniądze w ciągu 14 dni.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Koszty zwrotu</h2>
+          <ul>
+            <li>W przypadku odstąpienia od umowy w ramach ustawowych 14 dni, koszty wysyłki zwrotnej ponosi Klient.</li>
+            <li>Jeśli produkt jest wadliwy lub niezgodny z zamówieniem, koszty zwrotu pokrywamy my.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Zwrot pieniędzy</h2>
+          <ul>
+            <li>Zwrot zostanie dokonany na to samo konto/kartę, z którego dokonano płatności.</li>
+            <li>Termin zwrotu: do 14 dni od otrzymania zwróconego produktu.</li>
+            <li>Zwracamy cenę produktu oraz koszt najtańszej dostępnej opcji dostawy.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Wymiana produktu</h2>
+          <p>Jeśli chcesz wymienić produkt na inny rozmiar lub kolor:</p>
+          <ul>
+            <li>Skontaktuj się z nami mailowo</li>
+            <li>Wyślij produkt do zwrotu</li>
+            <li>Złóż nowe zamówienie lub poczekaj na przesyłkę wymiennego produktu</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Produkty wyłączone ze zwrotu</h2>
+          <p>Zgodnie z prawem, zwrotowi nie podlegają:</p>
+          <ul>
+            <li>Produkty spersonalizowane na zamówienie Klienta</li>
+            <li>Produkty dostarczane w zapieczętowanym opakowaniu, które zostało otwarte po dostarczeniu i nie może być zwrócone ze względu na ochronę zdrowia lub higienę</li>
+            <li>Nagrania dźwiękowe lub wizualne oraz programy komputerowe w zapieczętowanym opakowaniu, jeśli opakowanie zostało otwarte</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>8. Kontakt</h2>
+          <p>Masz pytania dotyczące zwrotów? Skontaktuj się z nami:</p>
+          <ul>
+            <li>Email: {{ shop.email }}</li>
+            <li>Czas odpowiedzi: do 24 godzin w dni robocze</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>Formularz odstąpienia od umowy</h2>
+          <div class="withdrawal-form-template">
+            <p><strong>WZÓR FORMULARZA ODSTĄPIENIA OD UMOWY</strong></p>
+            <p>(formularz ten należy wypełnić i odesłać tylko w przypadku chęci odstąpienia od umowy)</p>
+            <hr>
+            <p>Adresat: {{ shop.name }}, {{ shop.address | default: '[ADRES]' }}, {{ shop.email }}</p>
+            <p>Ja/My(*) niniejszym informuję/informujemy(*) o moim/naszym odstąpieniu od umowy sprzedaży następujących rzeczy: _______________</p>
+            <p>Data zawarcia umowy/odbioru: _______________</p>
+            <p>Imię i nazwisko konsumenta(-ów): _______________</p>
+            <p>Adres konsumenta(-ów): _______________</p>
+            <p>Podpis konsumenta(-ów): _______________</p>
+            <p>Data: _______________</p>
+            <p><small>(*) Niepotrzebne skreślić</small></p>
+          </div>
+        </section>
+      {%- endif -%}
+    </div>
+  </article>
+</div>
+
+<style>
+  .legal-page {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .legal-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .legal-page-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .legal-page-updated {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+  
+  .return-policy-highlight {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.05), rgba(var(--color-primary-rgb), 0.1));
+    border-radius: var(--card-radius);
+    margin-bottom: 3rem;
+  }
+  
+  .return-policy-badge {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #fff;
+    border-radius: 50%;
+  }
+  
+  .return-policy-highlight h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .return-policy-highlight p {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+  
+  .return-steps {
+    display: grid;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .return-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  
+  .step-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 50%;
+  }
+  
+  .step-content h3 {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+  }
+  
+  .step-content p {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: 0.9375rem;
+  }
+  
+  .note {
+    padding: 1rem;
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9375rem;
+  }
+  
+  .withdrawal-form-template {
+    padding: 1.5rem;
+    background: var(--color-background-secondary);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--card-radius);
+    font-size: 0.9375rem;
+  }
+  
+  .withdrawal-form-template hr {
+    margin: 1rem 0;
+    border: none;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .legal-section {
+    margin-bottom: 2.5rem;
+  }
+  
+  .legal-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+  }
+  
+  .legal-section ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+  
+  .legal-section li {
+    margin-bottom: 0.5rem;
+  }
+</style>

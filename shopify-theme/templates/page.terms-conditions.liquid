@@ -1,0 +1,222 @@
+{%- comment -%}
+  Terms and Conditions Page Template
+  Polish Law Compliant
+{%- endcomment -%}
+
+<div class="page-width section-padding">
+  <article class="legal-page">
+    <header class="legal-page-header reveal">
+      <h1 class="legal-page-title">{{ page.title | default: 'Regulamin Sklepu' }}</h1>
+      <p class="legal-page-updated">Ostatnia aktualizacja: {{ 'now' | date: '%d.%m.%Y' }}</p>
+    </header>
+    
+    <div class="legal-page-content reveal" style="animation-delay: 0.2s">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <section class="legal-section">
+          <h2>§1. Postanowienia ogólne</h2>
+          <ol>
+            <li>Niniejszy Regulamin określa zasady korzystania ze sklepu internetowego dostępnego pod adresem {{ shop.url }}.</li>
+            <li>Właścicielem sklepu jest <strong>{{ shop.name }}</strong>, {{ shop.address | default: '[ADRES FIRMY, NIP, REGON]' }}.</li>
+            <li>Kontakt ze sklepem: {{ shop.email }}</li>
+            <li>Regulamin jest udostępniony nieodpłatnie za pośrednictwem strony internetowej w formie umożliwiającej jego pozyskanie, odtworzenie i utrwalenie.</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§2. Definicje</h2>
+          <ol>
+            <li><strong>Sprzedawca</strong> - {{ shop.name }}</li>
+            <li><strong>Klient</strong> - osoba fizyczna, osoba prawna lub jednostka organizacyjna nieposiadająca osobowości prawnej, która korzysta ze sklepu</li>
+            <li><strong>Konsument</strong> - osoba fizyczna dokonująca zakupu niezwiązanego bezpośrednio z jej działalnością gospodarczą lub zawodową</li>
+            <li><strong>Sklep</strong> - sklep internetowy prowadzony przez Sprzedawcę pod adresem {{ shop.url }}</li>
+            <li><strong>Zamówienie</strong> - oświadczenie woli Klienta zmierzające do zawarcia Umowy Sprzedaży</li>
+            <li><strong>Produkt</strong> - rzecz oferowana do sprzedaży w Sklepie</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§3. Wymagania techniczne</h2>
+          <ol>
+            <li>Do korzystania ze Sklepu wymagane jest:
+              <ul>
+                <li>urządzenie z dostępem do Internetu</li>
+                <li>przeglądarka internetowa obsługująca JavaScript i cookies</li>
+                <li>aktywne konto email</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§4. Składanie zamówień</h2>
+          <ol>
+            <li>Informacje o Produktach stanowią zaproszenie do zawarcia umowy w rozumieniu art. 71 Kodeksu cywilnego.</li>
+            <li>Klient składa zamówienie poprzez:
+              <ul>
+                <li>dodanie Produktów do koszyka</li>
+                <li>wypełnienie formularza zamówienia</li>
+                <li>wybór metody dostawy i płatności</li>
+                <li>potwierdzenie zamówienia poprzez kliknięcie przycisku "Zamawiam z obowiązkiem zapłaty"</li>
+              </ul>
+            </li>
+            <li>Złożenie zamówienia stanowi ofertę zawarcia umowy sprzedaży.</li>
+            <li>Po złożeniu zamówienia Klient otrzymuje automatyczne potwierdzenie na podany adres email.</li>
+            <li>Umowa sprzedaży zostaje zawarta z chwilą przyjęcia zamówienia przez Sprzedawcę.</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§5. Ceny i płatności</h2>
+          <ol>
+            <li>Ceny Produktów są podane w złotych polskich (PLN) i zawierają podatek VAT.</li>
+            <li>Cena podana przy Produkcie nie zawiera kosztów dostawy, które są doliczane osobno.</li>
+            <li>Całkowita cena zamówienia jest widoczna przed złożeniem zamówienia.</li>
+            <li>Dostępne metody płatności:
+              <ul>
+                <li>Płatność kartą kredytową/debetową</li>
+                <li>Szybki przelew (Przelewy24, PayU, Tpay)</li>
+                <li>BLIK</li>
+                <li>Przelew tradycyjny</li>
+                <li>Płatność za pobraniem (jeśli dostępna)</li>
+              </ul>
+            </li>
+            <li>W przypadku płatności przelewem, zamówienie zostanie zrealizowane po zaksięgowaniu wpłaty.</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§6. Dostawa</h2>
+          <ol>
+            <li>Dostawa realizowana jest na terenie Polski, a w przypadku wybranych opcji - również za granicę.</li>
+            <li>Czas dostawy wynosi od 2 do 7 dni roboczych od momentu zaksięgowania płatności.</li>
+            <li>Koszty dostawy są podane przy wyborze metody dostawy i zależą od wybranego przewoźnika.</li>
+            <li>Sprzedawca dostarcza Produkty wolne od wad.</li>
+            <li>Przy odbiorze przesyłki Klient powinien sprawdzić jej stan. W przypadku uszkodzenia, należy sporządzić protokół szkody w obecności kuriera.</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§7. Prawo odstąpienia od umowy</h2>
+          <ol>
+            <li>Konsument ma prawo odstąpić od umowy w terminie <strong>14 dni</strong> bez podania przyczyny.</li>
+            <li>Termin do odstąpienia od umowy wygasa po upływie 14 dni od dnia, w którym Konsument wszedł w posiadanie Produktu.</li>
+            <li>Aby skorzystać z prawa odstąpienia od umowy, Konsument musi poinformować Sprzedawcę o swojej decyzji w drodze jednoznacznego oświadczenia (np. pismo wysłane pocztą lub email).</li>
+            <li>Konsument może skorzystać z wzoru formularza odstąpienia od umowy, jednak nie jest to obowiązkowe.</li>
+            <li>W przypadku odstąpienia od umowy Sprzedawca zwraca wszystkie otrzymane od Konsumenta płatności, w tym koszty dostarczenia rzeczy (z wyjątkiem dodatkowych kosztów wynikających z wybranego przez Konsumenta sposobu dostarczenia innego niż najtańszy zwykły sposób dostarczenia oferowany przez Sprzedawcę), niezwłocznie, a w każdym przypadku nie później niż 14 dni od dnia, w którym Sprzedawca został poinformowany o decyzji Konsumenta o wykonaniu prawa odstąpienia od umowy.</li>
+            <li>Konsument ponosi bezpośrednie koszty zwrotu Produktu.</li>
+            <li>Konsument odpowiada za zmniejszenie wartości Produktu wynikające z korzystania z niego w sposób inny niż było to konieczne do stwierdzenia charakteru, cech i funkcjonowania Produktu.</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§8. Reklamacje</h2>
+          <ol>
+            <li>Sprzedawca jest odpowiedzialny względem Konsumenta za niezgodność Produktu z umową na zasadach określonych w ustawie z dnia 30 maja 2014 r. o prawach konsumenta.</li>
+            <li>Reklamację można złożyć:
+              <ul>
+                <li>pisemnie na adres siedziby Sprzedawcy</li>
+                <li>elektronicznie na adres: {{ shop.email }}</li>
+              </ul>
+            </li>
+            <li>W reklamacji należy podać:
+              <ul>
+                <li>dane kontaktowe Klienta</li>
+                <li>numer zamówienia</li>
+                <li>opis wady/niezgodności</li>
+                <li>żądanie (naprawa, wymiana, obniżenie ceny, odstąpienie od umowy)</li>
+              </ul>
+            </li>
+            <li>Sprzedawca rozpatrzy reklamację w terminie <strong>14 dni</strong> od jej otrzymania.</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§9. Pozasądowe sposoby rozwiązywania sporów</h2>
+          <ol>
+            <li>Konsument ma możliwość skorzystania z pozasądowych sposobów rozpatrywania reklamacji i dochodzenia roszczeń:
+              <ul>
+                <li>złożenie wniosku o rozstrzygnięcie sporu do stałego polubownego sądu konsumenckiego</li>
+                <li>złożenie wniosku o wszczęcie postępowania mediacyjnego</li>
+                <li>skorzystanie z pomocy powiatowego (miejskiego) rzecznika konsumentów</li>
+                <li>skorzystanie z platformy ODR: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a></li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§10. Dane osobowe</h2>
+          <ol>
+            <li>Administratorem danych osobowych Klientów jest Sprzedawca.</li>
+            <li>Szczegółowe informacje dotyczące przetwarzania danych osobowych znajdują się w <a href="/pages/polityka-prywatnosci">Polityce Prywatności</a>.</li>
+          </ol>
+        </section>
+
+        <section class="legal-section">
+          <h2>§11. Postanowienia końcowe</h2>
+          <ol>
+            <li>W sprawach nieuregulowanych niniejszym Regulaminem mają zastosowanie przepisy prawa polskiego, w szczególności Kodeksu cywilnego, ustawy o prawach konsumenta, ustawy o świadczeniu usług drogą elektroniczną.</li>
+            <li>Sprzedawca zastrzega sobie prawo do zmiany Regulaminu z ważnych przyczyn. O zmianach Klienci zostaną poinformowani z wyprzedzeniem.</li>
+            <li>Zamówienia złożone przed wejściem w życie zmian Regulaminu są realizowane na podstawie dotychczasowych postanowień.</li>
+            <li>Regulamin wchodzi w życie z dniem {{ 'now' | date: '%d.%m.%Y' }}.</li>
+          </ol>
+        </section>
+      {%- endif -%}
+    </div>
+  </article>
+</div>
+
+<style>
+  .legal-page {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .legal-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .legal-page-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .legal-page-updated {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+  
+  .legal-page-content {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  
+  .legal-section {
+    margin-bottom: 2.5rem;
+  }
+  
+  .legal-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+  }
+  
+  .legal-section ol, .legal-section ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+  
+  .legal-section li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .legal-section a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+</style>

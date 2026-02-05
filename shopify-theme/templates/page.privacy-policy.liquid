@@ -1,0 +1,197 @@
+{%- comment -%}
+  Privacy Policy Page Template
+  GDPR/RODO Compliant - Polish Law
+{%- endcomment -%}
+
+<div class="page-width section-padding">
+  <article class="legal-page">
+    <header class="legal-page-header reveal">
+      <h1 class="legal-page-title">{{ page.title | default: 'Polityka Prywatności' }}</h1>
+      <p class="legal-page-updated">Ostatnia aktualizacja: {{ 'now' | date: '%d.%m.%Y' }}</p>
+    </header>
+    
+    <div class="legal-page-content reveal" style="animation-delay: 0.2s">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <section class="legal-section">
+          <h2>1. Administrator Danych Osobowych</h2>
+          <p>Administratorem Twoich danych osobowych jest <strong>{{ shop.name }}</strong>, z siedzibą pod adresem: {{ shop.address | default: '[ADRES FIRMY]' }}.</p>
+          <p>Kontakt: {{ shop.email }}</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Podstawa prawna przetwarzania danych</h2>
+          <p>Twoje dane osobowe przetwarzamy na podstawie:</p>
+          <ul>
+            <li>Art. 6 ust. 1 lit. a RODO - zgoda na przetwarzanie danych</li>
+            <li>Art. 6 ust. 1 lit. b RODO - wykonanie umowy lub podjęcie działań przed jej zawarciem</li>
+            <li>Art. 6 ust. 1 lit. c RODO - wypełnienie obowiązku prawnego</li>
+            <li>Art. 6 ust. 1 lit. f RODO - uzasadniony interes administratora</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Zakres zbieranych danych</h2>
+          <p>Zbieramy następujące kategorie danych:</p>
+          <ul>
+            <li><strong>Dane identyfikacyjne:</strong> imię, nazwisko</li>
+            <li><strong>Dane kontaktowe:</strong> adres email, numer telefonu, adres korespondencyjny</li>
+            <li><strong>Dane do realizacji zamówienia:</strong> adres dostawy, dane do faktury</li>
+            <li><strong>Dane techniczne:</strong> adres IP, informacje o przeglądarce, pliki cookies</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Cel przetwarzania danych</h2>
+          <p>Twoje dane przetwarzamy w celu:</p>
+          <ul>
+            <li>Realizacji zamówień i obsługi klienta</li>
+            <li>Prowadzenia konta klienta</li>
+            <li>Wysyłki newslettera (za Twoją zgodą)</li>
+            <li>Rozpatrywania reklamacji i zwrotów</li>
+            <li>Wypełnienia obowiązków podatkowych i księgowych</li>
+            <li>Analityki i poprawy jakości usług</li>
+            <li>Marketingu bezpośredniego (za Twoją zgodą)</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Okres przechowywania danych</h2>
+          <p>Twoje dane przechowujemy przez okres:</p>
+          <ul>
+            <li>Dane do realizacji zamówienia: przez okres realizacji umowy oraz okres przedawnienia roszczeń (6 lat)</li>
+            <li>Dane księgowe: 5 lat od końca roku podatkowego</li>
+            <li>Dane marketingowe: do czasu wycofania zgody</li>
+            <li>Dane z cookies: zgodnie z ustawieniami plików cookies</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Twoje prawa</h2>
+          <p>Zgodnie z RODO przysługują Ci następujące prawa:</p>
+          <ul>
+            <li><strong>Prawo dostępu</strong> do swoich danych osobowych</li>
+            <li><strong>Prawo do sprostowania</strong> nieprawidłowych danych</li>
+            <li><strong>Prawo do usunięcia</strong> danych ("prawo do bycia zapomnianym")</li>
+            <li><strong>Prawo do ograniczenia</strong> przetwarzania</li>
+            <li><strong>Prawo do przenoszenia</strong> danych</li>
+            <li><strong>Prawo do sprzeciwu</strong> wobec przetwarzania</li>
+            <li><strong>Prawo do cofnięcia zgody</strong> w dowolnym momencie</li>
+            <li><strong>Prawo do wniesienia skargi</strong> do Prezesa UODO</li>
+          </ul>
+          <p>Aby skorzystać ze swoich praw, skontaktuj się z nami: {{ shop.email }}</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Pliki Cookies</h2>
+          <p>Nasza strona wykorzystuje pliki cookies w celu:</p>
+          <ul>
+            <li><strong>Cookies niezbędne:</strong> zapewnienie prawidłowego funkcjonowania strony, koszyk zakupowy, sesja użytkownika</li>
+            <li><strong>Cookies analityczne:</strong> analiza ruchu na stronie (Google Analytics)</li>
+            <li><strong>Cookies marketingowe:</strong> personalizacja reklam (za Twoją zgodą)</li>
+          </ul>
+          <p>Możesz zarządzać ustawieniami cookies w swojej przeglądarce lub za pomocą naszego banera cookies.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>8. Odbiorcy danych</h2>
+          <p>Twoje dane mogą być przekazywane:</p>
+          <ul>
+            <li>Firmom kurierskim i pocztowym (realizacja dostawy)</li>
+            <li>Operatorom płatności (obsługa transakcji)</li>
+            <li>Dostawcom usług IT i hostingowych</li>
+            <li>Biurom rachunkowym (obowiązki podatkowe)</li>
+            <li>Organom państwowym (gdy wymagają tego przepisy prawa)</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>9. Przekazywanie danych poza EOG</h2>
+          <p>Twoje dane mogą być przekazywane do państw spoza Europejskiego Obszaru Gospodarczego (np. USA - serwery Shopify). W takim przypadku stosujemy odpowiednie zabezpieczenia, w tym Standardowe Klauzule Umowne zatwierdzone przez Komisję Europejską.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>10. Bezpieczeństwo danych</h2>
+          <p>Stosujemy odpowiednie środki techniczne i organizacyjne, aby chronić Twoje dane przed nieautoryzowanym dostępem, utratą lub zniszczeniem, w tym:</p>
+          <ul>
+            <li>Szyfrowanie SSL/TLS</li>
+            <li>Bezpieczne serwery</li>
+            <li>Regularne kopie zapasowe</li>
+            <li>Kontrola dostępu</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>11. Kontakt</h2>
+          <p>W sprawach związanych z ochroną danych osobowych możesz skontaktować się z nami:</p>
+          <ul>
+            <li>Email: {{ shop.email }}</li>
+            <li>Adres: {{ shop.address | default: '[ADRES FIRMY]' }}</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>12. Organ nadzorczy</h2>
+          <p>Organem nadzorczym w zakresie ochrony danych osobowych w Polsce jest:</p>
+          <p><strong>Prezes Urzędu Ochrony Danych Osobowych (PUODO)</strong><br>
+          ul. Stawki 2, 00-193 Warszawa<br>
+          <a href="https://uodo.gov.pl" target="_blank" rel="noopener">www.uodo.gov.pl</a></p>
+        </section>
+      {%- endif -%}
+    </div>
+  </article>
+</div>
+
+<style>
+  .legal-page {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .legal-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .legal-page-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .legal-page-updated {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+  
+  .legal-page-content {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  
+  .legal-section {
+    margin-bottom: 2.5rem;
+  }
+  
+  .legal-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+  }
+  
+  .legal-section ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+  
+  .legal-section li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .legal-section a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+</style>

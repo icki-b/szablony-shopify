@@ -1,5 +1,5 @@
 {%- comment -%}
-  Product Card Snippet
+  Product Card Snippet - Polish Version
   
   Accepts:
   - product: {Object} Product object
@@ -22,9 +22,9 @@
   endif
 -%}
 
-<div class="product-card card" data-product-id="{{ product.id }}">
+<div class="product-card card" data-product-id="{{ product.id }}" data-testid="product-card-{{ product.handle }}">
   <div class="card-image product-card-image img-zoom">
-    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    <a href="{{ product.url }}" class="product-card-link" aria-label="Zobacz {{ product.title | escape }}" data-testid="product-link-{{ product.handle }}">
       {%- if product.featured_image -%}
         <img
           src="{{ product.featured_image | image_url: width: 600 }}"
@@ -54,35 +54,42 @@
         <span class="badge badge-sale">-{{ save_percentage }}%</span>
       {%- endif -%}
       {%- unless product.available -%}
-        <span class="badge badge-soldout">{{ 'products.product.sold_out' | t }}</span>
+        <span class="badge badge-soldout">Wyprzedane</span>
       {%- endunless -%}
     </div>
     
     {%- comment -%} Quick Actions {%- endcomment -%}
     <div class="product-card-actions">
-      <button class="product-card-action" data-quick-view="{{ product.handle }}" aria-label="Quick view">
+      <a href="{{ product.url }}" class="product-card-action" aria-label="Podgląd produktu" data-testid="quick-view-{{ product.handle }}">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
           <circle cx="12" cy="12" r="3"/>
         </svg>
-      </button>
+      </a>
     </div>
     
-    {%- comment -%} Quick Add Button {%- endcomment -%}
-    {%- if show_quick_add and product.available -%}
+    {%- comment -%} Quick Add Button - Always links to product page {%- endcomment -%}
+    {%- if product.available -%}
       {%- if product.variants.size == 1 -%}
         <button 
+          type="button"
           class="quick-add-btn"
-          data-add-to-cart
+          data-add-to-cart-quick
           data-variant-id="{{ product.first_available_variant.id }}"
+          data-testid="quick-add-{{ product.handle }}"
+          aria-label="Dodaj {{ product.title }} do koszyka"
         >
-          {{ 'products.product.add_to_cart' | t }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          Dodaj do koszyka
         </button>
       {%- else -%}
-        <a href="{{ product.url }}" class="quick-add-btn">
-          {{ 'products.product.view_full_details' | t }}
+        <a href="{{ product.url }}" class="quick-add-btn" data-testid="view-options-{{ product.handle }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Wybierz opcje
         </a>
       {%- endif -%}
+    {%- else -%}
+      <span class="quick-add-btn quick-add-btn--disabled">Niedostępne</span>
     {%- endif -%}
   </div>
   
@@ -92,53 +99,153 @@
     {%- endif -%}
     
     <h3 class="card-title">
-      <a href="{{ product.url }}">{{ product.title }}</a>
+      <a href="{{ product.url }}" data-testid="product-title-link-{{ product.handle }}">{{ product.title }}</a>
     </h3>
     
     <div class="product-card-price">
       {%- if on_sale -%}
         <span class="price price-sale">{{ product.price | money }}</span>
         <span class="price-compare">{{ product.compare_at_price | money }}</span>
-        <span class="price-save">Save {{ save_percentage }}%</span>
+        <span class="price-save">-{{ save_percentage }}%</span>
       {%- else -%}
         <span class="price">{{ product.price | money }}</span>
       {%- endif -%}
     </div>
     
-    {%- comment -%} Color Swatches {%- endcomment -%}
-    {%- if product.options_by_name['Color'].values.size > 1 -%}
+    {%- comment -%} Color Swatches - Link to product {%- endcomment -%}
+    {%- if product.options_by_name['Color'].values.size > 1 or product.options_by_name['Kolor'].values.size > 1 -%}
+      {%- assign color_option = product.options_by_name['Color'] | default: product.options_by_name['Kolor'] -%}
       <div class="product-card-swatches">
-        {%- for color in product.options_by_name['Color'].values limit: 4 -%}
-          <span 
+        {%- for color in color_option.values limit: 4 -%}
+          <a 
+            href="{{ product.url }}?variant={{ product.variants[forloop.index0].id }}"
             class="product-card-swatch" 
             style="background-color: {{ color | handle | replace: '-', '' }};"
             title="{{ color }}"
-          ></span>
+            aria-label="Kolor: {{ color }}"
+          ></a>
         {%- endfor -%}
-        {%- if product.options_by_name['Color'].values.size > 4 -%}
-          <span class="product-card-swatch-more">+{{ product.options_by_name['Color'].values.size | minus: 4 }}</span>
+        {%- if color_option.values.size > 4 -%}
+          <a href="{{ product.url }}" class="product-card-swatch-more">+{{ color_option.values.size | minus: 4 }}</a>
         {%- endif -%}
       </div>
     {%- endif -%}
+    
+    {%- comment -%} View Product Button {%- endcomment -%}
+    <a href="{{ product.url }}" class="product-card-view-btn" data-testid="view-product-{{ product.handle }}">
+      Zobacz produkt
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
   </div>
 </div>
 
 <style>
+  .product-card {
+    position: relative;
+  }
+  
   .product-card-image {
     position: relative;
     aspect-ratio: 1;
     overflow: hidden;
   }
   
+  .product-card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  
   .product-card-image-hover {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
   
   .product-card:hover .product-card-image-hover {
     opacity: 1;
+    transform: scale(1.05);
+  }
+  
+  .product-card-badges {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .product-card-actions {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+  }
+  
+  .product-card:hover .product-card-actions {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .product-card-action {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--color-text);
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  
+  .product-card-action:hover {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  
+  .quick-add-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.875rem;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transform: translateY(100%);
+    transition: all 0.3s ease;
+  }
+  
+  .product-card:hover .quick-add-btn {
+    transform: translateY(0);
+  }
+  
+  .quick-add-btn:hover {
+    background: var(--color-secondary);
+  }
+  
+  .quick-add-btn--disabled {
+    background: var(--color-text-light);
+    cursor: not-allowed;
   }
   
   .product-card-vendor {
@@ -149,6 +256,48 @@
     margin-bottom: 0.25rem;
   }
   
+  .card-title a {
+    color: var(--color-heading);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .card-title a:hover {
+    color: var(--color-primary);
+  }
+  
+  .product-card-price {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  
+  .price {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  
+  .price-sale {
+    color: var(--color-sale);
+  }
+  
+  .price-compare {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    text-decoration: line-through;
+  }
+  
+  .price-save {
+    font-size: 0.75rem;
+    background: var(--color-sale);
+    color: #fff;
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  
   .product-card-swatches {
     display: flex;
     gap: 0.375rem;
@@ -156,14 +305,52 @@
   }
   
   .product-card-swatch {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
-    border: 1px solid var(--color-border);
+    border: 2px solid var(--color-border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .product-card-swatch:hover {
+    border-color: var(--color-primary);
+    transform: scale(1.1);
   }
   
   .product-card-swatch-more {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: var(--color-text-light);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  
+  .product-card-swatch-more:hover {
+    color: var(--color-primary);
+  }
+  
+  .product-card-view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .product-card-view-btn:hover {
+    gap: 0.75rem;
+  }
+  
+  .product-card-view-btn svg {
+    transition: transform 0.3s ease;
+  }
+  
+  .product-card-view-btn:hover svg {
+    transform: translateX(4px);
   }
 </style>

@@ -1,0 +1,234 @@
+{%- comment -%}
+  Cookie Consent Banner - GDPR/RODO Compliant
+  Required for EU compliance
+{%- endcomment -%}
+
+{%- if settings.enable_cookie_consent -%}
+<div id="cookie-consent" class="cookie-banner" data-cookie-banner aria-hidden="true">
+  <div class="cookie-banner-inner page-width">
+    <div class="cookie-banner-content">
+      <div class="cookie-banner-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="8" cy="9" r="1"/>
+          <circle cx="15" cy="9" r="1"/>
+          <circle cx="9" cy="14" r="1"/>
+          <circle cx="14" cy="14" r="1"/>
+          <circle cx="12" cy="6" r="1"/>
+        </svg>
+      </div>
+      <div class="cookie-banner-text">
+        <h3 class="cookie-banner-title">{{ 'legal.cookie_consent.message' | t | default: 'Ta strona używa plików cookies' }}</h3>
+        <p class="cookie-banner-description">
+          {{ settings.cookie_consent_text | default: 'Używamy plików cookies i podobnych technologii, aby zapewnić prawidłowe funkcjonowanie strony, analizować ruch i personalizować treści. Klikając „Akceptuję", wyrażasz zgodę na ich używanie zgodnie z naszą Polityką Prywatności.' }}
+        </p>
+        {%- if settings.privacy_policy_link != blank -%}
+          <a href="{{ settings.privacy_policy_link }}" class="cookie-banner-link">
+            {{ 'legal.cookie_consent.learn_more' | t | default: 'Dowiedz się więcej' }} →
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn btn-secondary cookie-decline" data-cookie-decline>
+        {{ 'legal.cookie_consent.decline' | t | default: 'Tylko niezbędne' }}
+      </button>
+      <button type="button" class="btn btn-primary cookie-accept" data-cookie-accept>
+        {{ 'legal.cookie_consent.accept' | t | default: 'Akceptuję wszystkie' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-background);
+    padding: 1.5rem;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.15);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 9999;
+    border-top: 3px solid var(--color-primary);
+  }
+
+  .cookie-banner.is-visible {
+    transform: translateY(0);
+  }
+
+  .cookie-banner-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cookie-banner-content {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .cookie-banner-icon {
+    flex-shrink: 0;
+    color: var(--color-primary);
+  }
+
+  .cookie-banner-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    color: var(--color-heading);
+  }
+
+  .cookie-banner-description {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    margin: 0 0 0.5rem;
+  }
+
+  .cookie-banner-link {
+    font-size: 0.8125rem;
+    color: var(--color-primary);
+    text-decoration: underline;
+    transition: color 0.3s ease;
+  }
+
+  .cookie-banner-link:hover {
+    color: var(--color-secondary);
+  }
+
+  .cookie-banner-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .cookie-decline {
+    background: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .cookie-decline:hover {
+    background: var(--color-background-secondary);
+    border-color: var(--color-text);
+  }
+
+  @media (max-width: 749px) {
+    .cookie-banner-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .cookie-banner-content {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cookie-banner-actions {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .cookie-banner-actions .btn {
+      flex: 1;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    'use strict';
+    
+    var COOKIE_NAME = 'cookie_consent';
+    var COOKIE_EXPIRY_DAYS = 365;
+    
+    var banner = document.querySelector('[data-cookie-banner]');
+    var acceptBtn = document.querySelector('[data-cookie-accept]');
+    var declineBtn = document.querySelector('[data-cookie-decline]');
+    
+    if (!banner) return;
+    
+    // Check if consent was already given
+    function hasConsent() {
+      return document.cookie.indexOf(COOKIE_NAME + '=') !== -1;
+    }
+    
+    // Set cookie
+    function setCookie(name, value, days) {
+      var expires = '';
+      if (days) {
+        var date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + date.toUTCString();
+      }
+      document.cookie = name + '=' + value + expires + '; path=/; SameSite=Lax';
+    }
+    
+    // Show banner
+    function showBanner() {
+      setTimeout(function() {
+        banner.classList.add('is-visible');
+        banner.setAttribute('aria-hidden', 'false');
+      }, 1000);
+    }
+    
+    // Hide banner
+    function hideBanner() {
+      banner.classList.remove('is-visible');
+      banner.setAttribute('aria-hidden', 'true');
+    }
+    
+    // Accept cookies
+    function acceptCookies() {
+      setCookie(COOKIE_NAME, 'accepted', COOKIE_EXPIRY_DAYS);
+      hideBanner();
+      
+      // Enable analytics/tracking if needed
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          'analytics_storage': 'granted',
+          'ad_storage': 'granted'
+        });
+      }
+      
+      // Dispatch event for other scripts
+      document.dispatchEvent(new CustomEvent('cookies:accepted'));
+    }
+    
+    // Decline cookies (only essential)
+    function declineCookies() {
+      setCookie(COOKIE_NAME, 'declined', COOKIE_EXPIRY_DAYS);
+      hideBanner();
+      
+      // Disable analytics/tracking
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied'
+        });
+      }
+      
+      // Dispatch event
+      document.dispatchEvent(new CustomEvent('cookies:declined'));
+    }
+    
+    // Event listeners
+    if (acceptBtn) acceptBtn.addEventListener('click', acceptCookies);
+    if (declineBtn) declineBtn.addEventListener('click', declineCookies);
+    
+    // Show banner if no consent
+    if (!hasConsent()) {
+      showBanner();
+    }
+  })();
+</script>
+{%- endif -%}

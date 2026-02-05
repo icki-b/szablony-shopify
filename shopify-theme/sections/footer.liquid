@@ -98,9 +98,26 @@
     
     {%- comment -%} Footer Bottom {%- endcomment -%}
     <div class="footer-bottom">
-      <p class="footer-copyright">
-        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ settings.footer_copyright | default: 'All rights reserved.' }}
-      </p>
+      <div class="footer-bottom-left">
+        <p class="footer-copyright">
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ settings.footer_copyright | default: 'Wszelkie prawa zastrzeżone.' }}
+        </p>
+        {%- comment -%} Legal Links {%- endcomment -%}
+        <nav class="footer-legal-links">
+          {%- if settings.privacy_policy_link != blank -%}
+            <a href="{{ settings.privacy_policy_link }}">Polityka Prywatności</a>
+          {%- endif -%}
+          {%- if settings.terms_conditions_link != blank -%}
+            <a href="{{ settings.terms_conditions_link }}">Regulamin</a>
+          {%- endif -%}
+          {%- if settings.return_policy_link != blank -%}
+            <a href="{{ settings.return_policy_link }}">Zwroty</a>
+          {%- endif -%}
+          {%- if settings.shipping_policy_link != blank -%}
+            <a href="{{ settings.shipping_policy_link }}">Dostawa</a>
+          {%- endif -%}
+        </nav>
+      </div>
       
       {%- if settings.footer_payment_icons -%}
         <div class="footer-payment-icons">
@@ -108,6 +125,24 @@
         </div>
       {%- endif -%}
     </div>
+    
+    {%- comment -%} Business Info for Polish Law Compliance {%- endcomment -%}
+    {%- if settings.business_name != blank or settings.business_nip != blank -%}
+    <div class="footer-business-info">
+      {%- if settings.business_name != blank -%}
+        <span>{{ settings.business_name }}</span>
+      {%- endif -%}
+      {%- if settings.business_nip != blank -%}
+        <span>NIP: {{ settings.business_nip }}</span>
+      {%- endif -%}
+      {%- if settings.business_regon != blank -%}
+        <span>REGON: {{ settings.business_regon }}</span>
+      {%- endif -%}
+      {%- if settings.business_krs != blank -%}
+        <span>KRS: {{ settings.business_krs }}</span>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
   </div>
 </footer>
 

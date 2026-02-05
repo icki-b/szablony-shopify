@@ -1,0 +1,292 @@
+{
+  "general": {
+    "password_page": {
+      "opening_soon": "Wkrótce otwarcie",
+      "login_form_heading": "Wejdź do sklepu używając hasła:",
+      "login_password_button": "Wejdź używając hasła",
+      "login_form_password_label": "Hasło",
+      "login_form_password_placeholder": "Twoje hasło",
+      "login_form_submit": "Wejdź",
+      "admin_link_html": "Jesteś właścicielem sklepu? <a href=\"/admin\">Zaloguj się tutaj</a>",
+      "powered_by_shopify_html": "Ten sklep będzie wspierany przez {{ shopify }}"
+    },
+    "social": {
+      "alt_text": {
+        "share_on_facebook": "Udostępnij na Facebooku",
+        "share_on_twitter": "Tweetuj na Twitterze",
+        "share_on_pinterest": "Przypnij na Pintereście"
+      },
+      "links": {
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "snapchat": "Snapchat",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "tiktok": "TikTok"
+      }
+    },
+    "continue_shopping": "Kontynuuj zakupy",
+    "pagination": {
+      "label": "Paginacja",
+      "page": "Strona {{ number }}",
+      "next": "Następna strona",
+      "previous": "Poprzednia strona"
+    },
+    "search": {
+      "search": "Szukaj",
+      "search_placeholder": "Szukaj produktów..."
+    },
+    "newsletter": {
+      "title": "Newsletter",
+      "subtitle": "Zapisz się i otrzymaj 10% zniżki na pierwsze zamówienie",
+      "email_placeholder": "Twój adres email",
+      "subscribe": "Zapisz się",
+      "success": "Dziękujemy za zapisanie się!",
+      "error": "Wystąpił błąd. Spróbuj ponownie."
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Przejdź do treści",
+    "close": "Zamknij",
+    "unit_price_separator": "za",
+    "vendor": "Producent:",
+    "error": "Błąd",
+    "refresh_page": "Odśwież stronę",
+    "loading": "Ładowanie..."
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Dodaj do koszyka",
+      "sold_out": "Wyprzedane",
+      "unavailable": "Niedostępne",
+      "buy_now": "Kup teraz",
+      "view_full_details": "Zobacz szczegóły",
+      "quantity": {
+        "label": "Ilość",
+        "decrease": "Zmniejsz ilość",
+        "increase": "Zwiększ ilość"
+      },
+      "price": {
+        "from": "od",
+        "sale_price": "Cena promocyjna",
+        "regular_price": "Cena regularna",
+        "save": "Oszczędzasz"
+      },
+      "stock": {
+        "in_stock": "W magazynie",
+        "low_stock": "Tylko {{ count }} sztuk w magazynie!",
+        "out_of_stock": "Brak w magazynie"
+      },
+      "visitors_count": "osób ogląda teraz ten produkt",
+      "trust_badges": {
+        "free_shipping": "Darmowa dostawa",
+        "secure_checkout": "Bezpieczne płatności",
+        "money_back": "30-dniowy zwrot",
+        "quality_assured": "Gwarancja jakości"
+      },
+      "share": "Udostępnij",
+      "copy_link": "Kopiuj link"
+    },
+    "modal": {
+      "label": "Galeria zdjęć"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Twój koszyk",
+      "empty": "Twój koszyk jest pusty",
+      "continue_shopping": "Kontynuuj zakupy",
+      "subtotal": "Suma częściowa",
+      "checkout": "Przejdź do kasy",
+      "note": "Uwagi do zamówienia",
+      "note_placeholder": "Dodaj specjalne instrukcje...",
+      "taxes_and_shipping_at_checkout": "Podatki i koszty dostawy obliczane przy kasie",
+      "remove": "Usuń"
+    },
+    "free_shipping": {
+      "achieved": "🎉 Darmowa dostawa odblokowana!",
+      "remaining_html": "Jeszcze tylko <strong>{{ amount }}</strong> do darmowej dostawy!"
+    },
+    "upsell": {
+      "title": "Może Ci się spodobać",
+      "add": "Dodaj"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "Nie znaleziono produktów spełniających kryteria."
+    },
+    "sorting": {
+      "title": "Sortuj według",
+      "featured": "Polecane",
+      "best_selling": "Bestsellery",
+      "az": "A-Z",
+      "za": "Z-A",
+      "price_ascending": "Cena rosnąco",
+      "price_descending": "Cena malejąco",
+      "date_descending": "Najnowsze",
+      "date_ascending": "Najstarsze"
+    },
+    "filters": {
+      "title": "Filtry",
+      "clear_all": "Wyczyść wszystko"
+    }
+  },
+  "blogs": {
+    "article": {
+      "author_on_date_html": "{{ author }} dnia {{ date }}",
+      "read_more": "Czytaj więcej",
+      "back_to_blog": "Powrót do bloga"
+    },
+    "comments": {
+      "title": "Komentarze",
+      "add_comment": "Dodaj komentarz",
+      "name": "Imię",
+      "email": "Email",
+      "message": "Treść",
+      "submit": "Wyślij komentarz",
+      "success": "Twój komentarz został dodany.",
+      "success_moderated": "Twój komentarz zostanie opublikowany po moderacji."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Strona nie znaleziona",
+      "subtext": "Strona, której szukasz, nie istnieje."
+    },
+    "search": {
+      "no_results": "Nie znaleziono wyników dla",
+      "results_for": "Wyniki wyszukiwania dla",
+      "results_count": {
+        "one": "{{ count }} wynik",
+        "other": "{{ count }} wyników"
+      }
+    },
+    "contact": {
+      "title": "Kontakt",
+      "form": {
+        "name": "Imię i nazwisko",
+        "email": "Email",
+        "phone": "Telefon",
+        "message": "Wiadomość",
+        "submit": "Wyślij wiadomość",
+        "success": "Dziękujemy za kontakt! Odpowiemy najszybciej jak to możliwe."
+      }
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Moje konto",
+      "details": "Dane konta",
+      "view_addresses": "Zarządzaj adresami",
+      "return": "Powrót do konta"
+    },
+    "orders": {
+      "title": "Historia zamówień",
+      "order_number": "Zamówienie",
+      "date": "Data",
+      "payment_status": "Status płatności",
+      "fulfillment_status": "Status realizacji",
+      "total": "Suma",
+      "none": "Nie złożyłeś jeszcze żadnych zamówień."
+    },
+    "order": {
+      "title": "Zamówienie {{ name }}",
+      "date": "Złożone dnia {{ date }}",
+      "cancelled": "Zamówienie anulowane dnia {{ date }}",
+      "cancelled_reason": "Powód: {{ reason }}",
+      "billing_address": "Adres rozliczeniowy",
+      "shipping_address": "Adres dostawy",
+      "subtotal": "Suma częściowa",
+      "shipping": "Dostawa",
+      "tax": "Podatek",
+      "total": "Razem"
+    },
+    "addresses": {
+      "title": "Twoje adresy",
+      "add_new": "Dodaj nowy adres",
+      "edit_address": "Edytuj adres",
+      "default": "Domyślny",
+      "delete": "Usuń",
+      "first_name": "Imię",
+      "last_name": "Nazwisko",
+      "company": "Firma",
+      "address1": "Adres",
+      "address2": "Adres (linia 2)",
+      "city": "Miasto",
+      "country": "Kraj",
+      "province": "Województwo",
+      "zip": "Kod pocztowy",
+      "phone": "Telefon",
+      "set_default": "Ustaw jako domyślny",
+      "update": "Zapisz adres",
+      "cancel": "Anuluj",
+      "delete_confirm": "Czy na pewno chcesz usunąć ten adres?"
+    },
+    "login": {
+      "title": "Logowanie",
+      "email": "Email",
+      "password": "Hasło",
+      "forgot_password": "Zapomniałeś hasła?",
+      "sign_in": "Zaloguj się",
+      "create_account": "Utwórz konto",
+      "guest_title": "Kontynuuj jako gość"
+    },
+    "register": {
+      "title": "Utwórz konto",
+      "first_name": "Imię",
+      "last_name": "Nazwisko",
+      "email": "Email",
+      "password": "Hasło",
+      "submit": "Zarejestruj się"
+    },
+    "recover_password": {
+      "title": "Resetowanie hasła",
+      "subtext": "Wyślemy Ci email z linkiem do zresetowania hasła.",
+      "success": "Wysłaliśmy Ci email z instrukcjami."
+    },
+    "reset_password": {
+      "title": "Ustaw nowe hasło",
+      "password": "Hasło",
+      "password_confirm": "Potwierdź hasło",
+      "submit": "Ustaw hasło"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Twoja karta podarunkowa {{ shop }} o wartości {{ value }}",
+      "subtext": "Twoja karta podarunkowa",
+      "expired": "Wygasła dnia {{ expiry }}",
+      "active": "Wygasa dnia {{ expiry }}",
+      "redeem": "Użyj tego kodu przy kasie",
+      "shop_link": "Zacznij zakupy",
+      "print": "Drukuj",
+      "remaining_html": "Pozostało {{ balance }}"
+    }
+  },
+  "date_formats": {
+    "month_day_year": "%d %B %Y"
+  },
+  "legal": {
+    "cookie_consent": {
+      "message": "Ta strona używa plików cookies, aby zapewnić najlepsze doświadczenia na naszej stronie.",
+      "accept": "Akceptuję",
+      "decline": "Odrzuć",
+      "learn_more": "Dowiedz się więcej"
+    },
+    "pages": {
+      "privacy_policy": "Polityka prywatności",
+      "terms_conditions": "Regulamin",
+      "return_policy": "Polityka zwrotów",
+      "shipping_policy": "Polityka dostawy",
+      "contact": "Kontakt"
+    }
+  },
+  "footer": {
+    "payment_methods": "Akceptowane metody płatności",
+    "copyright": "© {{ year }} {{ shop_name }}. Wszelkie prawa zastrzeżone."
+  }
+}

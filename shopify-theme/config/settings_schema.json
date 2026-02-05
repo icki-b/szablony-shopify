@@ -528,5 +528,80 @@
         "default": "Use code SAVE10 for 10% off your first order!"
       }
     ]
+  },
+  {
+    "name": "Legal & Compliance",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cookie Consent (GDPR/RODO)"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cookie_consent",
+        "label": "Enable cookie consent banner",
+        "default": true,
+        "info": "Required for EU compliance"
+      },
+      {
+        "type": "textarea",
+        "id": "cookie_consent_text",
+        "label": "Cookie consent message",
+        "default": "Używamy plików cookies i podobnych technologii, aby zapewnić prawidłowe funkcjonowanie strony, analizować ruch i personalizować treści. Klikając „Akceptuję", wyrażasz zgodę na ich używanie zgodnie z naszą Polityką Prywatności."
+      },
+      {
+        "type": "url",
+        "id": "privacy_policy_link",
+        "label": "Privacy policy page link"
+      },
+      {
+        "type": "header",
+        "content": "Legal Pages Links"
+      },
+      {
+        "type": "url",
+        "id": "terms_conditions_link",
+        "label": "Terms & Conditions link"
+      },
+      {
+        "type": "url",
+        "id": "return_policy_link",
+        "label": "Return policy link"
+      },
+      {
+        "type": "url",
+        "id": "shipping_policy_link",
+        "label": "Shipping policy link"
+      },
+      {
+        "type": "header",
+        "content": "Business Information"
+      },
+      {
+        "type": "text",
+        "id": "business_name",
+        "label": "Business name"
+      },
+      {
+        "type": "textarea",
+        "id": "business_address",
+        "label": "Business address"
+      },
+      {
+        "type": "text",
+        "id": "business_nip",
+        "label": "NIP (Tax ID)"
+      },
+      {
+        "type": "text",
+        "id": "business_regon",
+        "label": "REGON"
+      },
+      {
+        "type": "text",
+        "id": "business_krs",
+        "label": "KRS (if applicable)"
+      }
+    ]
   }
 ]

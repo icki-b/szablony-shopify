@@ -1,6 +1,6 @@
 /**
  * DropPro Theme - Cart JavaScript
- * Cart drawer with live client-side rendering
+ * Cart drawer with live client-side rendering (debounced, no flickering)
  */
 
 (function() {
@@ -11,6 +11,8 @@
       super();
       this.drawer = this;
       this.overlay = document.querySelector('.cart-drawer-overlay');
+      this._refreshTimer = null;
+      this._lastCartData = null;
       this.bindEvents();
     }
 
@@ -42,16 +44,36 @@
         }
       });
 
-      var noteTextarea = this.querySelector('#cart-note');
-      if (noteTextarea) {
-        noteTextarea.addEventListener('change', function(e) {
-          if (window.DropPro && window.DropPro.cart) {
-            window.DropPro.cart.updateNote(e.target.value);
-          }
-        });
-      }
+      // Single debounced listener for cart:item-added (opens drawer + refreshes)
+      document.addEventListener('cart:item-added', function() {
+        self.debouncedRefresh(true);
+      });
 
-      document.addEventListener('cart:updated', function() { self.refreshFromAPI(); });
+      // Single debounced listener for cart:updated (refresh only, no open - for qty changes)
+      document.addEventListener('cart:updated', function() {
+        self.debouncedRefresh(false);
+      });
+    }
+
+    /**
+     * Debounced refresh - prevents multiple renders from rapid events.
+     * Only the LAST call within 150ms window executes.
+     */
+    debouncedRefresh(shouldOpen) {
+      var self = this;
+      if (this._refreshTimer) clearTimeout(this._refreshTimer);
+
+      // If any call wants to open, remember that
+      if (shouldOpen) this._shouldOpen = true;
+
+      this._refreshTimer = setTimeout(function() {
+        var openAfter = self._shouldOpen || false;
+        self._shouldOpen = false;
+        self._refreshTimer = null;
+        self.refreshFromAPI().then(function() {
+          if (openAfter) self.open();
+        });
+      }, 100);
     }
 
     open() {
@@ -81,16 +103,13 @@
       var newQty = action === 'increase' ? currentQty + 1 : currentQty - 1;
       newQty = Math.max(0, newQty);
 
-      qtyDisplay.style.transform = 'scale(1.2)';
+      // Optimistic UI update
       qtyDisplay.textContent = newQty;
-      setTimeout(function() { qtyDisplay.style.transform = 'scale(1)'; }, 200);
-
       if (newQty === 0) {
-        item.style.opacity = '0.5';
-        item.style.transform = 'translateX(20px)';
+        item.style.opacity = '0.3';
+        item.style.transition = 'opacity 0.3s ease';
       }
 
-      this.setLoading(true);
       try {
         if (window.DropPro && window.DropPro.cart) {
           await window.DropPro.cart.change(line, newQty);
@@ -98,9 +117,6 @@
       } catch (error) {
         qtyDisplay.textContent = currentQty;
         item.style.opacity = '1';
-        item.style.transform = 'translateX(0)';
-      } finally {
-        this.setLoading(false);
       }
     }
 
@@ -126,7 +142,13 @@
 
     async refreshFromAPI() {
       try {
-        var cart = await (window.DropPro && window.DropPro.cart ? window.DropPro.cart.get() : fetch('/cart.js').then(function(r) { return r.json(); }));
+        var cart = await fetch('/cart.js').then(function(r) { return r.json(); });
+
+        // Skip render if cart data hasn't changed
+        var cartKey = cart.item_count + '_' + cart.total_price + '_' + cart.items.map(function(i) { return i.variant_id + ':' + i.quantity; }).join(',');
+        if (this._lastCartKey === cartKey) return;
+        this._lastCartKey = cartKey;
+
         this.renderCart(cart);
       } catch (error) {
         console.error('Cart refresh error:', error);
@@ -140,19 +162,10 @@
       var freeShippingBar = this.querySelector('.free-shipping-bar');
       var formatMoney = window.DropPro ? window.DropPro.utils.formatMoney : function(c) { return (c / 100).toFixed(2) + ' zł'; };
 
-      // Update cart count in header
-      var countEl = this.querySelector('.cart-count');
-      if (countEl) countEl.textContent = cart.item_count;
-
-      // Update all cart count badges on page
+      // Update all cart count badges
       document.querySelectorAll('.cart-count').forEach(function(el) {
-        var oldCount = parseInt(el.textContent) || 0;
         el.textContent = cart.item_count;
         el.style.display = cart.item_count > 0 ? 'flex' : 'none';
-        if (oldCount !== cart.item_count) {
-          el.classList.add('badge-pulse');
-          setTimeout(function() { el.classList.remove('badge-pulse'); }, 600);
-        }
       });
 
       // Render items
@@ -170,7 +183,7 @@
           var itemsHTML = '';
           cart.items.forEach(function(item, index) {
             var imgSrc = item.image ? self.getSizedImageUrl(item.image, '160x') : '';
-            var variantTitle = item.variant_title && item.variant_title !== 'Default Title' ? '<p class="cart-item-variant">' + item.variant_title + '</p>' : '';
+            var variantTitle = item.variant_title && item.variant_title !== 'Default Title' ? '<p class="cart-item-variant">' + self.escapeHTML(item.variant_title) + '</p>' : '';
             var priceHTML = '';
             if (item.original_price > item.final_price) {
               priceHTML = '<span class="price price-sale">' + formatMoney(item.final_price) + '</span>' +
@@ -185,7 +198,7 @@
               (imgSrc ? '<img src="' + imgSrc + '" alt="' + self.escapeHTML(item.title) + '" width="80" height="80" loading="lazy">' : '') +
               '</a></div>' +
               '<div class="cart-item-content">' +
-              '<a href="' + item.url + '" class="cart-item-title">' + item.product_title + '</a>' +
+              '<a href="' + item.url + '" class="cart-item-title">' + self.escapeHTML(item.product_title) + '</a>' +
               variantTitle +
               '<div class="cart-item-price">' + priceHTML + '</div>' +
               '<div class="cart-item-actions">' +
@@ -231,7 +244,6 @@
 
     getSizedImageUrl(src, size) {
       if (!src) return '';
-      if (src.indexOf('_') !== -1) return src;
       var match = src.match(/\.(jpg|jpeg|gif|png|bmp|bitmap|tiff|tif|webp)(\?v=\d+)?$/i);
       if (match) {
         var prefix = src.split(match[0]);
@@ -241,13 +253,10 @@
     }
 
     escapeHTML(str) {
+      if (!str) return '';
       var div = document.createElement('div');
       div.appendChild(document.createTextNode(str));
       return div.innerHTML;
-    }
-
-    setLoading(isLoading) {
-      this.classList.toggle('is-loading', isLoading);
     }
   }
 
@@ -255,33 +264,12 @@
     customElements.define('cart-drawer', CartDrawer);
   }
 
-  // Cart Icon Click Handler
+  // Cart Icon Click
   document.addEventListener('click', function(e) {
     if (e.target.closest('[data-cart-drawer-open]')) {
       e.preventDefault();
       var drawer = document.querySelector('cart-drawer');
       if (drawer) drawer.open();
-    }
-  });
-
-  // Update cart count on page load
-  document.addEventListener('DOMContentLoaded', function() {
-    if (window.DropPro && window.DropPro.cart) {
-      window.DropPro.cart.get().then(function(cart) {
-        document.querySelectorAll('.cart-count').forEach(function(el) {
-          el.textContent = cart.item_count;
-          el.style.display = cart.item_count > 0 ? 'flex' : 'none';
-        });
-      });
-    }
-  });
-
-  // Listen for cart:item-added to open drawer
-  document.addEventListener('cart:item-added', function() {
-    var drawer = document.querySelector('cart-drawer');
-    if (drawer) {
-      drawer.refreshFromAPI();
-      drawer.open();
     }
   });
 

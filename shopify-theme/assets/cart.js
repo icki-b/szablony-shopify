@@ -153,7 +153,7 @@
         if (window.DropPro && window.DropPro.cart) {
           await window.DropPro.cart.add([{ id: parseInt(variantId), quantity: 1 }]);
         }
-        btn.textContent = '✓ Added!';
+        btn.textContent = 'Dodano!';
         btn.classList.add('btn-success');
         setTimeout(() => {
           btn.textContent = originalText;
@@ -162,7 +162,7 @@
         }, 2000);
       } catch (error) {
         console.error('Error adding upsell:', error);
-        btn.textContent = 'Error';
+        btn.textContent = 'Błąd';
         setTimeout(() => {
           btn.textContent = originalText;
           btn.disabled = false;

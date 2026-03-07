@@ -171,11 +171,11 @@
       }).then(function(data) {
         document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
         document.dispatchEvent(new CustomEvent('cart:item-added', { detail: data }));
-        DropPro.utils.showNotification('Added to cart!', 'success');
+        DropPro.utils.showNotification('Dodano do koszyka!', 'success');
         return data;
       }).catch(function(error) {
         console.error('Error adding to cart:', error);
-        DropPro.utils.showNotification('Error adding to cart', 'error');
+        DropPro.utils.showNotification('Błąd dodawania do koszyka', 'error');
         throw error;
       });
     },
@@ -319,7 +319,7 @@
       quickAddBtn.style.cssText = 'pointer-events: none;';
       
       // Add to cart
-      DropPro.cart.add(variantId, 1).then(function() {
+      DropPro.cart.add([{ id: parseInt(variantId), quantity: 1 }]).then(function() {
         quickAddBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Dodano!';
         quickAddBtn.style.background = 'var(--color-success)';
         
@@ -851,9 +851,9 @@
 
       if (text) {
         if (remaining <= 0) {
-          text.innerHTML = '<span class="free-shipping-achieved">🎉 You\'ve unlocked FREE shipping!</span>';
+          text.innerHTML = '<span class="free-shipping-achieved">Masz darmową dostawę!</span>';
         } else {
-          text.innerHTML = 'You\'re only <strong>' + DropPro.utils.formatMoney(remaining) + '</strong> away from FREE shipping!';
+          text.innerHTML = 'Brakuje Ci jeszcze <strong>' + DropPro.utils.formatMoney(remaining) + '</strong> do darmowej dostawy!';
         }
       }
     });
@@ -902,9 +902,9 @@
     if (!popup || popup.dataset.enabled !== 'true') return;
 
     var interval = parseInt(popup.dataset.interval) * 1000 || 15000;
-    var names = ['Emma', 'Liam', 'Olivia', 'Noah', 'Ava', 'Oliver', 'Sophia', 'Elijah', 'Isabella', 'Lucas'];
-    var locations = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'London', 'Toronto', 'Sydney', 'Miami', 'Seattle'];
-    var times = ['just now', '1 minute ago', '2 minutes ago', '5 minutes ago', '8 minutes ago', '12 minutes ago'];
+    var names = ['Anna', 'Tomasz', 'Kasia', 'Piotr', 'Magda', 'Marcin', 'Ola', 'Kamil', 'Ewa', 'Bartek'];
+    var locations = ['Warszawa', 'Kraków', 'Wrocław', 'Poznań', 'Gdańsk', 'Łódź', 'Katowice', 'Szczecin', 'Lublin', 'Bydgoszcz'];
+    var times = ['właśnie', '1 minutę temu', '2 minuty temu', '5 minut temu', '8 minut temu', '12 minut temu'];
 
     function showPopup() {
       var nameEl = popup.querySelector('.sales-popup-name');
@@ -1006,7 +1006,7 @@
         var distance = endDate - now;
 
         if (distance < 0) {
-          timer.innerHTML = '<span class="countdown-expired">Sale Ended</span>';
+          timer.innerHTML = '<span class="countdown-expired">Promocja zakończona</span>';
           return;
         }
 
@@ -1152,17 +1152,18 @@
       var btn = e.target.closest('[data-add-to-cart]');
       if (!btn) return;
 
-      e.preventDefault();
       var variantId = btn.dataset.variantId;
       if (!variantId) return;
 
+      e.preventDefault();
+
       var originalText = btn.textContent;
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner-small"></span> Adding...';
+      btn.innerHTML = '<span class="spinner-small"></span> Dodawanie...';
 
       DropPro.cart.add([{ id: parseInt(variantId), quantity: 1 }])
         .then(function() {
-          btn.textContent = '✓ Added!';
+          btn.textContent = 'Dodano!';
           btn.classList.add('btn-success');
           setTimeout(function() {
             btn.textContent = originalText;
@@ -1171,7 +1172,7 @@
           }, 2000);
         })
         .catch(function() {
-          btn.textContent = 'Error';
+          btn.textContent = 'Błąd';
           setTimeout(function() {
             btn.textContent = originalText;
             btn.disabled = false;
@@ -1339,7 +1340,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function() {
         if (successCallback) successCallback();
-        DropPro.utils.showNotification('Copied to clipboard!', 'success');
+        DropPro.utils.showNotification('Skopiowano do schowka!', 'success');
       }).catch(function() {
         fallbackCopy(text);
       });
@@ -1357,9 +1358,9 @@
       try {
         document.execCommand('copy');
         if (successCallback) successCallback();
-        DropPro.utils.showNotification('Copied to clipboard!', 'success');
+        DropPro.utils.showNotification('Skopiowano do schowka!', 'success');
       } catch (e) {
-        DropPro.utils.showNotification('Failed to copy', 'error');
+        DropPro.utils.showNotification('Nie udało się skopiować', 'error');
       }
       document.body.removeChild(textarea);
     }
@@ -1396,7 +1397,7 @@
       var code = copyBtn.dataset.copy;
       DropPro.copyToClipboard(code, function() {
         var originalText = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
+        copyBtn.textContent = 'Skopiowano!';
         copyBtn.classList.add('btn-success');
         setTimeout(function() {
           copyBtn.textContent = originalText;

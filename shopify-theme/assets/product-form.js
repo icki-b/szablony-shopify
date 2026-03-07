@@ -77,7 +77,7 @@
         
         // Success animation
         const originalText = this.addButton.textContent;
-        this.addButton.textContent = '✓ Added to Cart!';
+        this.addButton.textContent = 'Dodano do koszyka!';
         this.addButton.classList.add('btn-success');
         
         // Animate button
@@ -93,11 +93,11 @@
         
       } catch (error) {
         console.error('Error adding to cart:', error);
-        this.addButton.textContent = 'Error - Try Again';
+        this.addButton.textContent = 'Błąd - spróbuj ponownie';
         this.addButton.classList.add('animate-shake');
         
         setTimeout(() => {
-          this.addButton.textContent = 'Add to Cart';
+          this.addButton.textContent = 'Dodaj do koszyka';
           this.addButton.classList.remove('animate-shake');
         }, 2000);
       } finally {
@@ -174,7 +174,7 @@
         if (savePrice) {
           if (variant.compare_at_price > variant.price) {
             const savings = Math.round((1 - variant.price / variant.compare_at_price) * 100);
-            savePrice.textContent = `Save ${savings}%`;
+            savePrice.textContent = `Oszczędź ${savings}%`;
             savePrice.style.display = '';
           } else {
             savePrice.style.display = 'none';
@@ -191,13 +191,13 @@
       
       if (!variant) {
         this.addButton.disabled = true;
-        this.addButton.textContent = 'Unavailable';
+        this.addButton.textContent = 'Niedostępne';
       } else if (!variant.available) {
         this.addButton.disabled = true;
-        this.addButton.textContent = 'Sold Out';
+        this.addButton.textContent = 'Wyprzedane';
       } else {
         this.addButton.disabled = false;
-        this.addButton.textContent = 'Add to Cart';
+        this.addButton.textContent = 'Dodaj do koszyka';
       }
     }
 
@@ -238,9 +238,9 @@
       this.addButton.disabled = isLoading;
       if (isLoading) {
         this.addButton.dataset.originalText = this.addButton.textContent;
-        this.addButton.innerHTML = '<span class="spinner"></span> Adding...';
+        this.addButton.innerHTML = '<span class="spinner"></span> Dodawanie...';
       } else {
-        this.addButton.textContent = this.addButton.dataset.originalText || 'Add to Cart';
+        this.addButton.textContent = this.addButton.dataset.originalText || 'Dodaj do koszyka';
       }
     }
   }

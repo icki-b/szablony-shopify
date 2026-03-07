@@ -6,7 +6,7 @@ Build a full professional Shopify Liquid theme for use in an existing SaaS. The 
 ## Product Requirements
 - **Target:** Dropshipping stores (single or few products)
 - **Design:** Premium, conversion-focused (Shrine Pro inspired)
-- **Architecture:** Shopify 2.0 compliant with JSON templates
+- **Architecture:** Shopify Online Store 2.0 — ALL templates in JSON format
 - **Focus:** High-converting elements, urgency features, mobile-first
 - **Language:** Polish as DEFAULT (pl.default.json)
 - **Legal Compliance:** EU/GDPR/RODO compliant
@@ -18,59 +18,52 @@ Build a full professional Shopify Liquid theme for use in an existing SaaS. The 
 
 ### Core Theme Structure
 - `/app/shopify-theme/` - Complete Shopify Liquid theme source
-- `/app/shopify-droppro-theme.zip` - Distributable theme package (148KB)
+- `/app/shopify-droppro-theme.zip` - Distributable theme package (~151KB)
 
-### All Templates Fully Functional (Polish)
+### Shopify Online Store 2.0 Architecture
+All templates are now JSON files (except `password.liquid`), referencing modular section files. This ensures full compatibility with the Shopify Theme Editor/Customizer.
 
-#### Product & Commerce
-- `product.liquid` - Full product page with gallery, variants, tabs, reviews placeholder
-- `collection.liquid` - Product grid with sorting, pagination, grid view toggle
-- `cart.liquid` - Cart page with free shipping bar, discount code, trust badges
-- `search.liquid` - Search results with product/article/page filtering
+### All Templates (JSON format)
+- `index.json`, `product.json`, `collection.json`, `cart.json`, `search.json`
+- `blog.json`, `article.json`, `page.json`, `404.json`, `list-collections.json`
+- `page.contact.json`, `page.privacy-policy.json`, `page.terms-conditions.json`
+- `page.return-policy.json`, `page.shipping-policy.json`
+- `customers/login.json`, `customers/register.json`, `customers/account.json`
+- `customers/addresses.json`, `customers/order.json`
+- `password.liquid` (uses separate layout)
 
-#### Blog
-- `blog.liquid` - Blog listing with tags, pagination
-- `article.liquid` - Single post with share buttons, comments, author bio, navigation
+### Sections (37 total)
+Main content sections (from templates):
+- `main-product`, `main-collection`, `main-cart`, `main-search`
+- `main-blog`, `main-article`, `main-page`, `main-404`
+- `main-list-collections` (collection list page)
+- `main-page-contact`, `main-page-privacy-policy`, `main-page-terms-conditions`
+- `main-page-return-policy`, `main-page-shipping-policy`
+- `main-customers-account`, `main-customers-addresses`, `main-customers-login`
+- `main-customers-order`, `main-customers-register`
 
-#### Customer Account
-- `customers/login.liquid` - Login with password recovery
-- `customers/register.liquid` - Registration with benefits list
-- `customers/account.liquid` - Account dashboard with order history
-- `customers/addresses.liquid` - Address management (add/edit/delete)
-- `customers/order.liquid` - Order details with tracking
-
-#### Legal Pages (EU/PL Compliance)
-- `page.privacy-policy.liquid` - RODO compliant privacy policy
-- `page.terms-conditions.liquid` - Polish consumer law compliant
-- `page.return-policy.liquid` - 14/30 day return info
-- `page.shipping-policy.liquid` - Shipping methods & times
-- `page.contact.liquid` - Contact form with RODO consent
-
-#### Utility Pages
-- `404.liquid` - Error page with suggestions
-- `password.liquid` - Pre-launch page with newsletter
-- `page.liquid` - Generic page template
-
-### Sections (18)
-- hero-banner, featured-product, featured-collection
-- testimonials, faq, features, newsletter
-- countdown, before-after, video, image-with-text
-- rich-text, logo-list, announcement-ticker
-- header, footer (+ group JSON files)
+UI/Feature sections:
+- `hero-banner`, `featured-product`, `featured-collection`
+- `testimonials`, `faq`, `features`, `newsletter`
+- `countdown`, `before-after`, `video`, `image-with-text`
+- `rich-text`, `logo-list`, `announcement-ticker`
+- `header`, `footer` (+ group JSON files)
 
 ### Snippets (11)
-- product-card, cart-drawer, cookie-consent
-- address-form, exit-popup, sales-popup
-- css-variables, icon, meta-tags, pagination, quick-view-modal
+- `product-card`, `cart-drawer`, `cookie-consent`
+- `address-form`, `exit-popup`, `sales-popup`
+- `css-variables`, `icon`, `meta-tags`, `pagination`, `quick-view-modal`
 
 ### Key Features
+- **Full OS 2.0 compliance** - All templates in JSON, all content in sections
 - **All buttons functional** - Every link/button works
 - **Sans-serif fonts** - Inter from Google Fonts
-- **Polish language** - All interface text in Polish
-- **GDPR compliant** - Cookie consent, privacy policy
+- **Polish language throughout** - All defaults, UI text, settings in Polish
+- **GDPR compliant** - Cookie consent banner, privacy policy
 - **Responsive** - Mobile-first design
 - **Animations** - 70+ CSS animations
 - **Urgency elements** - Stock counter, visitor count, countdown
+- **Collection list page** - Styled grid view of all collections
 
 ---
 
@@ -103,31 +96,47 @@ In Theme Editor > Theme Settings:
 ```
 /app/shopify-theme/
 ├── assets/           # CSS, JS files (6 files)
-├── config/           # Theme settings (2 files)
-├── layout/           # Main layouts (2 files)
-├── locales/          # pl.default.json
-├── sections/         # 18 section files
+├── config/           # settings_schema.json, settings_data.json
+├── layout/           # theme.liquid, password.liquid
+├── locales/          # pl.default.json (Polish)
+├── sections/         # 37 section files
 ├── snippets/         # 11 snippet files
-└── templates/        # 20 template files
-    └── customers/    # 5 customer templates
+└── templates/        # 17 JSON + 1 .liquid templates
+    └── customers/    # 5 customer JSON templates
 ```
 
 ---
 
 ## Completed Status
-✅ All templates functional
-✅ Polish language default
-✅ Sans-serif fonts (Inter)
-✅ All buttons working
-✅ Product pages with dynamic content
-✅ EU/Polish legal compliance
-✅ Mobile responsive
-✅ Cookie consent (GDPR)
+- All templates converted to OS 2.0 JSON format
+- Polish language default across all sections and settings
+- Sans-serif fonts (Inter)
+- All buttons working
+- Product pages with dynamic content
+- EU/Polish legal compliance (GDPR cookie consent)
+- Mobile responsive
+- Collection list page (list-collections.json)
+- 404 page layout fixed
+
+---
+
+## Changelog
+
+### December 2025 - OS 2.0 Migration & Polish Completion
+- Converted ALL .liquid templates to JSON + section pairs
+- Created `list-collections.json` template and `main-list-collections.liquid` section
+- Fixed 404 page layout (centering and width issues)
+- Added missing translation keys (`newsletter_form.newsletter_email`, `newsletter_form.submit`, collection list translations)
+- Translated ALL English defaults to Polish (footer, newsletter, features, FAQ, testimonials, image-with-text, announcement bar, sales popup, settings_data.json)
+- Fixed JSON syntax error in settings_schema.json (unescaped quote in cookie text)
+- Regenerated `/app/shopify-droppro-theme.zip`
 
 ---
 
 ## Future Enhancements (Optional)
+- [ ] Populate legal pages with real content (currently placeholders)
 - [ ] Review app integration (Judge.me, Loox)
+- [ ] Sticky/quick buy button on product page
 - [ ] Mega menu
 - [ ] Wishlist functionality
 - [ ] Product comparison

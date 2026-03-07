@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-return-policy",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

@@ -46,6 +46,11 @@
       "subscribe": "Zapisz się",
       "success": "Dziękujemy za zapisanie się!",
       "error": "Wystąpił błąd. Spróbuj ponownie."
+    },
+    "newsletter_form": {
+      "newsletter_email": "Twój adres email",
+      "submit": "Zapisz się",
+      "confirmation": "Dziękujemy za subskrypcję!"
     }
   },
   "accessibility": {
@@ -117,7 +122,12 @@
   },
   "collections": {
     "general": {
-      "no_matches": "Nie znaleziono produktów spełniających kryteria."
+      "no_matches": "Nie znaleziono produktów spełniających kryteria.",
+      "all_collections": "Wszystkie kolekcje",
+      "browse_collections": "Przeglądaj nasze kolekcje produktów",
+      "view_collection": "Zobacz kolekcję",
+      "product_count_one": "produkt",
+      "product_count_other": "produktów"
     },
     "sorting": {
       "title": "Sortuj według",

@@ -175,7 +175,7 @@
         "type": "text",
         "id": "announcement_text",
         "label": "Announcement text",
-        "default": "🔥 FREE SHIPPING on orders over $50! Limited time offer"
+        "default": "🔥 Darmowa dostawa od 200 zł! Oferta ograniczona czasowo"
       },
       {
         "type": "url",
@@ -369,13 +369,13 @@
         "type": "text",
         "id": "footer_newsletter_title",
         "label": "Newsletter title",
-        "default": "Subscribe & Save 10%"
+        "default": "Zapisz się i oszczędź 10%"
       },
       {
         "type": "text",
         "id": "footer_newsletter_text",
         "label": "Newsletter description",
-        "default": "Get exclusive deals and updates straight to your inbox"
+        "default": "Otrzymuj ekskluzywne oferty i aktualności prosto na swoją skrzynkę"
       },
       {
         "type": "header",
@@ -547,7 +547,7 @@
         "type": "textarea",
         "id": "cookie_consent_text",
         "label": "Cookie consent message",
-        "default": "Używamy plików cookies i podobnych technologii, aby zapewnić prawidłowe funkcjonowanie strony, analizować ruch i personalizować treści. Klikając „Akceptuję", wyrażasz zgodę na ich używanie zgodnie z naszą Polityką Prywatności."
+        "default": "Używamy plików cookies i podobnych technologii, aby zapewnić prawidłowe funkcjonowanie strony, analizować ruch i personalizować treści. Klikając 'Akceptuję', wyrażasz zgodę na ich używanie zgodnie z naszą Polityką Prywatności."
       },
       {
         "type": "url",

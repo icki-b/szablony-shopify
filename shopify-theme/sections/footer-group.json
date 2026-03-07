@@ -4,24 +4,26 @@
   "sections": {
     "footer": {
       "type": "footer",
-      "settings": {},
+      "settings": {
+        "footer_about": "Twoje zaufane miejsce na produkty najwyższej jakości. Dostarczamy doskonałość w każdym zamówieniu."
+      },
       "blocks": {
         "menu_shop": {
           "type": "menu",
           "settings": {
-            "title": "Shop"
+            "title": "Sklep"
           }
         },
         "menu_support": {
           "type": "menu",
           "settings": {
-            "title": "Support"
+            "title": "Wsparcie"
           }
         },
         "menu_company": {
           "type": "menu",
           "settings": {
-            "title": "Company"
+            "title": "Firma"
           }
         }
       },

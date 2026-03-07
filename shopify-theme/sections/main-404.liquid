@@ -64,10 +64,19 @@
 
 <style>
   .template-404 {
-    min-height: 70vh;
+    min-height: 60vh;
     display: flex;
     align-items: center;
+    justify-content: center;
     padding: 4rem 0;
+    width: 100%;
+  }
+  
+  .template-404 .page-width {
+    width: 100%;
+    max-width: var(--page-width, 1200px);
+    margin: 0 auto;
+    padding: 0 1.5rem;
   }
   
   .error-animation {
@@ -206,3 +215,10 @@
     }
   }
 </style>
+
+{% schema %}
+{
+  "name": "Strona 404",
+  "settings": []
+}
+{% endschema %}

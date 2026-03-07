@@ -1,47 +1,208 @@
 {%- comment -%}
-  404 Template
+  404 Template - Polish Version
   Page not found
 {%- endcomment -%}
 
 <div class="template-404 section-padding">
   <div class="page-width text-center">
-    <h1 class="error-title">404</h1>
-    <h2 class="error-subtitle">Page Not Found</h2>
-    <p class="error-text">The page you're looking for doesn't exist or has been moved.</p>
-    <a href="{{ routes.root_url }}" class="btn btn-primary btn-large">
-      Return Home
-    </a>
+    <div class="error-animation">
+      <span class="error-digit">4</span>
+      <span class="error-digit error-digit-middle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M16 16s-1.5-2-4-2-4 2-4 2"/>
+          <line x1="9" x2="9.01" y1="9" y2="9"/>
+          <line x1="15" x2="15.01" y1="9" y2="9"/>
+        </svg>
+      </span>
+      <span class="error-digit">4</span>
+    </div>
+    
+    <h1 class="error-title reveal">Ups! Strona nie istnieje</h1>
+    <p class="error-text reveal">Strona, której szukasz, została przeniesiona, usunięta lub nigdy nie istniała.</p>
+    
+    <div class="error-actions reveal">
+      <a href="{{ routes.root_url }}" class="btn btn-primary btn-large">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Strona główna
+      </a>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn-secondary btn-large">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        Przeglądaj produkty
+      </a>
+    </div>
+    
+    <div class="error-search reveal">
+      <p>Może chcesz coś wyszukać?</p>
+      <form action="{{ routes.search_url }}" method="get" class="search-form">
+        <div class="search-input-wrapper">
+          <input 
+            type="search" 
+            name="q" 
+            placeholder="Szukaj produktów..."
+            class="form-input search-input"
+            aria-label="Wyszukaj"
+          >
+          <button type="submit" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="error-suggestions reveal">
+      <h3>Popularne strony:</h3>
+      <ul>
+        <li><a href="{{ routes.all_products_collection_url }}">Wszystkie produkty</a></li>
+        <li><a href="/pages/kontakt">Kontakt</a></li>
+        <li><a href="/pages/polityka-zwrotow">Polityka zwrotów</a></li>
+        <li><a href="/pages/polityka-dostawy">Dostawa</a></li>
+      </ul>
+    </div>
   </div>
 </div>
 
 <style>
   .template-404 {
-    min-height: 60vh;
+    min-height: 70vh;
     display: flex;
     align-items: center;
+    padding: 4rem 0;
+  }
+  
+  .error-animation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .error-digit {
+    font-size: 8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-primary);
+    animation: bounce 2s ease-in-out infinite;
+  }
+  
+  .error-digit:nth-child(1) {
+    animation-delay: 0s;
+  }
+  
+  .error-digit:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  
+  .error-digit-middle {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .error-digit-middle svg {
+    color: var(--color-text-light);
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
   
   .error-title {
-    font-size: 8rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--color-primary);
-    margin-bottom: 0;
-  }
-  
-  .error-subtitle {
     font-size: 2rem;
     margin-bottom: 1rem;
   }
   
   .error-text {
     color: var(--color-text-light);
+    font-size: 1.125rem;
     margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .error-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  
+  .error-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .error-search {
+    max-width: 500px;
+    margin: 0 auto 3rem;
+  }
+  
+  .error-search p {
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+  }
+  
+  .search-input-wrapper {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .search-input {
+    flex: 1;
+  }
+  
+  .error-suggestions {
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .error-suggestions h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .error-suggestions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+  }
+  
+  .error-suggestions a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    transition: opacity 0.2s ease;
+  }
+  
+  .error-suggestions a:hover {
+    opacity: 0.8;
   }
   
   @media (max-width: 749px) {
-    .error-title {
+    .error-digit {
       font-size: 5rem;
+    }
+    
+    .error-digit-middle svg {
+      width: 80px;
+      height: 80px;
+    }
+    
+    .error-title {
+      font-size: 1.5rem;
+    }
+    
+    .error-actions {
+      flex-direction: column;
+      align-items: center;
     }
   }
 </style>

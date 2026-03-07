@@ -1,83 +1,120 @@
 {%- comment -%}
-  Address Form Snippet
+  Address Form Snippet - Polish Version
 {%- endcomment -%}
 
-<div class="form-row">
-  <div class="form-group">
-    <label for="address-first-name" class="form-label">{{ 'customer.addresses.first_name' | t }}</label>
-    <input type="text" id="address-first-name" name="address[first_name]" value="{{ form.first_name }}" class="form-input" autocomplete="given-name">
+<div class="address-form">
+  <div class="form-row">
+    <div class="form-group">
+      <label for="address_first_name_{{ form.id }}" class="form-label">Imię</label>
+      <input type="text" id="address_first_name_{{ form.id }}" name="address[first_name]" class="form-input" value="{{ form.first_name }}" autocomplete="given-name" placeholder="Jan">
+    </div>
+    
+    <div class="form-group">
+      <label for="address_last_name_{{ form.id }}" class="form-label">Nazwisko</label>
+      <input type="text" id="address_last_name_{{ form.id }}" name="address[last_name]" class="form-input" value="{{ form.last_name }}" autocomplete="family-name" placeholder="Kowalski">
+    </div>
   </div>
   
   <div class="form-group">
-    <label for="address-last-name" class="form-label">{{ 'customer.addresses.last_name' | t }}</label>
-    <input type="text" id="address-last-name" name="address[last_name]" value="{{ form.last_name }}" class="form-input" autocomplete="family-name">
-  </div>
-</div>
-
-<div class="form-group">
-  <label for="address-company" class="form-label">{{ 'customer.addresses.company' | t }}</label>
-  <input type="text" id="address-company" name="address[company]" value="{{ form.company }}" class="form-input" autocomplete="organization">
-</div>
-
-<div class="form-group">
-  <label for="address-address1" class="form-label">{{ 'customer.addresses.address1' | t }}</label>
-  <input type="text" id="address-address1" name="address[address1]" value="{{ form.address1 }}" class="form-input" required autocomplete="address-line1">
-</div>
-
-<div class="form-group">
-  <label for="address-address2" class="form-label">{{ 'customer.addresses.address2' | t }}</label>
-  <input type="text" id="address-address2" name="address[address2]" value="{{ form.address2 }}" class="form-input" autocomplete="address-line2">
-</div>
-
-<div class="form-row">
-  <div class="form-group">
-    <label for="address-city" class="form-label">{{ 'customer.addresses.city' | t }}</label>
-    <input type="text" id="address-city" name="address[city]" value="{{ form.city }}" class="form-input" required autocomplete="address-level2">
+    <label for="address_company_{{ form.id }}" class="form-label">Firma (opcjonalnie)</label>
+    <input type="text" id="address_company_{{ form.id }}" name="address[company]" class="form-input" value="{{ form.company }}" autocomplete="organization" placeholder="Nazwa firmy">
   </div>
   
   <div class="form-group">
-    <label for="address-country" class="form-label">{{ 'customer.addresses.country' | t }}</label>
-    <select id="address-country" name="address[country]" class="form-select" data-default="{{ form.country }}" autocomplete="country">
+    <label for="address_address1_{{ form.id }}" class="form-label">Adres *</label>
+    <input type="text" id="address_address1_{{ form.id }}" name="address[address1]" class="form-input" value="{{ form.address1 }}" autocomplete="address-line1" required placeholder="ul. Przykładowa 1/2">
+  </div>
+  
+  <div class="form-group">
+    <label for="address_address2_{{ form.id }}" class="form-label">Adres (linia 2)</label>
+    <input type="text" id="address_address2_{{ form.id }}" name="address[address2]" class="form-input" value="{{ form.address2 }}" autocomplete="address-line2" placeholder="Mieszkanie, piętro, itp.">
+  </div>
+  
+  <div class="form-row form-row-3">
+    <div class="form-group">
+      <label for="address_city_{{ form.id }}" class="form-label">Miasto *</label>
+      <input type="text" id="address_city_{{ form.id }}" name="address[city]" class="form-input" value="{{ form.city }}" autocomplete="address-level2" required placeholder="Warszawa">
+    </div>
+    
+    <div class="form-group">
+      <label for="address_zip_{{ form.id }}" class="form-label">Kod pocztowy *</label>
+      <input type="text" id="address_zip_{{ form.id }}" name="address[zip]" class="form-input" value="{{ form.zip }}" autocomplete="postal-code" required placeholder="00-000">
+    </div>
+    
+    <div class="form-group">
+      <label for="address_province_{{ form.id }}" class="form-label">Województwo</label>
+      <select id="address_province_{{ form.id }}" name="address[province]" class="form-select" autocomplete="address-level1">
+        <option value="">Wybierz województwo</option>
+        <option value="dolnośląskie" {% if form.province == 'dolnośląskie' %}selected{% endif %}>Dolnośląskie</option>
+        <option value="kujawsko-pomorskie" {% if form.province == 'kujawsko-pomorskie' %}selected{% endif %}>Kujawsko-Pomorskie</option>
+        <option value="lubelskie" {% if form.province == 'lubelskie' %}selected{% endif %}>Lubelskie</option>
+        <option value="lubuskie" {% if form.province == 'lubuskie' %}selected{% endif %}>Lubuskie</option>
+        <option value="łódzkie" {% if form.province == 'łódzkie' %}selected{% endif %}>Łódzkie</option>
+        <option value="małopolskie" {% if form.province == 'małopolskie' %}selected{% endif %}>Małopolskie</option>
+        <option value="mazowieckie" {% if form.province == 'mazowieckie' %}selected{% endif %}>Mazowieckie</option>
+        <option value="opolskie" {% if form.province == 'opolskie' %}selected{% endif %}>Opolskie</option>
+        <option value="podkarpackie" {% if form.province == 'podkarpackie' %}selected{% endif %}>Podkarpackie</option>
+        <option value="podlaskie" {% if form.province == 'podlaskie' %}selected{% endif %}>Podlaskie</option>
+        <option value="pomorskie" {% if form.province == 'pomorskie' %}selected{% endif %}>Pomorskie</option>
+        <option value="śląskie" {% if form.province == 'śląskie' %}selected{% endif %}>Śląskie</option>
+        <option value="świętokrzyskie" {% if form.province == 'świętokrzyskie' %}selected{% endif %}>Świętokrzyskie</option>
+        <option value="warmińsko-mazurskie" {% if form.province == 'warmińsko-mazurskie' %}selected{% endif %}>Warmińsko-Mazurskie</option>
+        <option value="wielkopolskie" {% if form.province == 'wielkopolskie' %}selected{% endif %}>Wielkopolskie</option>
+        <option value="zachodniopomorskie" {% if form.province == 'zachodniopomorskie' %}selected{% endif %}>Zachodniopomorskie</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="form-group">
+    <label for="address_country_{{ form.id }}" class="form-label">Kraj *</label>
+    <select id="address_country_{{ form.id }}" name="address[country]" class="form-select" autocomplete="country" data-default="{{ form.country | default: 'Poland' }}">
       {{ all_country_option_tags }}
     </select>
   </div>
-</div>
-
-<div class="form-row">
-  <div class="form-group">
-    <label for="address-province" class="form-label">{{ 'customer.addresses.province' | t }}</label>
-    <select id="address-province" name="address[province]" class="form-select" data-default="{{ form.province }}" autocomplete="address-level1">
-    </select>
-  </div>
   
   <div class="form-group">
-    <label for="address-zip" class="form-label">{{ 'customer.addresses.zip' | t }}</label>
-    <input type="text" id="address-zip" name="address[zip]" value="{{ form.zip }}" class="form-input" required autocomplete="postal-code">
+    <label for="address_phone_{{ form.id }}" class="form-label">Telefon</label>
+    <input type="tel" id="address_phone_{{ form.id }}" name="address[phone]" class="form-input" value="{{ form.phone }}" autocomplete="tel" placeholder="+48 123 456 789">
   </div>
-</div>
-
-<div class="form-group">
-  <label for="address-phone" class="form-label">{{ 'customer.addresses.phone' | t }}</label>
-  <input type="tel" id="address-phone" name="address[phone]" value="{{ form.phone }}" class="form-input" autocomplete="tel">
-</div>
-
-<div class="form-group">
-  <label class="checkbox-label">
-    <input type="checkbox" name="address[default]" value="1" {% if form.default %}checked{% endif %}>
-    {{ 'customer.addresses.set_default' | t }}
-  </label>
 </div>
 
 <style>
-  .checkbox-label {
+  .address-form {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
+    flex-direction: column;
+    gap: 1rem;
   }
   
-  .checkbox-label input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  
+  .form-row-3 {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  
+  @media (max-width: 749px) {
+    .form-row,
+    .form-row-3 {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Pre-select country
+  var countrySelects = document.querySelectorAll('[name="address[country]"]');
+  countrySelects.forEach(function(select) {
+    var defaultCountry = select.dataset.default || 'Poland';
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === defaultCountry || select.options[i].text === defaultCountry) {
+        select.options[i].selected = true;
+        break;
+      }
+    }
+  });
+});
+</script>

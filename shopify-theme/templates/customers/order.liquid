@@ -1,117 +1,252 @@
 {%- comment -%}
-  Customer Order Template
+  Customer Order Template - Polish Version
 {%- endcomment -%}
 
 <div class="customer-template section-padding">
   <div class="page-width">
-    <h1 class="customer-title">{{ 'customer.order.title' | t: name: order.name }}</h1>
-    <p class="order-date">{{ 'customer.order.date' | t: date: order.created_at | date: '%B %d, %Y' }}</p>
+    <nav class="breadcrumbs reveal" aria-label="Ścieżka nawigacji">
+      <a href="{{ routes.account_url }}">Moje konto</a>
+      <span>/</span>
+      <span>Zamówienie {{ order.name }}</span>
+    </nav>
+    
+    <div class="order-header reveal">
+      <div class="order-header-left">
+        <h1 class="customer-title">Zamówienie {{ order.name }}</h1>
+        <p class="order-date">Złożone {{ order.created_at | date: '%d %B %Y' }} o {{ order.created_at | date: '%H:%M' }}</p>
+      </div>
+      
+      <div class="order-statuses">
+        <span class="status-badge status-{{ order.financial_status }}">
+          {%- case order.financial_status -%}
+            {%- when 'paid' -%}Opłacone
+            {%- when 'pending' -%}Oczekuje na płatność
+            {%- when 'refunded' -%}Zwrócone
+            {%- when 'partially_refunded' -%}Częściowo zwrócone
+            {%- else -%}{{ order.financial_status_label }}
+          {%- endcase -%}
+        </span>
+        <span class="status-badge status-fulfillment-{{ order.fulfillment_status | default: 'unfulfilled' }}">
+          {%- case order.fulfillment_status -%}
+            {%- when 'fulfilled' -%}Wysłane
+            {%- when 'partial' -%}Częściowo wysłane
+            {%- else -%}W realizacji
+          {%- endcase -%}
+        </span>
+      </div>
+    </div>
     
     {%- if order.cancelled -%}
-      <div class="order-cancelled">
-        {{ 'customer.order.cancelled' | t: date: order.cancelled_at | date: '%B %d, %Y' }}
-        {%- if order.cancel_reason -%}
-          <br>{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason }}
-        {%- endif -%}
+      <div class="order-cancelled reveal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+        <div>
+          <strong>Zamówienie anulowane</strong>
+          <p>Anulowano {{ order.cancelled_at | date: '%d.%m.%Y' }}
+          {%- if order.cancel_reason -%} - Powód: {{ order.cancel_reason }}{%- endif -%}</p>
+        </div>
       </div>
     {%- endif -%}
     
-    <div class="order-grid">
-      <div class="order-items">
-        <table class="order-table">
-          <thead>
-            <tr>
-              <th>{{ 'customer.order.product' | t }}</th>
-              <th>{{ 'customer.order.sku' | t }}</th>
-              <th>{{ 'customer.order.price' | t }}</th>
-              <th>{{ 'customer.order.quantity' | t }}</th>
-              <th>{{ 'customer.order.total' | t }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {%- for line_item in order.line_items -%}
-              <tr>
-                <td>
-                  <a href="{{ line_item.product.url }}">{{ line_item.title }}</a>
-                  {%- if line_item.fulfillment -%}
-                    <p class="fulfillment-status">{{ line_item.fulfillment.tracking_company }}</p>
-                  {%- endif -%}
-                </td>
-                <td>{{ line_item.sku | default: '-' }}</td>
-                <td>{{ line_item.original_price | money }}</td>
-                <td>{{ line_item.quantity }}</td>
-                <td>{{ line_item.final_line_price | money }}</td>
-              </tr>
-            {%- endfor -%}
-          </tbody>
-          <tfoot>
-            <tr>
-              <td colspan="4">{{ 'customer.order.subtotal' | t }}</td>
-              <td>{{ order.line_items_subtotal_price | money }}</td>
-            </tr>
-            {%- for discount in order.discounts -%}
-              <tr>
-                <td colspan="4">{{ 'customer.order.discount' | t }} ({{ discount.code }})</td>
-                <td>-{{ discount.savings | money }}</td>
-              </tr>
-            {%- endfor -%}
-            {%- for shipping_method in order.shipping_methods -%}
-              <tr>
-                <td colspan="4">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</td>
-                <td>{{ shipping_method.price | money }}</td>
-              </tr>
-            {%- endfor -%}
-            {%- for tax_line in order.tax_lines -%}
-              <tr>
-                <td colspan="4">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</td>
-                <td>{{ tax_line.price | money }}</td>
-              </tr>
-            {%- endfor -%}
-            <tr class="order-total">
-              <td colspan="4">{{ 'customer.order.total' | t }}</td>
-              <td>{{ order.total_price | money }}</td>
-            </tr>
-          </tfoot>
-        </table>
+    <div class="order-grid reveal">
+      {%- comment -%} Order Items {%- endcomment -%}
+      <div class="order-items-section">
+        <h2>Produkty</h2>
+        <div class="order-items-list">
+          {%- for line_item in order.line_items -%}
+            <div class="order-item">
+              <div class="order-item-image">
+                {%- if line_item.image -%}
+                  <img src="{{ line_item.image | image_url: width: 160 }}" alt="{{ line_item.title }}" width="80" height="80">
+                {%- else -%}
+                  <div class="order-item-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  </div>
+                {%- endif -%}
+              </div>
+              
+              <div class="order-item-details">
+                <a href="{{ line_item.product.url }}" class="order-item-title">{{ line_item.title }}</a>
+                {%- if line_item.variant.title != 'Default Title' -%}
+                  <p class="order-item-variant">{{ line_item.variant.title }}</p>
+                {%- endif -%}
+                {%- if line_item.sku != blank -%}
+                  <p class="order-item-sku">SKU: {{ line_item.sku }}</p>
+                {%- endif -%}
+                
+                {%- if line_item.fulfillment -%}
+                  <div class="order-item-tracking">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    <span>{{ line_item.fulfillment.tracking_company }}</span>
+                    {%- if line_item.fulfillment.tracking_url -%}
+                      <a href="{{ line_item.fulfillment.tracking_url }}" target="_blank" rel="noopener">Śledź przesyłkę</a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+              
+              <div class="order-item-quantity">
+                x{{ line_item.quantity }}
+              </div>
+              
+              <div class="order-item-price">
+                {%- if line_item.original_price > line_item.final_price -%}
+                  <span class="price-compare">{{ line_item.original_price | money }}</span>
+                {%- endif -%}
+                <span class="price">{{ line_item.final_line_price | money }}</span>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+        
+        {%- comment -%} Order Summary {%- endcomment -%}
+        <div class="order-summary">
+          <div class="order-row">
+            <span>Suma częściowa</span>
+            <span>{{ order.line_items_subtotal_price | money }}</span>
+          </div>
+          
+          {%- for discount in order.discounts -%}
+            <div class="order-row order-discount">
+              <span>Rabat ({{ discount.code }})</span>
+              <span>-{{ discount.savings | money }}</span>
+            </div>
+          {%- endfor -%}
+          
+          {%- for shipping_method in order.shipping_methods -%}
+            <div class="order-row">
+              <span>Dostawa ({{ shipping_method.title }})</span>
+              <span>{{ shipping_method.price | money }}</span>
+            </div>
+          {%- endfor -%}
+          
+          {%- for tax_line in order.tax_lines -%}
+            <div class="order-row">
+              <span>{{ tax_line.title }} ({{ tax_line.rate | times: 100 }}%)</span>
+              <span>{{ tax_line.price | money }}</span>
+            </div>
+          {%- endfor -%}
+          
+          <div class="order-row order-total">
+            <span>Razem</span>
+            <span>{{ order.total_price | money }}</span>
+          </div>
+        </div>
       </div>
       
-      <div class="order-addresses">
-        <div class="order-address">
-          <h3>{{ 'customer.order.billing_address' | t }}</h3>
-          <p><strong>{{ 'customer.order.payment_status' | t }}:</strong> {{ order.financial_status_label }}</p>
+      {%- comment -%} Addresses {%- endcomment -%}
+      <div class="order-addresses-section">
+        <div class="order-address-card">
+          <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" x2="23" y1="10" y2="10"/></svg>
+            Adres rozliczeniowy
+          </h3>
+          <p class="payment-status">
+            <span class="status-dot status-{{ order.financial_status }}"></span>
+            {%- case order.financial_status -%}
+              {%- when 'paid' -%}Opłacone
+              {%- when 'pending' -%}Oczekuje
+              {%- else -%}{{ order.financial_status_label }}
+            {%- endcase -%}
+          </p>
           {{ order.billing_address | format_address }}
         </div>
         
-        <div class="order-address">
-          <h3>{{ 'customer.order.shipping_address' | t }}</h3>
-          <p><strong>{{ 'customer.order.fulfillment_status' | t }}:</strong> {{ order.fulfillment_status_label | default: 'Unfulfilled' }}</p>
+        <div class="order-address-card">
+          <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            Adres dostawy
+          </h3>
+          <p class="fulfillment-status">
+            <span class="status-dot status-fulfillment-{{ order.fulfillment_status | default: 'unfulfilled' }}"></span>
+            {%- case order.fulfillment_status -%}
+              {%- when 'fulfilled' -%}Wysłane
+              {%- when 'partial' -%}Częściowo wysłane
+              {%- else -%}W realizacji
+            {%- endcase -%}
+          </p>
           {{ order.shipping_address | format_address }}
+        </div>
+        
+        <div class="order-help">
+          <h3>Potrzebujesz pomocy?</h3>
+          <p>Masz pytania dotyczące zamówienia? Skontaktuj się z nami.</p>
+          <a href="/pages/kontakt" class="btn btn-secondary btn-small">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Kontakt
+          </a>
         </div>
       </div>
     </div>
     
-    <a href="{{ routes.account_url }}" class="back-link">&larr; Back to Account</a>
+    <a href="{{ routes.account_url }}" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      Powrót do konta
+    </a>
   </div>
 </div>
 
 <style>
-  .order-date {
-    color: var(--color-text-light);
-    margin-bottom: 2rem;
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
   
+  .order-header .customer-title {
+    margin-bottom: 0.25rem;
+  }
+  
+  .order-date {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+  
+  .order-statuses {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    font-weight: 500;
+  }
+  
+  .status-paid { background: rgba(22, 163, 74, 0.1); color: #16a34a; }
+  .status-pending { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+  .status-refunded, .status-partially_refunded { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
+  .status-fulfillment-fulfilled { background: rgba(22, 163, 74, 0.1); color: #16a34a; }
+  .status-fulfillment-unfulfilled, .status-fulfillment-partial { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+  
   .order-cancelled {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
     background: rgba(220, 38, 38, 0.1);
+    border-radius: var(--card-radius);
+    margin-bottom: 1.5rem;
     color: var(--color-sale);
-    padding: 1rem;
-    border-radius: var(--input-radius);
-    margin-bottom: 2rem;
+  }
+  
+  .order-cancelled p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
   }
   
   .order-grid {
     display: grid;
     grid-template-columns: 1fr 350px;
-    gap: 3rem;
+    gap: 2rem;
     margin-bottom: 2rem;
   }
   
@@ -121,42 +256,212 @@
     }
   }
   
-  .order-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  
-  .order-table th,
-  .order-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--color-border);
-  }
-  
-  .order-table tfoot td {
-    border-bottom: none;
-  }
-  
-  .order-total td {
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-  
-  .fulfillment-status {
-    font-size: 0.8125rem;
-    color: var(--color-text-light);
-    margin-top: 0.25rem;
-  }
-  
-  .order-address {
-    background: var(--color-background-secondary);
-    padding: 1.5rem;
-    border-radius: var(--card-radius);
+  .order-items-section h2 {
+    font-size: 1.25rem;
     margin-bottom: 1rem;
   }
   
-  .order-address h3 {
+  .order-items-list {
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+  }
+  
+  .order-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .order-item:last-child {
+    border-bottom: none;
+  }
+  
+  @media (max-width: 749px) {
+    .order-item {
+      grid-template-columns: 60px 1fr;
+      gap: 0.75rem;
+    }
+    
+    .order-item-quantity,
+    .order-item-price {
+      grid-column: 2;
+    }
+  }
+  
+  .order-item-image img {
+    border-radius: 8px;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+  }
+  
+  .order-item-placeholder {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-background-secondary);
+    border-radius: 8px;
+    color: var(--color-text-light);
+  }
+  
+  .order-item-title {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-heading);
+  }
+  
+  .order-item-title:hover {
+    color: var(--color-primary);
+  }
+  
+  .order-item-variant,
+  .order-item-sku {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    margin: 0;
+  }
+  
+  .order-item-tracking {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+  }
+  
+  .order-item-tracking a {
+    color: var(--color-primary);
+  }
+  
+  .order-item-quantity {
+    color: var(--color-text-light);
+    font-size: 0.9375rem;
+  }
+  
+  .order-item-price {
+    text-align: right;
+  }
+  
+  .order-item-price .price {
+    font-weight: 600;
+  }
+  
+  .order-item-price .price-compare {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    text-decoration: line-through;
+    display: block;
+  }
+  
+  /* Summary */
+  .order-summary {
+    padding: 1.5rem;
+    background: var(--color-background-secondary);
+    border-radius: var(--card-radius);
+    margin-top: 1.5rem;
+  }
+  
+  .order-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
+  }
+  
+  .order-discount {
+    color: var(--color-success);
+  }
+  
+  .order-total {
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 2px solid var(--color-border);
+  }
+  
+  /* Addresses */
+  .order-addresses-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .order-address-card {
+    background: var(--color-background-secondary);
+    padding: 1.5rem;
+    border-radius: var(--card-radius);
+  }
+  
+  .order-address-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 1rem;
     margin-bottom: 0.75rem;
+  }
+  
+  .payment-status,
+  .fulfillment-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    margin-bottom: 1rem;
+  }
+  
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  
+  .status-dot.status-paid { background: #16a34a; }
+  .status-dot.status-pending { background: #d97706; }
+  .status-dot.status-fulfillment-fulfilled { background: #16a34a; }
+  .status-dot.status-fulfillment-unfulfilled { background: #3b82f6; }
+  
+  .order-help {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    padding: 1.5rem;
+    border-radius: var(--card-radius);
+    text-align: center;
+  }
+  
+  .order-help h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .order-help p {
+    font-size: 0.9375rem;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+  }
+  
+  .order-help .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+  
+  .back-link:hover {
+    color: var(--color-primary);
   }
 </style>

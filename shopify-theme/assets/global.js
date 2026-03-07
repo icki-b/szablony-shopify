@@ -797,38 +797,10 @@
    * Update Cart Drawer
    */
   DropPro.updateCartDrawer = function() {
-    DropPro.cart.get().then(function(cart) {
-      // Update cart count badges
-      var countElements = document.querySelectorAll('.cart-count');
-      countElements.forEach(function(el) {
-        el.textContent = cart.item_count;
-        el.style.display = cart.item_count > 0 ? 'flex' : 'none';
-        
-        // Animate badge
-        el.classList.add('badge-pulse');
-        setTimeout(function() {
-          el.classList.remove('badge-pulse');
-        }, 600);
-      });
-
-      // Update free shipping bar
-      DropPro.updateFreeShippingBar(cart.total_price);
-
-      // Refresh drawer content via section rendering
-      fetch('/?section_id=cart-drawer').then(function(response) {
-        return response.text();
-      }).then(function(html) {
-        var parser = new DOMParser();
-        var doc = parser.parseFromString(html, 'text/html');
-        var newContent = doc.querySelector('.cart-drawer-items');
-        var currentContent = document.querySelector('.cart-drawer-items');
-        if (newContent && currentContent) {
-          currentContent.innerHTML = newContent.innerHTML;
-        }
-      }).catch(function(e) {
-        console.log('Section rendering not available');
-      });
-    });
+    var drawer = document.querySelector('cart-drawer');
+    if (drawer && drawer.refreshFromAPI) {
+      drawer.refreshFromAPI();
+    }
   };
 
   /**

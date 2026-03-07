@@ -1,19 +1,20 @@
 {%- comment -%}
   Return Policy Page Template
-  Polish Consumer Law Compliant
+  Polish Consumer Law & EU Directive 2011/83/EU Compliant
 {%- endcomment -%}
 
 <div class="page-width section-padding">
   <article class="legal-page">
     <header class="legal-page-header reveal">
-      <h1 class="legal-page-title">{{ page.title | default: 'Polityka Zwrotów' }}</h1>
+      <h1 class="legal-page-title">{{ page.title | default: 'Polityka Zwrotów i Reklamacji' }}</h1>
       <p class="legal-page-updated">Ostatnia aktualizacja: {{ 'now' | date: '%d.%m.%Y' }}</p>
     </header>
-    
+
     <div class="legal-page-content reveal" style="animation-delay: 0.2s">
       {%- if page.content != blank -%}
         {{ page.content }}
       {%- else -%}
+
         <div class="return-policy-highlight">
           <div class="return-policy-badge">
             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -21,123 +22,239 @@
               <path d="M3 3v5h5"/>
             </svg>
           </div>
-          <h2>30 dni na zwrot</h2>
-          <p>Masz 30 dni od otrzymania zamówienia na bezproblemowy zwrot lub wymianę produktu.</p>
+          <h2>14 dni na odstąpienie od umowy</h2>
+          <p>Zgodnie z ustawą o prawach konsumenta z dnia 30 maja 2014 r. (Dz.U. 2014 poz. 827 ze zm.) oraz Dyrektywą Parlamentu Europejskiego i Rady 2011/83/UE</p>
         </div>
 
-        <section class="legal-section">
-          <h2>1. Prawo do zwrotu</h2>
-          <p>Zgodnie z ustawą o prawach konsumenta, masz prawo odstąpić od umowy zawartej na odległość w terminie <strong>14 dni</strong> bez podawania przyczyny.</p>
-          <p>Jako {{ shop.name }} wydłużamy ten okres do <strong>30 dni</strong> od daty otrzymania przesyłki.</p>
+        <div class="legal-toc">
+          <h3>Spis treści</h3>
+          <ol>
+            <li><a href="#prawo-odstapienia">Prawo odstąpienia od umowy</a></li>
+            <li><a href="#termin-odstapienia">Termin na odstąpienie</a></li>
+            <li><a href="#sposob-odstapienia">Sposób złożenia oświadczenia o odstąpieniu</a></li>
+            <li><a href="#skutki-odstapienia">Skutki odstąpienia od umowy</a></li>
+            <li><a href="#zwrot-towaru">Zwrot towaru</a></li>
+            <li><a href="#zwrot-platnosci">Zwrot płatności</a></li>
+            <li><a href="#wylaczenia">Wyjątki od prawa odstąpienia</a></li>
+            <li><a href="#reklamacja">Reklamacja (rękojmia i gwarancja)</a></li>
+            <li><a href="#procedura-reklamacji">Procedura reklamacyjna</a></li>
+            <li><a href="#pozasadowe">Pozasądowe rozwiązywanie sporów</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+            <li><a href="#formularz">Wzór formularza odstąpienia od umowy</a></li>
+          </ol>
+        </div>
+
+        <section class="legal-section" id="prawo-odstapienia">
+          <h2>1. Prawo odstąpienia od umowy</h2>
+          <p>Zgodnie z art. 27 ustawy z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2014 poz. 827 ze zm., dalej: <em>Ustawa</em>) oraz Dyrektywą 2011/83/UE w sprawie praw konsumentów, Konsument, który zawarł umowę na odległość, może w terminie <strong>14 dni</strong> odstąpić od niej bez podawania przyczyny i bez ponoszenia kosztów, z wyjątkiem kosztów określonych w art. 33, art. 34 ust. 2 i art. 35 Ustawy.</p>
+          <p>Prawo odstąpienia od umowy przysługuje wyłącznie Konsumentowi, tj. osobie fizycznej dokonującej z przedsiębiorcą czynności prawnej niezwiązanej bezpośrednio z jej działalnością gospodarczą lub zawodową (art. 221 Kodeksu cywilnego).</p>
+          <p><strong>Uwaga:</strong> Od 1 stycznia 2021 r. prawo odstąpienia przysługuje również osobie fizycznej zawierającej umowę bezpośrednio związaną z jej działalnością gospodarczą, gdy z treści tej umowy wynika, że nie posiada ona dla niej charakteru zawodowego (art. 38a Ustawy).</p>
         </section>
 
-        <section class="legal-section">
-          <h2>2. Warunki zwrotu</h2>
-          <p>Aby zwrot został przyjęty, produkt musi:</p>
+        <section class="legal-section" id="termin-odstapienia">
+          <h2>2. Termin na odstąpienie</h2>
+          <p>Bieg terminu do odstąpienia od umowy rozpoczyna się:</p>
           <ul>
-            <li>Być nieużywany i w stanie nienaruszonym</li>
-            <li>Posiadać oryginalne opakowanie i metki</li>
-            <li>Być zwrócony w ciągu 30 dni od otrzymania</li>
+            <li>Dla <strong>umowy sprzedaży pojedynczego towaru</strong> &mdash; od objęcia towaru w posiadanie przez Konsumenta lub wskazaną przez niego osobę trzecią inną niż przewoźnik.</li>
+            <li>Dla <strong>umowy obejmującej wiele towarów dostarczanych osobno, partiami lub w częściach</strong> &mdash; od objęcia w posiadanie ostatniego towaru, partii lub części.</li>
+            <li>Dla <strong>umowy polegającej na regularnym dostarczaniu towarów przez czas oznaczony</strong> &mdash; od objęcia w posiadanie pierwszego z towarów.</li>
           </ul>
-          <p class="note"><strong>Uwaga:</strong> Produkty noszące ślady użytkowania wykraczające poza zakres konieczny do stwierdzenia ich właściwości mogą nie zostać przyjęte lub wartość zwrotu może zostać pomniejszona.</p>
+          <p>Do zachowania terminu wystarczy wysłanie oświadczenia o odstąpieniu od umowy przed jego upływem.</p>
         </section>
 
-        <section class="legal-section">
-          <h2>3. Jak dokonać zwrotu?</h2>
+        <section class="legal-section" id="sposob-odstapienia">
+          <h2>3. Sposób złożenia oświadczenia o odstąpieniu</h2>
+          <p>Aby skorzystać z prawa odstąpienia od umowy, Konsument musi poinformować {{ shop.name }} o swojej decyzji w drodze jednoznacznego oświadczenia. Można to zrobić na kilka sposobów:</p>
+
           <div class="return-steps">
             <div class="return-step">
               <span class="step-number">1</span>
               <div class="step-content">
-                <h3>Zgłoś zwrot</h3>
-                <p>Wyślij email na {{ shop.email }} z numerem zamówienia i informacją o chęci zwrotu.</p>
+                <h3>Drogą elektroniczną</h3>
+                <p>Wysyłając oświadczenie na adres email: {{ shop.email }}</p>
               </div>
             </div>
             <div class="return-step">
               <span class="step-number">2</span>
               <div class="step-content">
-                <h3>Otrzymaj etykietę</h3>
-                <p>Otrzymasz od nas instrukcje zwrotu oraz, jeśli dotyczy, etykietę zwrotną.</p>
+                <h3>Formularz odstąpienia</h3>
+                <p>Korzystając ze wzoru formularza odstąpienia od umowy zamieszczonego na dole tej strony (zgodnie z załącznikiem nr 2 do Ustawy).</p>
               </div>
             </div>
             <div class="return-step">
               <span class="step-number">3</span>
               <div class="step-content">
-                <h3>Wyślij paczkę</h3>
-                <p>Zapakuj produkt bezpiecznie i wyślij na wskazany adres.</p>
+                <h3>Pisemnie</h3>
+                <p>Wysyłając oświadczenie pocztą na adres: {{ shop.address | default: '[adres sklepu]' }}</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="note"><strong>Potwierdzenie:</strong> Po otrzymaniu oświadczenia o odstąpieniu od umowy niezwłocznie prześlemy Konsumentowi potwierdzenie jego otrzymania na trwałym nośniku (np. pocztą elektroniczną).</p>
+        </section>
+
+        <section class="legal-section" id="skutki-odstapienia">
+          <h2>4. Skutki odstąpienia od umowy</h2>
+          <p>W przypadku odstąpienia od umowy, umowę uważa się za niezawartą. Jeśli Konsument złożył oświadczenie o odstąpieniu od umowy zanim Sprzedawca przyjął jego ofertę, oferta przestaje wiązać.</p>
+        </section>
+
+        <section class="legal-section" id="zwrot-towaru">
+          <h2>5. Zwrot towaru</h2>
+          <ul>
+            <li>Konsument ma obowiązek <strong>zwrócić towar niezwłocznie, nie później niż 14 dni</strong> od dnia, w którym odstąpił od umowy (art. 34 ust. 1 Ustawy).</li>
+            <li>Do zachowania terminu wystarczy odesłanie towaru przed jego upływem.</li>
+            <li>Konsument ponosi <strong>bezpośrednie koszty zwrotu towaru</strong> (koszt odesłania przesyłki).</li>
+            <li>Towar należy odesłać na adres: {{ shop.address | default: '[adres sklepu]' }}</li>
+          </ul>
+          <p>Konsument ponosi odpowiedzialność za zmniejszenie wartości towaru będące wynikiem korzystania z niego w sposób wykraczający poza konieczny do stwierdzenia charakteru, cech i funkcjonowania towaru (art. 34 ust. 4 Ustawy).</p>
+          <p class="note"><strong>Wskazówka:</strong> Aby stwierdzić charakter, cechy i funkcjonowanie towaru, Konsument powinien obchodzić się z towarem i sprawdzać go tylko w taki sposób, w jaki mógłby to zrobić w sklepie stacjonarnym. Towar nie powinien nosić śladów użytkowania wykraczających poza zwykłe zapoznanie się z nim.</p>
+        </section>
+
+        <section class="legal-section" id="zwrot-platnosci">
+          <h2>6. Zwrot płatności</h2>
+          <ul>
+            <li>Sprzedawca ma obowiązek <strong>niezwłocznie, nie później niż w terminie 14 dni</strong> od dnia otrzymania oświadczenia Konsumenta o odstąpieniu od umowy, zwrócić mu wszystkie dokonane przez niego płatności, w tym koszty dostarczenia towaru (art. 32 ust. 1 Ustawy).</li>
+            <li>Jeśli Konsument wybrał sposób dostarczenia towaru inny niż najtańszy zwykły sposób dostarczenia oferowany przez Sprzedawcę, Sprzedawca nie jest zobowiązany do zwrotu poniesionych przez Konsumenta dodatkowych kosztów (art. 33 Ustawy).</li>
+            <li>Zwrot płatności następuje przy użyciu <strong>takiego samego sposobu zapłaty</strong>, jakiego użył Konsument, chyba że wyraźnie zgodził się na inny sposób zwrotu (art. 32 ust. 2 Ustawy).</li>
+            <li>Sprzedawca może wstrzymać się ze zwrotem płatności do czasu otrzymania towaru z powrotem lub dostarczenia przez Konsumenta dowodu jego odesłania, w zależności od tego, które zdarzenie nastąpi wcześniej (art. 32 ust. 3 Ustawy).</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="wylaczenia">
+          <h2>7. Wyjątki od prawa odstąpienia</h2>
+          <p>Zgodnie z art. 38 Ustawy o prawach konsumenta, prawo odstąpienia od umowy zawartej na odległość <strong>nie przysługuje</strong> Konsumentowi w odniesieniu do umów:</p>
+          <ul>
+            <li>o świadczenie usług, jeżeli Sprzedawca wykonał w pełni usługę za wyraźną zgodą Konsumenta, który został poinformowany przed rozpoczęciem świadczenia, że po spełnieniu świadczenia utraci prawo odstąpienia;</li>
+            <li>w której cena lub wynagrodzenie zależy od wahań na rynku finansowym niezależnych od Sprzedawcy i mogących wystąpić przed upływem terminu do odstąpienia;</li>
+            <li>w której przedmiotem świadczenia jest <strong>towar nieprefabrykowany</strong>, wyprodukowany według specyfikacji Konsumenta lub służący zaspokojeniu jego zindywidualizowanych potrzeb;</li>
+            <li>w której przedmiotem świadczenia jest towar ulegający <strong>szybkiemu zepsuciu</strong> lub mający krótki termin przydatności do użycia;</li>
+            <li>w której przedmiotem świadczenia jest towar dostarczany w <strong>zapieczętowanym opakowaniu</strong>, którego po otwarciu opakowania nie można zwrócić ze względu na ochronę zdrowia lub ze względów higienicznych, jeżeli opakowanie zostało otwarte po dostarczeniu;</li>
+            <li>w której przedmiotem świadczenia są towary, które po dostarczeniu, ze względu na swój charakter, zostają nierozłącznie połączone z innymi towarami;</li>
+            <li>w której Konsument wyraźnie żądał, aby Sprzedawca do niego przyjechał w celu dokonania pilnej naprawy lub konserwacji;</li>
+            <li>w której przedmiotem świadczenia są <strong>nagrania dźwiękowe lub wizualne</strong> albo programy komputerowe dostarczane w zapieczętowanym opakowaniu, jeżeli opakowanie zostało otwarte po dostarczeniu;</li>
+            <li>o dostarczanie dzienników, periodyków lub czasopism, z wyjątkiem umowy o prenumeratę;</li>
+            <li>o dostarczanie <strong>treści cyfrowych</strong>, które nie są zapisane na nośniku materialnym, jeżeli spełnianie świadczenia rozpoczęło się za wyraźną zgodą Konsumenta przed upływem terminu do odstąpienia od umowy i po poinformowaniu go o utracie prawa odstąpienia.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="reklamacja">
+          <h2>8. Reklamacja &mdash; rękojmia i gwarancja</h2>
+          <h3>8.1. Rękojmia za wady (odpowiedzialność Sprzedawcy)</h3>
+          <p>Sprzedawca jest zobowiązany do dostarczenia towaru wolnego od wad. Na podstawie art. 556 i nast. Kodeksu cywilnego, Sprzedawca ponosi odpowiedzialność wobec Konsumenta z tytułu <strong>rękojmi za wady fizyczne i prawne</strong> towaru.</p>
+          <ul>
+            <li><strong>Wada fizyczna</strong> &mdash; polega na niezgodności rzeczy sprzedanej z umową, w szczególności gdy towar nie ma właściwości, które powinien mieć, nie nadaje się do celu wskazanego przez Konsumenta, został wydany w stanie niezupełnym lub nie ma właściwości zapewnionych publicznie.</li>
+            <li><strong>Wada prawna</strong> &mdash; towar jest wadliwy prawnie, jeżeli stanowi własność osoby trzeciej, jest obciążony prawem osoby trzeciej lub ograniczenie w korzystaniu wynika z decyzji organu.</li>
+          </ul>
+          <p>Sprzedawca odpowiada z tytułu rękojmi, jeżeli wada zostanie stwierdzona <strong>w ciągu 2 lat</strong> od dnia wydania towaru Konsumentowi.</p>
+
+          <h3>8.2. Uprawnienia Konsumenta z tytułu rękojmi</h3>
+          <p>Konsument może żądać:</p>
+          <ul>
+            <li><strong>Naprawy towaru</strong> &mdash; usunięcia wady;</li>
+            <li><strong>Wymiany towaru</strong> &mdash; na nowy, wolny od wad;</li>
+            <li><strong>Obniżenia ceny</strong> &mdash; o kwotę proporcjonalną do wady;</li>
+            <li><strong>Odstąpienia od umowy</strong> &mdash; jeśli wada jest istotna (zwrot pełnej kwoty).</li>
+          </ul>
+          <p>Sprzedawca może odmówić spełnienia żądania Konsumenta dotyczącego naprawy lub wymiany, jeśli jest to niemożliwe albo wymagałoby nadmiernych kosztów. W takim przypadku Konsument może żądać obniżenia ceny lub odstąpić od umowy.</p>
+
+          <h3>8.3. Gwarancja producenta</h3>
+          <p>Gwarancja jest dobrowolnym zobowiązaniem gwaranta (producenta, dystrybutora) i stanowi odrębną podstawę reklamacji od rękojmi. Gwarancja nie wyłącza, nie ogranicza ani nie zawiesza uprawnień Konsumenta z tytułu rękojmi. Szczegóły gwarancji (o ile jest udzielana) znajdują się w dokumencie gwarancyjnym dołączonym do produktu.</p>
+        </section>
+
+        <section class="legal-section" id="procedura-reklamacji">
+          <h2>9. Procedura reklamacyjna</h2>
+          <div class="return-steps">
+            <div class="return-step">
+              <span class="step-number">1</span>
+              <div class="step-content">
+                <h3>Zgłoś reklamację</h3>
+                <p>Wyślij zgłoszenie reklamacyjne na adres email: {{ shop.email }} lub pisemnie na adres sklepu. W zgłoszeniu podaj: opis wady, numer zamówienia, datę zakupu oraz preferowany sposób rozpatrzenia (naprawa, wymiana, obniżenie ceny lub zwrot pieniędzy).</p>
+              </div>
+            </div>
+            <div class="return-step">
+              <span class="step-number">2</span>
+              <div class="step-content">
+                <h3>Odeślij towar</h3>
+                <p>Na żądanie Sprzedawcy, odeślij wadliwy towar na wskazany adres. Koszty dostarczenia reklamowanego towaru ponosi Sprzedawca.</p>
+              </div>
+            </div>
+            <div class="return-step">
+              <span class="step-number">3</span>
+              <div class="step-content">
+                <h3>Rozpatrzenie reklamacji</h3>
+                <p>Sprzedawca ustosunkuje się do reklamacji Konsumenta w terminie <strong>14 dni kalendarzowych</strong> od dnia jej złożenia. Brak odpowiedzi w tym terminie oznacza uznanie reklamacji (art. 5615 Kodeksu cywilnego).</p>
               </div>
             </div>
             <div class="return-step">
               <span class="step-number">4</span>
               <div class="step-content">
-                <h3>Otrzymaj zwrot pieniędzy</h3>
-                <p>Po otrzymaniu i sprawdzeniu produktu, zwrócimy Ci pieniądze w ciągu 14 dni.</p>
+                <h3>Realizacja roszczenia</h3>
+                <p>Po uznaniu reklamacji, Sprzedawca naprawi lub wymieni towar w rozsądnym czasie bez nadmiernych niedogodności dla Konsumenta, albo zwróci odpowiednią kwotę.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="legal-section">
-          <h2>4. Koszty zwrotu</h2>
+        <section class="legal-section" id="pozasadowe">
+          <h2>10. Pozasądowe sposoby rozwiązywania sporów</h2>
+          <p>Konsument ma prawo skorzystać z pozasądowych sposobów rozpatrywania reklamacji i dochodzenia roszczeń:</p>
           <ul>
-            <li>W przypadku odstąpienia od umowy w ramach ustawowych 14 dni, koszty wysyłki zwrotnej ponosi Klient.</li>
-            <li>Jeśli produkt jest wadliwy lub niezgodny z zamówieniem, koszty zwrotu pokrywamy my.</li>
+            <li><strong>Mediacja</strong> &mdash; za pośrednictwem wojewódzkich inspektoratów Inspekcji Handlowej. Wykaz inspektoratów: <a href="https://www.uokik.gov.pl" target="_blank" rel="noopener">www.uokik.gov.pl</a></li>
+            <li><strong>Stały polubowny sąd konsumencki</strong> &mdash; przy właściwym wojewódzkim inspektoracie Inspekcji Handlowej.</li>
+            <li><strong>Rzecznik konsumentów</strong> &mdash; powiatowy (miejski) rzecznik konsumentów udziela bezpłatnej pomocy prawnej.</li>
+            <li><strong>Platforma ODR</strong> &mdash; Komisja Europejska udostępnia platformę do internetowego rozstrzygania sporów (ODR): <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a></li>
           </ul>
         </section>
 
-        <section class="legal-section">
-          <h2>5. Zwrot pieniędzy</h2>
+        <section class="legal-section" id="kontakt">
+          <h2>11. Kontakt</h2>
+          <p>W sprawach związanych ze zwrotami i reklamacjami prosimy o kontakt:</p>
           <ul>
-            <li>Zwrot zostanie dokonany na to samo konto/kartę, z którego dokonano płatności.</li>
-            <li>Termin zwrotu: do 14 dni od otrzymania zwróconego produktu.</li>
-            <li>Zwracamy cenę produktu oraz koszt najtańszej dostępnej opcji dostawy.</li>
+            <li><strong>Email:</strong> {{ shop.email }}</li>
+            <li><strong>Czas odpowiedzi:</strong> do 24 godzin w dni robocze</li>
           </ul>
         </section>
 
-        <section class="legal-section">
-          <h2>6. Wymiana produktu</h2>
-          <p>Jeśli chcesz wymienić produkt na inny rozmiar lub kolor:</p>
-          <ul>
-            <li>Skontaktuj się z nami mailowo</li>
-            <li>Wyślij produkt do zwrotu</li>
-            <li>Złóż nowe zamówienie lub poczekaj na przesyłkę wymiennego produktu</li>
-          </ul>
-        </section>
-
-        <section class="legal-section">
-          <h2>7. Produkty wyłączone ze zwrotu</h2>
-          <p>Zgodnie z prawem, zwrotowi nie podlegają:</p>
-          <ul>
-            <li>Produkty spersonalizowane na zamówienie Klienta</li>
-            <li>Produkty dostarczane w zapieczętowanym opakowaniu, które zostało otwarte po dostarczeniu i nie może być zwrócone ze względu na ochronę zdrowia lub higienę</li>
-            <li>Nagrania dźwiękowe lub wizualne oraz programy komputerowe w zapieczętowanym opakowaniu, jeśli opakowanie zostało otwarte</li>
-          </ul>
-        </section>
-
-        <section class="legal-section">
-          <h2>8. Kontakt</h2>
-          <p>Masz pytania dotyczące zwrotów? Skontaktuj się z nami:</p>
-          <ul>
-            <li>Email: {{ shop.email }}</li>
-            <li>Czas odpowiedzi: do 24 godzin w dni robocze</li>
-          </ul>
-        </section>
-
-        <section class="legal-section">
-          <h2>Formularz odstąpienia od umowy</h2>
+        <section class="legal-section" id="formularz">
+          <h2>12. Wzór formularza odstąpienia od umowy</h2>
+          <p>Poniższy wzór jest zgodny z załącznikiem nr 2 do ustawy z dnia 30 maja 2014 r. o prawach konsumenta:</p>
           <div class="withdrawal-form-template">
             <p><strong>WZÓR FORMULARZA ODSTĄPIENIA OD UMOWY</strong></p>
-            <p>(formularz ten należy wypełnić i odesłać tylko w przypadku chęci odstąpienia od umowy)</p>
+            <p><em>(formularz ten należy wypełnić i odesłać tylko w przypadku chęci odstąpienia od umowy)</em></p>
             <hr>
-            <p>Adresat: {{ shop.name }}, {{ shop.address | default: '[ADRES]' }}, {{ shop.email }}</p>
-            <p>Ja/My(*) niniejszym informuję/informujemy(*) o moim/naszym odstąpieniu od umowy sprzedaży następujących rzeczy: _______________</p>
-            <p>Data zawarcia umowy/odbioru: _______________</p>
-            <p>Imię i nazwisko konsumenta(-ów): _______________</p>
-            <p>Adres konsumenta(-ów): _______________</p>
-            <p>Podpis konsumenta(-ów): _______________</p>
+            <p>Adresat: {{ shop.name }}, {{ shop.address | default: '[adres siedziby przedsiębiorcy]' }}, email: {{ shop.email }}</p>
+            <br>
+            <p>Ja/My(*) niniejszym informuję/informujemy(*) o moim/naszym(*) odstąpieniu od umowy sprzedaży następujących rzeczy(*) / o świadczenie następującej usługi(*):</p>
+            <p>_______________________________________________________________</p>
+            <br>
+            <p>Data zawarcia umowy(*) / odbioru(*):</p>
+            <p>_______________________________________________________________</p>
+            <br>
+            <p>Imię i nazwisko konsumenta(-ów):</p>
+            <p>_______________________________________________________________</p>
+            <br>
+            <p>Adres konsumenta(-ów):</p>
+            <p>_______________________________________________________________</p>
+            <br>
+            <p>Podpis konsumenta(-ów):</p>
+            <p>_______________________________________________________________</p>
+            <p><em>(tylko jeżeli formularz jest przesyłany w wersji papierowej)</em></p>
+            <br>
             <p>Data: _______________</p>
-            <p><small>(*) Niepotrzebne skreślić</small></p>
+            <br>
+            <p><small>(*) Niepotrzebne skreślić.</small></p>
           </div>
         </section>
+
+        <section class="legal-section">
+          <h2>Podstawa prawna</h2>
+          <ul>
+            <li>Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2014 poz. 827 ze zm.)</li>
+            <li>Ustawa z dnia 23 kwietnia 1964 r. &mdash; Kodeks cywilny (Dz.U. 1964 nr 16, poz. 93 ze zm.)</li>
+            <li>Dyrektywa Parlamentu Europejskiego i Rady 2011/83/UE z dnia 25 października 2011 r. w sprawie praw konsumentów</li>
+          </ul>
+        </section>
+
       {%- endif -%}
     </div>
   </article>
@@ -148,32 +265,32 @@
     max-width: 800px;
     margin: 0 auto;
   }
-  
+
   .legal-page-header {
     text-align: center;
     margin-bottom: 3rem;
     padding-bottom: 2rem;
     border-bottom: 1px solid var(--color-border);
   }
-  
+
   .legal-page-title {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
   }
-  
+
   .legal-page-updated {
     color: var(--color-text-light);
     font-size: 0.875rem;
   }
-  
+
   .return-policy-highlight {
     text-align: center;
     padding: 3rem 2rem;
-    background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.05), rgba(var(--color-primary-rgb), 0.1));
-    border-radius: var(--card-radius);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(37, 99, 235, 0.1));
+    border-radius: var(--card-radius, 8px);
     margin-bottom: 3rem;
   }
-  
+
   .return-policy-badge {
     width: 80px;
     height: 80px;
@@ -181,33 +298,77 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-primary);
+    background: var(--color-primary, #2563eb);
     color: #fff;
     border-radius: 50%;
   }
-  
+
   .return-policy-highlight h2 {
     font-size: 1.75rem;
     margin-bottom: 0.5rem;
   }
-  
+
   .return-policy-highlight p {
     color: var(--color-text-light);
     margin: 0;
+    font-size: 0.9375rem;
   }
-  
+
+  .legal-toc {
+    background: var(--color-background-secondary, #f8fafc);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--card-radius, 8px);
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .legal-toc h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-heading);
+  }
+
+  .legal-toc ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .legal-toc li {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    break-inside: avoid;
+  }
+
+  .legal-toc a {
+    color: var(--color-primary, #2563eb);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .legal-toc a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 749px) {
+    .legal-toc ol {
+      columns: 1;
+    }
+  }
+
   .return-steps {
     display: grid;
     gap: 1.5rem;
     margin: 2rem 0;
   }
-  
+
   .return-step {
     display: flex;
     gap: 1.5rem;
     align-items: flex-start;
   }
-  
+
   .step-number {
     flex-shrink: 0;
     width: 40px;
@@ -215,68 +376,106 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-primary);
+    background: var(--color-primary, #2563eb);
     color: #fff;
     font-weight: 700;
     border-radius: 50%;
+    font-size: 1rem;
   }
-  
+
   .step-content h3 {
     font-size: 1rem;
     margin: 0 0 0.25rem;
   }
-  
+
   .step-content p {
     margin: 0;
     color: var(--color-text-light);
     font-size: 0.9375rem;
+    line-height: 1.6;
   }
-  
+
   .note {
-    padding: 1rem;
+    padding: 1rem 1.25rem;
     background: #fef3c7;
     border-left: 4px solid #f59e0b;
     border-radius: 0 4px 4px 0;
     font-size: 0.9375rem;
+    margin: 1.5rem 0;
   }
-  
+
   .withdrawal-form-template {
-    padding: 1.5rem;
-    background: var(--color-background-secondary);
-    border: 1px dashed var(--color-border);
-    border-radius: var(--card-radius);
+    padding: 2rem;
+    background: var(--color-background-secondary, #f8fafc);
+    border: 2px dashed var(--color-border, #e2e8f0);
+    border-radius: var(--card-radius, 8px);
     font-size: 0.9375rem;
+    line-height: 1.8;
   }
-  
+
   .withdrawal-form-template hr {
-    margin: 1rem 0;
+    margin: 1.5rem 0;
     border: none;
     border-top: 1px solid var(--color-border);
   }
-  
+
   .legal-section {
     margin-bottom: 2.5rem;
+    scroll-margin-top: 100px;
   }
-  
+
   .legal-section h2 {
     font-size: 1.25rem;
     margin-bottom: 1rem;
     color: var(--color-heading);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border, #e2e8f0);
   }
-  
-  .legal-section ul {
+
+  .legal-section h3 {
+    font-size: 1.0625rem;
+    margin: 1.5rem 0 0.75rem;
+    color: var(--color-heading);
+  }
+
+  .legal-section ul,
+  .legal-section ol {
     margin: 1rem 0;
     padding-left: 1.5rem;
   }
-  
+
   .legal-section li {
     margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .legal-section p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .legal-section a {
+    color: var(--color-primary, #2563eb);
+  }
+
+  @media (max-width: 749px) {
+    .legal-page-title {
+      font-size: 1.75rem;
+    }
+
+    .return-policy-highlight {
+      padding: 2rem 1.5rem;
+    }
+
+    .return-policy-highlight h2 {
+      font-size: 1.375rem;
+    }
   }
 </style>
 
 {% schema %}
 {
-  "name": "Return Policy",
+  "name": "Polityka zwrotów",
   "settings": []
 }
 {% endschema %}

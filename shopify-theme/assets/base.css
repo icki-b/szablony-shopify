@@ -122,6 +122,11 @@ button {
   padding-bottom: calc(var(--section-padding) / 2);
 }
 
+.main-content {
+  display: block;
+  width: 100%;
+}
+
 .grid {
   display: grid;
   gap: var(--grid-gutter);

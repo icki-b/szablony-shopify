@@ -1,104 +1,259 @@
 {%- comment -%}
-  Search Template
-  Search results page
+  Search Template - Polish Version
 {%- endcomment -%}
 
+{%- paginate search.results by 16 -%}
 <div class="search-template section-padding">
   <div class="page-width">
-    <header class="search-header text-center">
-      <h1>{{ 'general.search.submit' | t }}</h1>
+    <header class="search-header text-center reveal">
+      <h1>Wyszukiwarka</h1>
       
       <form action="{{ routes.search_url }}" method="get" class="search-form">
         <div class="search-input-wrapper">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input 
             type="search" 
             name="q" 
             value="{{ search.terms | escape }}"
-            placeholder="{{ 'general.search.placeholder' | t }}"
+            placeholder="Czego szukasz?"
             class="form-input search-input"
+            autofocus
           >
           <button type="submit" class="btn btn-primary">
-            {{ 'general.search.submit' | t }}
+            Szukaj
           </button>
         </div>
+        <input type="hidden" name="type" value="product,article,page">
       </form>
     </header>
     
     {%- if search.performed -%}
       {%- if search.results_count > 0 -%}
-        <p class="search-count text-center">
-          {{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}
+        <p class="search-count reveal">
+          Znaleziono <strong>{{ search.results_count }}</strong> 
+          {%- if search.results_count == 1 -%}wynik{%- elsif search.results_count < 5 -%}wyniki{%- else -%}wyników{%- endif -%}
+          dla "<em>{{ search.terms }}</em>"
         </p>
         
-        <div class="search-results product-grid grid grid-4">
-          {%- for item in search.results -%}
-            {%- case item.object_type -%}
-              {%- when 'product' -%}
-                {% render 'product-card', product: item %}
-              {%- when 'article' -%}
-                <article class="article-card card">
-                  {%- if item.image -%}
-                    <div class="card-image">
-                      <a href="{{ item.url }}">
-                        <img src="{{ item.image | image_url: width: 400 }}" alt="{{ item.title }}" loading="lazy">
-                      </a>
+        <div class="search-results reveal">
+          {%- comment -%} Products {%- endcomment -%}
+          {%- assign product_results = search.results | where: 'object_type', 'product' -%}
+          {%- if product_results.size > 0 -%}
+            <div class="search-section">
+              <h2 class="search-section-title">Produkty ({{ product_results.size }})</h2>
+              <div class="product-grid grid grid-4">
+                {%- for product in product_results -%}
+                  {% render 'product-card', product: product %}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+          
+          {%- comment -%} Articles {%- endcomment -%}
+          {%- assign article_results = search.results | where: 'object_type', 'article' -%}
+          {%- if article_results.size > 0 -%}
+            <div class="search-section">
+              <h2 class="search-section-title">Artykuły ({{ article_results.size }})</h2>
+              <div class="articles-grid">
+                {%- for article in article_results -%}
+                  <article class="article-result card">
+                    {%- if article.image -%}
+                      <div class="card-image">
+                        <a href="{{ article.url }}">
+                          <img src="{{ article.image | image_url: width: 400 }}" alt="{{ article.title }}" loading="lazy">
+                        </a>
+                      </div>
+                    {%- endif -%}
+                    <div class="card-content">
+                      <span class="result-type">Artykuł</span>
+                      <h3 class="card-title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+                      <p>{{ article.content | strip_html | truncate: 150 }}</p>
+                      <a href="{{ article.url }}" class="read-more">Czytaj więcej →</a>
                     </div>
-                  {%- endif -%}
-                  <div class="card-content">
-                    <span class="search-result-type">Article</span>
-                    <h3 class="card-title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
-                    <p>{{ item.content | strip_html | truncate: 100 }}</p>
+                  </article>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+          
+          {%- comment -%} Pages {%- endcomment -%}
+          {%- assign page_results = search.results | where: 'object_type', 'page' -%}
+          {%- if page_results.size > 0 -%}
+            <div class="search-section">
+              <h2 class="search-section-title">Strony ({{ page_results.size }})</h2>
+              <div class="pages-grid">
+                {%- for page in page_results -%}
+                  <div class="page-result card">
+                    <div class="card-content">
+                      <span class="result-type">Strona</span>
+                      <h3 class="card-title"><a href="{{ page.url }}">{{ page.title }}</a></h3>
+                      <p>{{ page.content | strip_html | truncate: 150 }}</p>
+                      <a href="{{ page.url }}" class="read-more">Zobacz stronę →</a>
+                    </div>
                   </div>
-                </article>
-              {%- when 'page' -%}
-                <div class="page-card card">
-                  <div class="card-content">
-                    <span class="search-result-type">Page</span>
-                    <h3 class="card-title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
-                    <p>{{ item.content | strip_html | truncate: 100 }}</p>
-                  </div>
-                </div>
-            {%- endcase -%}
-          {%- endfor -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
         </div>
         
         {%- if paginate.pages > 1 -%}
-          {% render 'pagination', paginate: paginate %}
+          <nav class="pagination reveal" aria-label="Paginacja">
+            <div class="pagination-inner">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="pagination-prev">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                </a>
+              {%- endif -%}
+              
+              <div class="pagination-pages">
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}" class="pagination-page">{{ part.title }}</a>
+                  {%- else -%}
+                    {%- if part.title == paginate.current_page -%}
+                      <span class="pagination-page is-current">{{ part.title }}</span>
+                    {%- else -%}
+                      <span class="pagination-page">{{ part.title }}</span>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="pagination-next">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+              {%- endif -%}
+            </div>
+          </nav>
         {%- endif -%}
       {%- else -%}
-        <div class="search-empty text-center">
-          <p>{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+        <div class="search-empty text-center reveal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            <path d="M8 8l6 6"/>
+            <path d="M14 8l-6 6"/>
+          </svg>
+          <h2>Brak wyników</h2>
+          <p>Nie znaleziono żadnych wyników dla "<strong>{{ search.terms }}</strong>"</p>
+          <div class="search-suggestions">
+            <h3>Sugestie:</h3>
+            <ul>
+              <li>Sprawdź pisownię wyszukiwanej frazy</li>
+              <li>Spróbuj użyć innych słów kluczowych</li>
+              <li>Użyj bardziej ogólnych terminów</li>
+            </ul>
+          </div>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+            Przeglądaj wszystkie produkty
+          </a>
         </div>
       {%- endif -%}
+    {%- else -%}
+      <div class="search-suggestions text-center reveal">
+        <p class="search-prompt">Wpisz frazę, aby rozpocząć wyszukiwanie</p>
+        <div class="popular-searches">
+          <h3>Popularne wyszukiwania:</h3>
+          <div class="search-tags">
+            <a href="{{ routes.search_url }}?q=bestseller" class="search-tag">Bestsellery</a>
+            <a href="{{ routes.search_url }}?q=nowość" class="search-tag">Nowości</a>
+            <a href="{{ routes.search_url }}?q=promocja" class="search-tag">Promocje</a>
+          </div>
+        </div>
+      </div>
     {%- endif -%}
   </div>
 </div>
+{%- endpaginate -%}
 
 <style>
   .search-header {
     margin-bottom: 3rem;
   }
   
+  .search-header h1 {
+    margin-bottom: 1.5rem;
+  }
+  
   .search-form {
     max-width: 600px;
-    margin: 2rem auto 0;
+    margin: 0 auto;
   }
   
   .search-input-wrapper {
     display: flex;
+    align-items: center;
     gap: 0.75rem;
+    position: relative;
+  }
+  
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--color-text-light);
+    pointer-events: none;
   }
   
   .search-input {
     flex: 1;
+    padding-left: 3rem;
   }
   
   .search-count {
+    text-align: center;
     margin-bottom: 2rem;
     color: var(--color-text-light);
   }
   
-  .search-result-type {
+  .search-count strong {
+    color: var(--color-heading);
+  }
+  
+  .search-section {
+    margin-bottom: 3rem;
+  }
+  
+  .search-section-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-border);
+  }
+  
+  .articles-grid,
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  @media (max-width: 749px) {
+    .articles-grid,
+    .pages-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .article-result,
+  .page-result {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1rem;
+  }
+  
+  .page-result {
+    grid-template-columns: 1fr;
+  }
+  
+  @media (max-width: 749px) {
+    .article-result {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .result-type {
     display: inline-block;
     font-size: 0.6875rem;
     text-transform: uppercase;
@@ -107,7 +262,123 @@
     margin-bottom: 0.5rem;
   }
   
+  .read-more {
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+  
   .search-empty {
     padding: 3rem 0;
+  }
+  
+  .search-empty svg {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+  }
+  
+  .search-empty h2 {
+    margin-bottom: 0.5rem;
+  }
+  
+  .search-empty p {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+  
+  .search-suggestions {
+    margin-bottom: 2rem;
+  }
+  
+  .search-suggestions h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .search-suggestions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .search-suggestions li {
+    color: var(--color-text-light);
+    padding: 0.25rem 0;
+  }
+  
+  .search-prompt {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+  
+  .popular-searches h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .search-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .search-tag {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--color-background-secondary);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    color: var(--color-text);
+    transition: all 0.2s ease;
+  }
+  
+  .search-tag:hover {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  
+  /* Pagination */
+  .pagination {
+    margin-top: 3rem;
+    text-align: center;
+  }
+  
+  .pagination-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .pagination-prev,
+  .pagination-next,
+  .pagination-page {
+    min-width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--button-radius);
+    transition: all 0.2s ease;
+  }
+  
+  .pagination-prev:hover,
+  .pagination-next:hover,
+  .pagination-page:hover:not(.is-current) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  
+  .pagination-page.is-current {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+  
+  .pagination-pages {
+    display: flex;
+    gap: 0.25rem;
   }
 </style>

@@ -1,58 +1,84 @@
 {%- comment -%}
-  Customer Login Template
+  Customer Login Template - Polish Version
 {%- endcomment -%}
 
 <div class="customer-template section-padding">
   <div class="page-width">
-    <div class="customer-form-wrapper">
+    <div class="customer-form-wrapper reveal">
       <div id="customer-login">
-        <h1 class="customer-title">{{ 'customer.login.title' | t }}</h1>
+        <h1 class="customer-title">Logowanie</h1>
+        <p class="customer-subtitle">Zaloguj się na swoje konto</p>
         
         {%- form 'customer_login' -%}
           {%- if form.errors -%}
             <div class="form-error">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
               {{ form.errors | default_errors }}
             </div>
           {%- endif -%}
           
           <div class="form-group">
-            <label for="customer-email" class="form-label">{{ 'customer.login.email' | t }}</label>
-            <input type="email" id="customer-email" name="customer[email]" class="form-input" required autocomplete="email">
+            <label for="customer-email" class="form-label">Adres email</label>
+            <input type="email" id="customer-email" name="customer[email]" class="form-input" required autocomplete="email" placeholder="jan@example.com">
           </div>
           
           <div class="form-group">
-            <label for="customer-password" class="form-label">{{ 'customer.login.password' | t }}</label>
-            <input type="password" id="customer-password" name="customer[password]" class="form-input" required autocomplete="current-password">
+            <label for="customer-password" class="form-label">Hasło</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="customer-password" name="customer[password]" class="form-input" required autocomplete="current-password" placeholder="••••••••">
+              <button type="button" class="password-toggle" aria-label="Pokaż hasło">
+                <svg class="eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" x2="23" y1="1" y2="23"/></svg>
+              </button>
+            </div>
           </div>
           
-          <button type="submit" class="btn btn-primary btn-full">{{ 'customer.login.sign_in' | t }}</button>
+          <button type="submit" class="btn btn-primary btn-large btn-full">Zaloguj się</button>
         {%- endform -%}
         
         <div class="customer-links">
-          <a href="#recover" id="recover-link">{{ 'customer.login.forgot_password' | t }}</a>
-          <a href="{{ routes.account_register_url }}">Create Account</a>
+          <a href="#recover" id="recover-link" class="forgot-password-link">Zapomniałeś hasła?</a>
         </div>
+        
+        <div class="customer-divider">
+          <span>lub</span>
+        </div>
+        
+        <a href="{{ routes.account_register_url }}" class="btn btn-secondary btn-full">
+          Utwórz nowe konto
+        </a>
+        
+        <p class="guest-checkout-text">
+          Nie chcesz zakładać konta? <a href="{{ routes.all_products_collection_url }}">Kontynuuj jako gość</a>
+        </p>
       </div>
       
+      {%- comment -%} Password Recovery {%- endcomment -%}
       <div id="recover-password" style="display: none;">
-        <h1 class="customer-title">{{ 'customer.recover_password.title' | t }}</h1>
-        <p>{{ 'customer.recover_password.subtext' | t }}</p>
+        <h1 class="customer-title">Resetowanie hasła</h1>
+        <p class="customer-subtitle">Wyślemy Ci email z linkiem do zresetowania hasła</p>
         
         {%- form 'recover_customer_password' -%}
           {%- if form.posted_successfully? -%}
-            <div class="form-success">{{ 'customer.recover_password.success' | t }}</div>
+            <div class="form-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Sprawdź swoją skrzynkę mailową! Wysłaliśmy Ci link do resetowania hasła.
+            </div>
           {%- endif -%}
           
           <div class="form-group">
-            <label for="recover-email" class="form-label">{{ 'customer.recover_password.email' | t }}</label>
-            <input type="email" id="recover-email" name="email" class="form-input" required autocomplete="email">
+            <label for="recover-email" class="form-label">Adres email</label>
+            <input type="email" id="recover-email" name="email" class="form-input" required autocomplete="email" placeholder="jan@example.com">
           </div>
           
-          <button type="submit" class="btn btn-primary btn-full">{{ 'customer.recover_password.submit' | t }}</button>
+          <button type="submit" class="btn btn-primary btn-large btn-full">Wyślij link resetujący</button>
         {%- endform -%}
         
         <div class="customer-links">
-          <a href="#login" id="login-link">{{ 'customer.recover_password.cancel' | t }}</a>
+          <a href="#login" id="login-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            Powrót do logowania
+          </a>
         </div>
       </div>
     </div>
@@ -61,36 +87,118 @@
 
 <style>
   .customer-form-wrapper {
-    max-width: 400px;
+    max-width: 420px;
     margin: 0 auto;
+    padding: 2.5rem;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
   }
   
   .customer-title {
     text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .customer-subtitle {
+    text-align: center;
+    color: var(--color-text-light);
     margin-bottom: 2rem;
   }
   
+  .password-input-wrapper {
+    position: relative;
+  }
+  
+  .password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-light);
+    padding: 0;
+  }
+  
+  .password-toggle:hover {
+    color: var(--color-text);
+  }
+  
   .customer-links {
-    display: flex;
-    justify-content: space-between;
+    text-align: center;
     margin-top: 1.5rem;
-    font-size: 0.9375rem;
+  }
+  
+  .forgot-password-link {
+    font-size: 0.875rem;
+    color: var(--color-primary);
+  }
+  
+  #login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--color-text);
+  }
+  
+  .customer-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+  
+  .customer-divider::before,
+  .customer-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+  
+  .customer-divider span {
+    padding: 0 1rem;
+  }
+  
+  .guest-checkout-text {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+  }
+  
+  .guest-checkout-text a {
+    color: var(--color-primary);
   }
   
   .form-error {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     background: rgba(220, 38, 38, 0.1);
     color: var(--color-sale);
     padding: 1rem;
     border-radius: var(--input-radius);
     margin-bottom: 1.5rem;
+    font-size: 0.9375rem;
   }
   
   .form-success {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     background: rgba(22, 163, 74, 0.1);
     color: #16a34a;
     padding: 1rem;
     border-radius: var(--input-radius);
     margin-bottom: 1.5rem;
+    font-size: 0.9375rem;
   }
 </style>
 
@@ -100,20 +208,43 @@
   const loginForm = document.getElementById('customer-login');
   const recoverForm = document.getElementById('recover-password');
   
-  recoverLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    loginForm.style.display = 'none';
-    recoverForm.style.display = 'block';
-  });
+  if (recoverLink) {
+    recoverLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      recoverForm.style.display = 'block';
+    });
+  }
   
-  loginLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    recoverForm.style.display = 'none';
-    loginForm.style.display = 'block';
-  });
+  if (loginLink) {
+    loginLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      recoverForm.style.display = 'none';
+      loginForm.style.display = 'block';
+    });
+  }
   
   if (window.location.hash === '#recover') {
     loginForm.style.display = 'none';
     recoverForm.style.display = 'block';
   }
+  
+  // Password toggle
+  document.querySelectorAll('.password-toggle').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const input = this.previousElementSibling;
+      const eyeOpen = this.querySelector('.eye-open');
+      const eyeClosed = this.querySelector('.eye-closed');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOpen.style.display = 'none';
+        eyeClosed.style.display = 'block';
+      } else {
+        input.type = 'password';
+        eyeOpen.style.display = 'block';
+        eyeClosed.style.display = 'none';
+      }
+    });
+  });
 </script>

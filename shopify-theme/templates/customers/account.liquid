@@ -1,52 +1,122 @@
 {%- comment -%}
-  Customer Account Template
+  Customer Account Template - Polish Version
 {%- endcomment -%}
 
 <div class="customer-template section-padding">
   <div class="page-width">
-    <div class="account-header">
-      <h1 class="customer-title">{{ 'customer.account.title' | t }}</h1>
+    <div class="account-header reveal">
+      <div class="account-header-left">
+        <h1 class="customer-title">Moje konto</h1>
+        <p class="account-welcome">Witaj, {{ customer.first_name | default: customer.email }}!</p>
+      </div>
       <a href="{{ routes.account_logout_url }}" class="btn btn-secondary btn-small">
-        {{ 'customer.account.logout' | t }}
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        Wyloguj się
       </a>
     </div>
     
     <div class="account-grid">
-      <div class="account-info">
-        <h2>{{ 'customer.account.details' | t }}</h2>
-        <p>{{ customer.name }}</p>
-        <p>{{ customer.email }}</p>
-        <a href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t }}</a>
+      {%- comment -%} Account Sidebar {%- endcomment -%}
+      <div class="account-sidebar reveal">
+        <div class="account-info-card">
+          <div class="account-avatar">
+            {{ customer.first_name | slice: 0 | upcase | default: customer.email | slice: 0 | upcase }}
+          </div>
+          <div class="account-info">
+            <h2>{{ customer.name }}</h2>
+            <p>{{ customer.email }}</p>
+          </div>
+        </div>
+        
+        <nav class="account-nav">
+          <a href="{{ routes.account_url }}" class="account-nav-link is-active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" x2="23" y1="10" y2="10"/></svg>
+            Historia zamówień
+          </a>
+          <a href="{{ routes.account_addresses_url }}" class="account-nav-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Moje adresy
+          </a>
+        </nav>
+        
+        <div class="account-quick-links">
+          <h3>Przydatne linki</h3>
+          <a href="/pages/polityka-zwrotow">Polityka zwrotów</a>
+          <a href="/pages/polityka-dostawy">Informacje o dostawie</a>
+          <a href="/pages/kontakt">Kontakt</a>
+        </div>
       </div>
       
-      <div class="account-orders">
-        <h2>{{ 'customer.orders.title' | t }}</h2>
+      {%- comment -%} Order History {%- endcomment -%}
+      <div class="account-main reveal" style="animation-delay: 0.1s">
+        <h2 class="account-section-title">Historia zamówień</h2>
         
         {%- if customer.orders.size > 0 -%}
-          <table class="orders-table">
-            <thead>
-              <tr>
-                <th>{{ 'customer.orders.order_number' | t }}</th>
-                <th>{{ 'customer.orders.date' | t }}</th>
-                <th>{{ 'customer.orders.payment_status' | t }}</th>
-                <th>{{ 'customer.orders.fulfillment_status' | t }}</th>
-                <th>{{ 'customer.orders.total' | t }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {%- for order in customer.orders -%}
-                <tr>
-                  <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
-                  <td>{{ order.created_at | date: '%B %d, %Y' }}</td>
-                  <td>{{ order.financial_status_label }}</td>
-                  <td>{{ order.fulfillment_status_label | default: 'Unfulfilled' }}</td>
-                  <td>{{ order.total_price | money }}</td>
-                </tr>
-              {%- endfor -%}
-            </tbody>
-          </table>
+          <div class="orders-list">
+            {%- for order in customer.orders -%}
+              <div class="order-card">
+                <div class="order-header">
+                  <div class="order-info">
+                    <span class="order-number">{{ order.name }}</span>
+                    <span class="order-date">{{ order.created_at | date: '%d.%m.%Y' }}</span>
+                  </div>
+                  <div class="order-status">
+                    <span class="status-badge status-{{ order.financial_status }}">
+                      {%- case order.financial_status -%}
+                        {%- when 'paid' -%}Opłacone
+                        {%- when 'pending' -%}Oczekujące
+                        {%- when 'refunded' -%}Zwrócone
+                        {%- else -%}{{ order.financial_status_label }}
+                      {%- endcase -%}
+                    </span>
+                    <span class="status-badge status-fulfillment-{{ order.fulfillment_status | default: 'unfulfilled' }}">
+                      {%- case order.fulfillment_status -%}
+                        {%- when 'fulfilled' -%}Wysłane
+                        {%- when 'partial' -%}Częściowo wysłane
+                        {%- else -%}W realizacji
+                      {%- endcase -%}
+                    </span>
+                  </div>
+                </div>
+                
+                <div class="order-items">
+                  {%- for line_item in order.line_items limit: 3 -%}
+                    <div class="order-item">
+                      {%- if line_item.image -%}
+                        <img src="{{ line_item.image | image_url: width: 80 }}" alt="{{ line_item.title }}" width="50" height="50">
+                      {%- endif -%}
+                      <div class="order-item-info">
+                        <span class="order-item-title">{{ line_item.title }}</span>
+                        <span class="order-item-quantity">x{{ line_item.quantity }}</span>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                  {%- if order.line_items.size > 3 -%}
+                    <span class="order-items-more">+{{ order.line_items.size | minus: 3 }} więcej</span>
+                  {%- endif -%}
+                </div>
+                
+                <div class="order-footer">
+                  <span class="order-total">Razem: <strong>{{ order.total_price | money }}</strong></span>
+                  <a href="{{ order.customer_url }}" class="btn btn-secondary btn-small">
+                    Zobacz szczegóły
+                  </a>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
         {%- else -%}
-          <p>{{ 'customer.orders.none' | t }}</p>
+          <div class="orders-empty">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" x2="23" y1="10" y2="10"/>
+            </svg>
+            <h3>Brak zamówień</h3>
+            <p>Nie złożyłeś jeszcze żadnych zamówień.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+              Zacznij zakupy
+            </a>
+          </div>
         {%- endif -%}
       </div>
     </div>
@@ -59,16 +129,24 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
   
   .account-header .customer-title {
-    margin-bottom: 0;
+    margin-bottom: 0.25rem;
+  }
+  
+  .account-welcome {
+    color: var(--color-text-light);
+    margin: 0;
   }
   
   .account-grid {
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 3rem;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    align-items: start;
   }
   
   @media (max-width: 990px) {
@@ -77,38 +155,256 @@
     }
   }
   
-  .account-info {
+  /* Sidebar */
+  .account-sidebar {
     background: var(--color-background-secondary);
-    padding: 2rem;
     border-radius: var(--card-radius);
+    padding: 1.5rem;
+  }
+  
+  .account-info-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 1.5rem;
+  }
+  
+  .account-avatar {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
   
   .account-info h2 {
+    font-size: 1rem;
+    margin-bottom: 0.125rem;
+  }
+  
+  .account-info p {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+    margin: 0;
+    word-break: break-all;
+  }
+  
+  .account-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .account-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--button-radius);
+    color: var(--color-text);
+    transition: all 0.2s ease;
+  }
+  
+  .account-nav-link:hover {
+    background: var(--color-background);
+  }
+  
+  .account-nav-link.is-active {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  
+  .account-quick-links {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .account-quick-links h3 {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+  }
+  
+  .account-quick-links a {
+    display: block;
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
+    color: var(--color-text);
+    transition: color 0.2s ease;
+  }
+  
+  .account-quick-links a:hover {
+    color: var(--color-primary);
+  }
+  
+  /* Main Content */
+  .account-section-title {
     font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .order-card {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+  }
+  
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .order-number {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.125rem;
+  }
+  
+  .order-date {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+  }
+  
+  .order-status {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border-radius: 20px;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    font-weight: 500;
+  }
+  
+  .status-paid {
+    background: rgba(22, 163, 74, 0.1);
+    color: #16a34a;
+  }
+  
+  .status-pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+  }
+  
+  .status-refunded {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+  }
+  
+  .status-fulfillment-fulfilled {
+    background: rgba(22, 163, 74, 0.1);
+    color: #16a34a;
+  }
+  
+  .status-fulfillment-unfulfilled,
+  .status-fulfillment-partial {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+  }
+  
+  .order-items {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
     margin-bottom: 1rem;
   }
   
-  .orders-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  
-  .orders-table th,
-  .orders-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--color-border);
-  }
-  
-  .orders-table th {
-    font-weight: 600;
+  .order-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     background: var(--color-background-secondary);
+    padding: 0.5rem;
+    border-radius: 8px;
   }
   
-  @media (max-width: 749px) {
-    .orders-table {
-      display: block;
-      overflow-x: auto;
-    }
+  .order-item img {
+    border-radius: 4px;
+  }
+  
+  .order-item-title {
+    font-size: 0.8125rem;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .order-item-quantity {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+  }
+  
+  .order-items-more {
+    font-size: 0.8125rem;
+    color: var(--color-text-light);
+  }
+  
+  .order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .order-total {
+    font-size: 0.9375rem;
+  }
+  
+  .order-total strong {
+    font-size: 1.125rem;
+    color: var(--color-heading);
+  }
+  
+  /* Empty State */
+  .orders-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--color-background-secondary);
+    border-radius: var(--card-radius);
+  }
+  
+  .orders-empty svg {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+  }
+  
+  .orders-empty h3 {
+    margin-bottom: 0.5rem;
+  }
+  
+  .orders-empty p {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
   }
 </style>

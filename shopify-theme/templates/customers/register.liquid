@@ -1,53 +1,122 @@
 {%- comment -%}
-  Customer Register Template
+  Customer Register Template - Polish Version
 {%- endcomment -%}
 
 <div class="customer-template section-padding">
   <div class="page-width">
-    <div class="customer-form-wrapper">
-      <h1 class="customer-title">{{ 'customer.register.title' | t }}</h1>
+    <div class="customer-form-wrapper reveal">
+      <h1 class="customer-title">Utwórz konto</h1>
+      <p class="customer-subtitle">Dołącz do nas i korzystaj z ekskluzywnych ofert</p>
       
       {%- form 'create_customer' -%}
         {%- if form.errors -%}
           <div class="form-error">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
             {{ form.errors | default_errors }}
           </div>
         {%- endif -%}
         
         <div class="form-row">
           <div class="form-group">
-            <label for="first-name" class="form-label">{{ 'customer.register.first_name' | t }}</label>
-            <input type="text" id="first-name" name="customer[first_name]" class="form-input" autocomplete="given-name">
+            <label for="first-name" class="form-label">Imię</label>
+            <input type="text" id="first-name" name="customer[first_name]" class="form-input" autocomplete="given-name" placeholder="Jan">
           </div>
           
           <div class="form-group">
-            <label for="last-name" class="form-label">{{ 'customer.register.last_name' | t }}</label>
-            <input type="text" id="last-name" name="customer[last_name]" class="form-input" autocomplete="family-name">
+            <label for="last-name" class="form-label">Nazwisko</label>
+            <input type="text" id="last-name" name="customer[last_name]" class="form-input" autocomplete="family-name" placeholder="Kowalski">
           </div>
         </div>
         
         <div class="form-group">
-          <label for="email" class="form-label">{{ 'customer.register.email' | t }}</label>
-          <input type="email" id="email" name="customer[email]" class="form-input" required autocomplete="email">
+          <label for="email" class="form-label">Adres email *</label>
+          <input type="email" id="email" name="customer[email]" class="form-input" required autocomplete="email" placeholder="jan@example.com">
         </div>
         
         <div class="form-group">
-          <label for="password" class="form-label">{{ 'customer.register.password' | t }}</label>
-          <input type="password" id="password" name="customer[password]" class="form-input" required autocomplete="new-password">
+          <label for="password" class="form-label">Hasło *</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="password" name="customer[password]" class="form-input" required autocomplete="new-password" placeholder="Minimum 8 znaków">
+            <button type="button" class="password-toggle" aria-label="Pokaż hasło">
+              <svg class="eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" x2="23" y1="1" y2="23"/></svg>
+            </button>
+          </div>
+          <p class="form-hint">Hasło musi zawierać minimum 8 znaków</p>
         </div>
         
-        <button type="submit" class="btn btn-primary btn-full">{{ 'customer.register.submit' | t }}</button>
+        <div class="form-group form-checkbox">
+          <input type="checkbox" id="accepts_marketing" name="customer[accepts_marketing]">
+          <label for="accepts_marketing">
+            Chcę otrzymywać newsletter z ekskluzywnymi ofertami i nowościami
+          </label>
+        </div>
+        
+        <div class="form-group form-checkbox">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">
+            Akceptuję <a href="/pages/regulamin" target="_blank">Regulamin</a> i <a href="/pages/polityka-prywatnosci" target="_blank">Politykę Prywatności</a> *
+          </label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-large btn-full">Zarejestruj się</button>
       {%- endform -%}
       
+      <div class="customer-divider">
+        <span>lub</span>
+      </div>
+      
       <div class="customer-links">
-        <span>Already have an account?</span>
-        <a href="{{ routes.account_login_url }}">{{ 'customer.login.sign_in' | t }}</a>
+        <span>Masz już konto?</span>
+        <a href="{{ routes.account_login_url }}">Zaloguj się</a>
+      </div>
+      
+      <div class="register-benefits">
+        <h3>Korzyści z posiadania konta:</h3>
+        <ul>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Szybsze składanie zamówień
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Historia zamówień w jednym miejscu
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Ekskluzywne oferty dla klientów
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Śledzenie statusu przesyłki
+          </li>
+        </ul>
       </div>
     </div>
   </div>
 </div>
 
 <style>
+  .customer-form-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+  }
+  
+  .customer-title {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .customer-subtitle {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+  
   .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -59,4 +128,149 @@
       grid-template-columns: 1fr;
     }
   }
+  
+  .password-input-wrapper {
+    position: relative;
+  }
+  
+  .password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-light);
+    padding: 0;
+  }
+  
+  .password-toggle:hover {
+    color: var(--color-text);
+  }
+  
+  .form-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+  }
+  
+  .form-checkbox {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  
+  .form-checkbox input {
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+  }
+  
+  .form-checkbox label {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-light);
+  }
+  
+  .form-checkbox a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  
+  .customer-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+  
+  .customer-divider::before,
+  .customer-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+  
+  .customer-divider span {
+    padding: 0 1rem;
+  }
+  
+  .customer-links {
+    text-align: center;
+    font-size: 0.9375rem;
+  }
+  
+  .customer-links a {
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-left: 0.25rem;
+  }
+  
+  .register-benefits {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .register-benefits h3 {
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+  }
+  
+  .register-benefits ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .register-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+  
+  .register-benefits li svg {
+    color: var(--color-success);
+    flex-shrink: 0;
+  }
+  
+  .form-error {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--color-sale);
+    padding: 1rem;
+    border-radius: var(--input-radius);
+    margin-bottom: 1.5rem;
+    font-size: 0.9375rem;
+  }
 </style>
+
+<script>
+  // Password toggle
+  document.querySelectorAll('.password-toggle').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const input = this.previousElementSibling;
+      const eyeOpen = this.querySelector('.eye-open');
+      const eyeClosed = this.querySelector('.eye-closed');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOpen.style.display = 'none';
+        eyeClosed.style.display = 'block';
+      } else {
+        input.type = 'password';
+        eyeOpen.style.display = 'block';
+        eyeClosed.style.display = 'none';
+      }
+    });
+  });
+</script>
